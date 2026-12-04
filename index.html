@@ -7,6 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Dongle:wght@400;700&family=Gowun+Batang:wght@400;700&family=Nanum+Gothic+Coding&family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+JP:wght@400;600;700;800&family=Noto+Sans+KR:wght@400;600;700;800&family=Noto+Serif+JP:wght@400;600;700&family=Noto+Serif+KR:wght@400;600;700;900&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <style>
     :root {
       --navy: #0B1F44;
@@ -1288,8 +1290,8 @@
 
       <div class="export-panel">
         <div>
-          <h3 style="margin:0;font-size:15px;color:var(--navy);">명함 이미지 추출(PNG) · 연락처(.vcf) · 이메일 서명</h3>
-          <p style="margin:2px 0 0;font-size:12px;color:var(--muted);">선택한 사진·로고·QR·텍스트가 그대로 PNG 이미지로 추출됩니다.</p>
+          <h3 style="margin:0;font-size:15px;color:var(--navy);">명함 PDF · PNG 출력 · 연락처(.vcf) · 이메일 서명</h3>
+          <p style="margin:2px 0 0;font-size:12px;color:var(--muted);">미리보기의 사진·로고·QR·텍스트가 그대로 PDF와 PNG로 저장됩니다.</p>
         </div>
 
         <div class="spec-bar">
@@ -1301,24 +1303,18 @@
             <option value="175x100">스튜디오 비율 1.75 : 1</option>
           </select>
 
-          <label for="exportScaleSelect"><strong>해상도:</strong></label>
-          <select id="exportScaleSelect">
-            <option value="2">고해상도 (2x)</option>
-            <option value="3" selected>인쇄용 초고해상도 (3x)</option>
-          </select>
+          <span>이미지 해상도: <strong>600 DPI</strong></span>
 
-          <label class="photo-slot-toggle" style="margin-left:auto;">
-            <input type="checkbox" id="bleedCheck" checked /> 재단 여백(2mm) 포함
-          </label>
         </div>
 
         <div class="export-buttons">
-          <button type="button" class="btn btn-emerald" id="btnExportFrontPng">앞면(국문) PNG 추출</button>
-          <button type="button" class="btn btn-emerald" id="btnExportBackPng">뒷면(영문/일문) PNG 추출</button>
-          <button type="button" class="btn btn-primary" id="btnExportBothPng">앞+뒷면 합본 PNG 추출</button>
+          <button type="button" class="btn btn-primary" id="btnPdf">표준 PDF 다운로드</button>
+          <button type="button" class="btn btn-emerald" id="btnPdfBleed">인쇄소용 도련 PDF (+2mm)</button>
+          <button type="button" class="btn" id="btnExportFrontPng">앞면 이미지 PNG (600 DPI)</button>
+          <button type="button" class="btn" id="btnExportBackPng">뒷면 이미지 PNG (600 DPI)</button>
+          <button type="button" class="btn btn-primary" id="btnExportBothPng">앞+뒷면 합본 PNG</button>
           <button type="button" class="btn btn-gold" id="btnVcard">연락처(.vcf) 다운로드</button>
           <button type="button" class="btn btn-soft" id="btnCopySig">이메일 서명 복사</button>
-          <button type="button" class="btn btn-soft" id="btnPrintCard">인쇄 / PDF 저장</button>
         </div>
 
         <div class="sig-preview-box" id="emailSignaturePreview"></div>
@@ -1361,8 +1357,6 @@
         email: "kwakmyongji@mju.ac.kr",
         backLang: "en",
         cardSpec: "86x54",
-        exportScale: 3,
-        includeBleed: true,
         customLogoUrl: "",
         logoScale: 105,
         showQr: true,
@@ -1376,44 +1370,6 @@
           { id: 2, label: "사진 2 · 연구자료", enabled: false, url: "", name: "", ratio: "ratio-11", fit: "cover", zoom: 100, posY: 50 },
           { id: 3, label: "사진 3 · 캠퍼스", enabled: false, url: "", name: "", ratio: "ratio-169", fit: "cover", zoom: 100, posY: 50 }
         ]
-      };
-
-      var THEME_PALETTES = {
-        "1":  { bg1: "#FCFBF7", bg2: "#FCFBF7", fg: "#1C1917", sub: "#78716C", muted: "#A8A29E", rule: "#E5E0D5", role: "#9E3B2B" },
-        "2":  { bg1: "#0A2463", bg2: "#1E5BC6", fg: "#FFFFFF", sub: "rgba(255,255,255,0.85)", muted: "rgba(255,255,255,0.68)", rule: "rgba(255,255,255,0.24)", role: "#FACC15" },
-        "3":  { bg1: "#FFFFFF", bg2: "#EEF3FA", fg: "#0F172A", sub: "#475569", muted: "#64748B", rule: "#CBD5E1", role: "#164E9B" },
-        "4":  { bg1: "#090D16", bg2: "#1E293B", fg: "#F8FAFC", sub: "rgba(248,250,252,0.82)", muted: "rgba(248,250,252,0.62)", rule: "rgba(255,255,255,0.18)", role: "#FDE047" },
-        "5":  { bg1: "#F7F3E8", bg2: "#EDE6D6", fg: "#27221D", sub: "#575047", muted: "#7C7367", rule: "#CFC4B0", role: "#854D0E" },
-        "6":  { bg1: "#F0F7FF", bg2: "#D2E4FC", fg: "#0B1F44", sub: "#1E3A6E", muted: "#4A6A9B", rule: "#B3CEF5", role: "#1D4ED8" },
-        "7":  { bg1: "#FFF5F5", bg2: "#FECDD3", fg: "#2A0E15", sub: "#6B2133", muted: "#9F4056", rule: "#FBCFE8", role: "#9F1239" },
-        "8":  { bg1: "#F0FDF4", bg2: "#BBF7D0", fg: "#0E2A1E", sub: "#1E4D3B", muted: "#3F7660", rule: "#A7F3D0", role: "#0F766E" },
-        "9":  { bg1: "#1E293B", bg2: "#475569", fg: "#F8FAFC", sub: "#E2E8F0", muted: "#CBD5E1", rule: "rgba(255,255,255,0.22)", role: "#FACC15" },
-        "10": { bg1: "#FFFDF5", bg2: "#FDECC2", fg: "#29210E", sub: "#5C4B24", muted: "#8A733D", rule: "#E7CE93", role: "#A16207" }
-      };
-
-      var FONT_STACKS = {
-        "1":  '"Pretendard", "Noto Sans KR", "Noto Sans JP", sans-serif',
-        "2":  '"Nanum Myeongjo", "Noto Serif JP", serif',
-        "3":  '"Noto Sans KR", "Noto Sans JP", sans-serif',
-        "4":  '"Noto Serif KR", "Noto Serif JP", serif',
-        "5":  '"Gowun Batang", "Noto Serif JP", serif',
-        "6":  '"Apple SD Gothic Neo", "Noto Sans JP", sans-serif',
-        "7":  '"Black Han Sans", "Noto Sans KR", sans-serif',
-        "8":  '"Dongle", "Noto Sans KR", sans-serif',
-        "9":  '"Do Hyeon", "Noto Sans KR", sans-serif',
-        "10": '"Nanum Gothic Coding", "Noto Sans JP", monospace'
-      };
-
-      var INK_COLORS = {
-        "2":  "#EAB308",
-        "3":  "#1D4ED8",
-        "4":  "#9E3B2B",
-        "5":  "#0F766E",
-        "6":  "#881337",
-        "7":  "#FFFFFF",
-        "8":  "#1E293B",
-        "9":  "#6D28D9",
-        "10": "#C2410C"
       };
 
       function byId(id) { return document.getElementById(id); }
@@ -1461,24 +1417,30 @@
           "</div>";
       }
 
+      // 큰 사진은 줄여서 저장하고, 열 수 없는 형식(HEIC 등)은 알려 준다
       function readImageFile(file, onLoaded) {
         if (!file) return;
-        if (window.FileReader) {
-          var reader = new FileReader();
-          reader.onload = function () {
-            if (reader.result) {
-              onLoaded(String(reader.result));
-            } else {
-              onLoaded(URL.createObjectURL(file));
-            }
+        var fail = function () {
+          toast("이 파일은 열 수 없습니다. JPG 또는 PNG로 바꿔서 올려 주세요. (" + file.name + ")");
+        };
+        var reader = new FileReader();
+        reader.onerror = fail;
+        reader.onload = function () {
+          var img = new Image();
+          img.onerror = fail;
+          img.onload = function () {
+            var w = img.naturalWidth || 600, h = img.naturalHeight || 600;
+            var k = Math.min(1, 1600 / Math.max(w, h));
+            var c = document.createElement("canvas");
+            c.width = Math.max(1, Math.round(w * k));
+            c.height = Math.max(1, Math.round(h * k));
+            c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+            var jpg = /jpe?g$/i.test(file.type);
+            onLoaded(c.toDataURL(jpg ? "image/jpeg" : "image/png", 0.92));
           };
-          reader.onerror = function () {
-            onLoaded(URL.createObjectURL(file));
-          };
-          reader.readAsDataURL(file);
-        } else {
-          onLoaded(URL.createObjectURL(file));
-        }
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
       }
 
       function updatePhotoBodyVisibility(idx) {
@@ -1747,8 +1709,8 @@
         byId("cardBack").className = cls;
 
         var dim = getSpecDims();
-        byId("frontSpecBadge").textContent = dim.label + (state.includeBleed ? " + Bleed" : "");
-        byId("backSpecBadge").textContent = dim.label + (state.includeBleed ? " + Bleed" : "");
+        byId("frontSpecBadge").textContent = dim.label;
+        byId("backSpecBadge").textContent = dim.label;
 
         syncChipActive(".chip-btn[data-backlang]", "data-backlang", state.backLang);
         syncChipActive(".chip-btn[data-theme]", "data-theme", state.theme);
@@ -1765,254 +1727,205 @@
         byId("btnSwapSide").textContent = state.activeSide === "front" ? "뒷면 보기" : "앞면 보기";
       }
 
-      function loadImageElement(src) {
-        return new Promise(function (resolve) {
-          if (!src) { resolve(null); return; }
-          var img = new Image();
-          img.crossOrigin = "anonymous";
-          img.onload = function () { resolve(img); };
-          img.onerror = function () { resolve(null); };
-          img.src = src;
+      var DPI = 600;
+      var BLEED_MM = 2;
+
+      function getSpecMm() {
+        var m = { "86x54": [86, 54], "90x50": [90, 50], "91x55": [91, 55], "175x100": [87.5, 50] };
+        return m[state.cardSpec] || m["86x54"];
+      }
+
+      function roundedPath(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      }
+
+      // 미리보기 카드를 복제해 그대로 그린다. 사진·로고는 직접 그려 비율과 위치를 맞춘다.
+      async function renderCard(side, bleed) {
+        if (!window.html2canvas) throw new Error("출력 도구를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.");
+        var mm = getSpecMm();
+        // 화면 미리보기와 같은 폭으로 배치해야 글자 크기·줄바꿈이 같아진다
+        var CARD_W = byId("cardFront").offsetWidth || byId("cardBack").offsetWidth || 420;
+        var pxPerMm = CARD_W / mm[0];
+        var h = CARD_W * mm[1] / mm[0];
+        var pad = bleed ? BLEED_MM * pxPerMm : 0;
+        var scale = (mm[0] / 25.4 * DPI) / CARD_W;
+
+        var source = byId(side === "front" ? "cardFront" : "cardBack");
+        var host = document.createElement("div");
+        host.style.cssText = "position:fixed;left:-10000px;top:0;";
+        var card = source.cloneNode(true);
+        card.removeAttribute("id");
+        card.style.cssText += ";width:" + CARD_W + "px;height:" + (Math.ceil(h) + 1) + "px;aspect-ratio:auto;box-shadow:none;border:0;border-radius:0;";
+        host.appendChild(card);
+        document.body.appendChild(host);
+
+        try {
+          if (document.fonts) await document.fonts.ready;
+          var imgs = Array.prototype.slice.call(card.querySelectorAll("img"));
+          await Promise.all(imgs.map(function (im) { return im.decode().catch(function () {}); }));
+
+          var base = card.getBoundingClientRect();
+          var layers = imgs.map(function (im) {
+            var photo = im.closest(".compact-photo");
+            var el = photo || im;
+            var r = el.getBoundingClientRect();
+            var st = getComputedStyle(im);
+            var m = st.transform !== "none" ? new DOMMatrix(st.transform) : new DOMMatrix();
+            var layer = { img: im, photo: !!photo, x: r.left - base.left, y: r.top - base.top, w: r.width, h: r.height,
+              fit: st.objectFit, pos: st.objectPosition.split(" "), zoom: photo ? m.a : 1 };
+            im.style.visibility = "hidden";
+            return layer;
+          });
+
+          // 출력 도구가 글자 아랫부분을 자르지 않도록 한 줄 영역의 잘림을 푼다
+          card.querySelectorAll(".name-ko-spaced, .name-sub-en, .en-card-affil, .footer-line, .footer-addr").forEach(function (el) {
+            el.style.overflow = "visible";
+            if (el.classList.contains("en-card-affil")) el.style.display = "block";
+          });
+          // 글자를 하나씩 화면 위치에 그리게 해 영문 간격이 벌어지지 않게 한다
+          card.querySelectorAll("div, span").forEach(function (el) {
+            if (getComputedStyle(el).letterSpacing === "normal") el.style.letterSpacing = "0.01px";
+          });
+          card.style.fontKerning = "none";
+          card.style.textRendering = "geometricPrecision";
+
+          var shot = await html2canvas(card, { scale: scale, backgroundColor: null, logging: false, useCORS: true });
+
+          var out = document.createElement("canvas");
+          out.width = Math.round((CARD_W + pad * 2) * scale);
+          out.height = Math.round((h + pad * 2) * scale);
+          var ctx = out.getContext("2d");
+
+          var p = Math.round(pad * scale);
+          var W = out.width - p * 2, H = out.height - p * 2;
+          // 소수점 높이 때문에 아래에 빈 줄이 생기지 않게 넉넉히 그린 뒤 정확히 잘라 낸다
+          var trim = document.createElement("canvas");
+          trim.width = W;
+          trim.height = H;
+          trim.getContext("2d").drawImage(shot, 0, 0);
+          shot = trim;
+          if (p) {
+            // 도련 영역: 카드 가장자리 안쪽 색을 바깥으로 늘려 채운다
+            var sw = shot.width, sh = shot.height, i = 4;
+            ctx.drawImage(shot, 0, i, sw, 1, p, 0, W, p + i);
+            ctx.drawImage(shot, 0, sh - 1 - i, sw, 1, p, out.height - p - i, W, p + i);
+            ctx.drawImage(shot, i, 0, 1, sh, 0, p, p + i, H);
+            ctx.drawImage(shot, sw - 1 - i, 0, 1, sh, out.width - p - i, p, p + i, H);
+            [[i, i, 0, 0], [sw - 1 - i, i, out.width - p - i, 0], [i, sh - 1 - i, 0, out.height - p - i], [sw - 1 - i, sh - 1 - i, out.width - p - i, out.height - p - i]]
+              .forEach(function (c) { ctx.drawImage(shot, c[0], c[1], 1, 1, c[2], c[3], p + i, p + i); });
+            ctx.drawImage(shot, i, i, sw - i * 2, sh - i * 2, p + i, p + i, W - i * 2, H - i * 2);
+          } else {
+            ctx.drawImage(shot, 0, 0, W, H);
+          }
+
+          ctx.scale(scale, scale);
+          ctx.translate(pad, pad);
+          var darkTheme = /theme-(2|4|9)\b/.test(source.className);
+          layers.forEach(function (l) {
+            var nw = l.img.naturalWidth, nh = l.img.naturalHeight;
+            if (!nw || !nh) return;
+            var border = l.photo ? 1.5 : 0;
+            var x = l.x + border, y = l.y + border, w = l.w - border * 2, hh = l.h - border * 2;
+            ctx.save();
+            if (l.photo) {
+              roundedPath(ctx, x, y, w, hh, 8 - border);
+              ctx.clip();
+              var k = l.fit === "contain" ? Math.min(w / nw, hh / nh) : Math.max(w / nw, hh / nh);
+              var dw = nw * k, dh = nh * k;
+              var dx = x + (w - dw) * parseFloat(l.pos[0]) / 100;
+              var dy = y + (hh - dh) * parseFloat(l.pos[1]) / 100;
+              ctx.translate(x + w / 2, y + hh / 2);
+              ctx.scale(l.zoom, l.zoom);
+              ctx.translate(-(x + w / 2), -(y + hh / 2));
+              ctx.drawImage(l.img, dx, dy, dw, dh);
+            } else {
+              if (!darkTheme) ctx.globalCompositeOperation = "multiply";
+              var ix = x, iy = y, iw = w, ih = hh;
+              if (darkTheme) {
+                ctx.fillStyle = "rgba(255,255,255,0.95)";
+                roundedPath(ctx, x, y, w, hh, 6);
+                ctx.fill();
+                var s = state.logoScale / 100;
+                ix += 7 * s; iy += 3 * s; iw -= 14 * s; ih -= 6 * s;
+              }
+              var r = Math.min(iw / nw, ih / nh);
+              ctx.drawImage(l.img, ix + (iw - nw * r) / 2, iy + (ih - nh * r) / 2, nw * r, nh * r);
+            }
+            ctx.restore();
+          });
+          return out;
+        } finally {
+          host.remove();
+        }
+      }
+
+      function saveBlob(blob, filename) {
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 10000);
+        toast(filename + " 파일을 저장했습니다.");
+      }
+
+      function saveCanvas(canvas, filename) {
+        canvas.toBlob(function (blob) {
+          if (blob) saveBlob(blob, filename);
+          else toast("이미지를 만들지 못했습니다.");
+        }, "image/png");
+      }
+
+      function fileBase() { return (state.nameKo || "명함") + "_" + state.cardSpec; }
+
+      async function runExport(job) {
+        toast("출력 파일을 만드는 중입니다...");
+        try { await job(); }
+        catch (e) { console.error(e); toast("출력 실패: " + e.message); }
+      }
+
+      function exportSingleSide(side) {
+        runExport(async function () {
+          var label = side === "front" ? "_앞면_국문" : (state.backLang === "ja" ? "_뒷면_일문" : "_뒷면_영문");
+          saveCanvas(await renderCard(side, false), fileBase() + label + ".png");
         });
       }
 
-      function drawFittedPhoto(ctx, img, x, y, w, h, photoObj) {
-        ctx.save();
-        ctx.beginPath();
-        ctx.rect(x, y, w, h);
-        ctx.clip();
-
-        ctx.fillStyle = "#E2E8F0";
-        ctx.fillRect(x, y, w, h);
-
-        if (img && img.naturalWidth && img.naturalHeight) {
-          var zoom = (photoObj.zoom || 100) / 100;
-          var iw = img.naturalWidth;
-          var ih = img.naturalHeight;
-          var scale;
-          if (photoObj.fit === "contain") {
-            scale = Math.min(w / iw, h / ih) * zoom;
-          } else {
-            scale = Math.max(w / iw, h / ih) * zoom;
-          }
-          var dw = iw * scale;
-          var dh = ih * scale;
-          var posFactor = Math.min(1, Math.max(0, (photoObj.posY !== undefined ? photoObj.posY : 50) / 100));
-          var dx = x + (w - dw) / 2;
-          var dy = y + (h - dh) * posFactor;
-          ctx.drawImage(img, dx, dy, dw, dh);
-        }
-        ctx.restore();
-
-        ctx.strokeStyle = "rgba(15, 23, 42, 0.25)";
-        ctx.lineWidth = 1.5;
-        ctx.strokeRect(x, y, w, h);
+      function exportBothPng() {
+        runExport(async function () {
+          var a = await renderCard("front", false), b = await renderCard("back", false);
+          var gap = 120;
+          var c = document.createElement("canvas");
+          c.width = a.width;
+          c.height = a.height + b.height + gap;
+          var ctx = c.getContext("2d");
+          ctx.fillStyle = "#E2E8F0";
+          ctx.fillRect(0, 0, c.width, c.height);
+          ctx.drawImage(a, 0, 0);
+          ctx.drawImage(b, 0, a.height + gap);
+          saveCanvas(c, fileBase() + "_앞뒷면.png");
+        });
       }
 
-      async function buildSideCanvas(side) {
-        var dim = getSpecDims();
-        var bleedPx = state.includeBleed ? 18 : 0;
-        var scale = Number(state.exportScale) || 3;
-        var totalW = dim.w + bleedPx * 2;
-        var totalH = dim.h + bleedPx * 2;
-
-        var activePhotos = state.photos.filter(function (p) { return p.enabled && p.url; });
-        var loadedPhotos = await Promise.all(activePhotos.map(function (p) { return loadImageElement(p.url); }));
-        var logoImg = state.customLogoUrl ? await loadImageElement(state.customLogoUrl) : null;
-
-        var canvas = document.createElement("canvas");
-        canvas.width = Math.round(totalW * scale);
-        canvas.height = Math.round(totalH * scale);
-        var ctx = canvas.getContext("2d");
-        ctx.scale(scale, scale);
-
-        var pal = THEME_PALETTES[state.theme] || THEME_PALETTES["1"];
-        var fontFamily = FONT_STACKS[state.font] || FONT_STACKS["1"];
-        var customInk = INK_COLORS[state.ink] || null;
-        var roleColor = customInk || pal.role;
-        var nameColor = (state.ink !== "1" && customInk) ? customInk : pal.fg;
-
-        var grad = ctx.createLinearGradient(0, 0, totalW, totalH);
-        grad.addColorStop(0, pal.bg1);
-        grad.addColorStop(1, pal.bg2);
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, totalW, totalH);
-
-        if (state.includeBleed) {
-          ctx.save();
-          ctx.setLineDash([5, 4]);
-          ctx.strokeStyle = "rgba(180, 83, 9, 0.72)";
-          ctx.lineWidth = 1;
-          ctx.strokeRect(bleedPx, bleedPx, dim.w, dim.h);
-          ctx.restore();
-        }
-
-        var x0 = bleedPx + 30;
-        var y0 = bleedPx + 24;
-        var innerW = dim.w - 60;
-        var bottomY = bleedPx + dim.h - 22;
-        var isFront = side === "front";
-        var isJa = !isFront && state.backLang === "ja";
-
-        // Logo / Brand
-        ctx.textAlign = "left";
-        var lScale = (state.logoScale || 105) / 100;
-        if (logoImg && logoImg.naturalWidth && logoImg.naturalHeight) {
-          var maxH = 34 * lScale;
-          var maxW = 210 * lScale;
-          var rLogo = Math.min(maxW / logoImg.naturalWidth, maxH / logoImg.naturalHeight);
-          var lw = logoImg.naturalWidth * rLogo;
-          var lh = logoImg.naturalHeight * rLogo;
-          ctx.drawImage(logoImg, x0, y0, lw, lh);
-          ctx.fillStyle = pal.muted;
-          ctx.font = "700 9.5px " + fontFamily;
-          ctx.fillText("MYONGJI UNIVERSITY", x0, y0 + lh + 12);
-        } else {
-          ctx.fillStyle = pal.fg;
-          ctx.font = "800 " + Math.round(17 * lScale) + "px " + fontFamily;
-          ctx.fillText(isFront ? (state.collegeKo || "명지대학교") : (isJa ? "明知大学" : (state.collegeKo || "명지대학교")), x0, y0 + 14);
-          ctx.fillStyle = pal.muted;
-          ctx.font = "700 9.5px " + fontFamily;
-          ctx.fillText("MYONGJI UNIVERSITY", x0, y0 + 27);
-        }
-
-        // Top right dept & specialty
-        ctx.textAlign = "right";
-        ctx.fillStyle = pal.sub;
-        ctx.font = "600 11.5px " + fontFamily;
-        var top1 = isFront ? state.deptKo : (isJa ? state.affilJa : state.affilEn);
-        var top2 = isFront ? state.specialtyKo : (isJa ? state.specialtyJa : state.specialtyKo);
-        ctx.fillText(top1 || "", x0 + innerW, y0 + 12);
-        ctx.fillText(top2 || "", x0 + innerW, y0 + 27);
-
-        // Middle person block
-        var midY = bleedPx + dim.h * 0.48;
-        var roleText = isFront
-          ? ([state.positionKo, state.degreeKo].filter(Boolean).join(" · ") || "교수")
-          : (isJa ? (state.degreeJa || "文学博士 · 教授") : ([state.positionEn, state.degreeEn].filter(Boolean).join(" · ") || "Professor"));
-        var mainName = isFront
-          ? formatSpacedName(state.nameKo || "곽명지")
-          : (isJa ? formatSpacedName(state.nameJa || "郭明智") : (state.nameEn || "Name"));
-        var subLine = isFront ? (state.nameEn || "") : (isJa ? (state.affilJa || "") : (state.affilEn || ""));
-
-        ctx.textAlign = "left";
-        ctx.fillStyle = roleColor;
-        ctx.font = "700 12.5px " + fontFamily;
-        ctx.fillText(roleText, x0, midY - 18);
-
-        ctx.fillStyle = nameColor;
-        ctx.font = "800 28px " + fontFamily;
-        ctx.fillText(mainName, x0, midY + 10);
-
-        ctx.fillStyle = pal.sub;
-        ctx.font = "600 11.5px " + fontFamily;
-        ctx.fillText(subLine, x0, midY + 29);
-
-        // Right visuals: photos + QR
-        var rightCursorX = x0 + innerW;
-        var photoH = activePhotos.length === 1 ? 84 : (activePhotos.length === 2 ? 68 : 56);
-        var photoW = activePhotos.length === 1 ? 66 : (activePhotos.length === 2 ? 54 : 42);
-        var gap = 6;
-
-        for (var pIdx = activePhotos.length - 1; pIdx >= 0; pIdx--) {
-          rightCursorX -= photoW;
-          drawFittedPhoto(ctx, loadedPhotos[pIdx], rightCursorX, midY - photoH / 2, photoW, photoH, activePhotos[pIdx]);
-          rightCursorX -= gap;
-        }
-
-        if (state.showQr) {
-          var qrSize = 66;
-          rightCursorX -= qrSize;
-          var qrX = rightCursorX;
-          var qrY = midY - qrSize / 2;
-
-          ctx.fillStyle = "#FFFFFF";
-          ctx.fillRect(qrX, qrY, qrSize, qrSize);
-          ctx.strokeStyle = "#CBD5E1";
-          ctx.lineWidth = 1;
-          ctx.strokeRect(qrX, qrY, qrSize, qrSize);
-
-          var seed = 0;
-          var s = (state.nameKo || "") + (state.email || "");
-          for (var i = 0; i < s.length; i++) seed = (seed * 31 + s.charCodeAt(i)) % 99991;
-          var cell = 6.5;
-          var gsX = qrX + 10.2;
-          var gsY = qrY + 7;
-          ctx.fillStyle = "#18181B";
-          for (var r = 0; r < 7; r++) {
-            for (var c = 0; c < 7; c++) {
-              var finder = (r < 2 && c < 2) || (r < 2 && c > 4) || (r > 4 && c < 2);
-              if (finder || (((r * 7 + c + seed) % 3) === 0)) {
-                ctx.fillRect(gsX + c * cell, gsY + r * cell, cell - 1, cell - 1);
-              }
-            }
-          }
-          ctx.fillStyle = "#57534E";
-          ctx.font = "800 6.5px sans-serif";
-          ctx.textAlign = "center";
-          ctx.fillText("PROFILE QR", qrX + qrSize / 2, qrY + qrSize - 5);
-        }
-
-        // Footer rule & info
-        ctx.strokeStyle = pal.rule;
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(x0, bottomY - 26);
-        ctx.lineTo(x0 + innerW, bottomY - 26);
-        ctx.stroke();
-
-        ctx.textAlign = "left";
-        ctx.fillStyle = pal.fg;
-        ctx.font = "600 11.5px " + fontFamily;
-        ctx.fillText("T. " + (state.tel || "-"), x0, bottomY - 10);
-
-        ctx.textAlign = "right";
-        ctx.fillText("E. " + (state.email || "-"), x0 + innerW, bottomY - 10);
-
-        ctx.textAlign = "left";
-        ctx.fillStyle = pal.muted;
-        ctx.font = "500 10px " + fontFamily;
-        var addr = isFront ? state.addressKo : (isJa ? state.addressJa : state.addressEn);
-        ctx.fillText(addr || "", x0, bottomY + 6);
-
-        return canvas;
-      }
-
-      function downloadCanvasPng(canvas, filename) {
-        try {
-          var a = document.createElement("a");
-          a.href = canvas.toDataURL("image/png");
-          a.download = filename;
-          a.click();
-          toast(filename + " 파일을 추출했습니다.");
-        } catch (e) {
-          toast("이미지 보안 정책(CORS)으로 PNG 추출이 차단되었습니다. [인쇄 / PDF 저장]을 이용해 주세요.");
-        }
-      }
-
-      async function exportSingleSide(side) {
-        toast("사진·로고·정보를 반영해 PNG를 생성 중입니다...");
-        var canvas = await buildSideCanvas(side);
-        var suffix = side === "front" ? "_앞면_국문_" : (state.backLang === "ja" ? "_뒷면_일문_" : "_뒷면_영문_");
-        downloadCanvasPng(canvas, (state.nameKo || "명함") + suffix + state.cardSpec + ".png");
-      }
-
-      async function exportBothPng() {
-        toast("앞·뒷면 합본 PNG를 생성 중입니다...");
-        var cFront = await buildSideCanvas("front");
-        var cBack = await buildSideCanvas("back");
-        var gap = 24 * (Number(state.exportScale) || 3);
-
-        var combined = document.createElement("canvas");
-        combined.width = Math.max(cFront.width, cBack.width);
-        combined.height = cFront.height + cBack.height + gap;
-        var ctx = combined.getContext("2d");
-        ctx.fillStyle = "#E2E8F0";
-        ctx.fillRect(0, 0, combined.width, combined.height);
-        ctx.drawImage(cFront, 0, 0);
-        ctx.drawImage(cBack, 0, cFront.height + gap);
-
-        downloadCanvasPng(combined, (state.nameKo || "명함") + "_앞뒷면_명함_" + state.cardSpec + ".png");
+      function exportPdf(bleed) {
+        runExport(async function () {
+          if (!window.jspdf) throw new Error("PDF 도구를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.");
+          var mm = getSpecMm(), add = bleed ? BLEED_MM * 2 : 0;
+          var w = mm[0] + add, h = mm[1] + add;
+          var pdf = new window.jspdf.jsPDF({ orientation: "landscape", unit: "mm", format: [w, h] });
+          var front = await renderCard("front", bleed), back = await renderCard("back", bleed);
+          pdf.addImage(front.toDataURL("image/png"), "PNG", 0, 0, w, h, undefined, "FAST");
+          pdf.addPage([w, h], "landscape");
+          pdf.addImage(back.toDataURL("image/png"), "PNG", 0, 0, w, h, undefined, "FAST");
+          saveBlob(pdf.output("blob"), fileBase() + (bleed ? "_인쇄소용_도련" : "_표준") + ".pdf");
+        });
       }
 
       function syncInputs() {
@@ -2022,8 +1935,6 @@
         }
         if (byId("showQrCheck")) byId("showQrCheck").checked = state.showQr;
         if (byId("cardSpecSelect")) byId("cardSpecSelect").value = state.cardSpec;
-        if (byId("exportScaleSelect")) byId("exportScaleSelect").value = String(state.exportScale);
-        if (byId("bleedCheck")) byId("bleedCheck").checked = state.includeBleed;
         syncPhotoInputsFromState();
       }
 
@@ -2063,15 +1974,6 @@
           renderView();
         });
 
-        byId("exportScaleSelect").addEventListener("change", function (e) {
-          state.exportScale = Number(e.target.value);
-        });
-
-        byId("bleedCheck").addEventListener("change", function (e) {
-          state.includeBleed = e.target.checked;
-          renderView();
-        });
-
         byId("btnExportFrontPng").addEventListener("click", function () {
           exportSingleSide("front");
         });
@@ -2081,6 +1983,8 @@
         });
 
         byId("btnExportBothPng").addEventListener("click", exportBothPng);
+        byId("btnPdf").addEventListener("click", function () { exportPdf(false); });
+        byId("btnPdfBleed").addEventListener("click", function () { exportPdf(true); });
 
         byId("showQrCheck").addEventListener("change", function (e) {
           state.showQr = e.target.checked;
@@ -2224,8 +2128,6 @@
           state.email = "kwakmyongji@mju.ac.kr";
           state.backLang = "en";
           state.cardSpec = "86x54";
-          state.exportScale = 3;
-          state.includeBleed = true;
           state.customLogoUrl = "";
           state.logoScale = 105;
           state.showQr = true;
@@ -2308,9 +2210,6 @@
           }
         });
 
-        byId("btnPrintCard").addEventListener("click", function () {
-          window.print();
-        });
       }
 
       initPhotoSlots();
