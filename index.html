@@ -1,0 +1,1668 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>명지대학교 교원 명함 공작소 ver 1.0 (일어일문학전공 제작) | 김명지</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <style>
+    :root {
+      --navy: #00205B;
+      --navy-2: #00337D;
+      --blue: #004A99;
+      --gold: #C59B27;
+      --gold-light: #F5E6B8;
+      --bg: #F3F5F9;
+      --surface: #FFFFFF;
+      --surface-2: #F8FAFC;
+      --ink: #0F172A;
+      --muted: #5B677A;
+      --line: #E2E8F0;
+      --shadow-lg: 0 20px 48px rgba(0, 32, 91, 0.14);
+      --shadow-md: 0 10px 24px rgba(15, 23, 42, 0.08);
+      --radius-xl: 20px;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(180deg, #EEF2F8 0%, #F8FAFC 45%, #EEF2F7 100%);
+      color: var(--ink);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+      color: #fff;
+      padding: 18px 24px;
+      border-bottom: 3px solid var(--gold);
+      box-shadow: var(--shadow-md);
+    }
+
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: var(--gold-light);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .brand-title h1 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-title p {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.16s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08); }
+    .btn:active { transform: translateY(0); }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.2); }
+
+    .btn-primary {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .btn-primary:hover { background: var(--navy-2); }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #D4AA32 0%, #B88B14 100%);
+      color: #fff;
+      border-color: #A87D0E;
+    }
+
+    .btn-soft {
+      background: #F1F5F9;
+      color: var(--navy);
+      border-color: #CBD5E1;
+    }
+
+    .workspace {
+      width: 100%;
+      max-width: 1280px;
+      margin: 24px auto 48px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: minmax(340px, 440px) minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+      flex: 1;
+    }
+
+    @media (max-width: 1020px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .panel-header {
+      padding: 15px 18px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .panel-header h2 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .panel-body {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .section-box {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 13px 14px;
+      background: #FFFFFF;
+    }
+
+    .section-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 540px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 9px;
+    }
+
+    .field:last-child { margin-bottom: 0; }
+
+    .field label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 12.5px;
+      color: var(--ink);
+      background: #fff;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(0, 74, 153, 0.12);
+    }
+
+    .field textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    .logo-preset-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-top: 6px;
+    }
+
+    .logo-preset-btn {
+      border: 1px solid #CBD5E1;
+      background: #F8FAFC;
+      border-radius: 8px;
+      padding: 7px 6px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      color: #1E293B;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      text-align: center;
+      line-height: 1.25;
+      transition: all 0.15s ease;
+    }
+
+    .logo-preset-btn:hover {
+      border-color: var(--blue);
+      background: #EFF6FF;
+    }
+
+    .logo-preset-btn.active {
+      border-color: var(--navy);
+      background: #E6EFFA;
+      color: var(--navy);
+      box-shadow: inset 0 0 0 1px var(--navy);
+    }
+
+    .upload-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .range-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .range-box {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    .range-box label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 4px;
+    }
+
+    .range-box input[type="range"] {
+      width: 100%;
+      margin: 0;
+      accent-color: var(--navy);
+    }
+
+    .helper-note {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 6px;
+      line-height: 1.45;
+    }
+
+    .preview-stage {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .studio-controls {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: 14px 18px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .control-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .control-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-right: 2px;
+    }
+
+    .chip-btn {
+      border: 1px solid #CBD5E1;
+      background: #fff;
+      color: #334155;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .cards-viewport {
+      background: radial-gradient(circle at top right, rgba(0, 74, 153, 0.08), transparent 55%),
+                  linear-gradient(180deg, #E9EEF6 0%, #F4F7FB 100%);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: 28px 20px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .cards-grid {
+      width: 100%;
+      max-width: 1080px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(310px, 500px));
+      justify-content: center;
+      gap: 24px;
+    }
+
+    .cards-grid.single-mode {
+      grid-template-columns: minmax(310px, 520px);
+    }
+
+    @media (max-width: 860px) {
+      .cards-grid {
+        grid-template-columns: minmax(290px, 500px);
+      }
+    }
+
+    .card-slot {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card-slot-caption {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 4px;
+    }
+
+    .biz-card {
+      width: 100%;
+      min-height: 318px;
+      border-radius: 16px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(0, 32, 91, 0.14);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .biz-card.theme-navy {
+      background: linear-gradient(145deg, #001A4D 0%, #00286E 58%, #003E8C 100%);
+      color: #FFFFFF;
+      border-color: rgba(197, 155, 39, 0.45);
+    }
+
+    .biz-card.theme-navy .card-sub { color: rgba(255, 255, 255, 0.78); }
+    .biz-card.theme-navy .card-role { color: #F5D77F; }
+    .biz-card.theme-navy .card-divider { background: linear-gradient(90deg, rgba(212, 170, 50, 0.8), rgba(255, 255, 255, 0.15)); }
+    .biz-card.theme-navy .card-meta { color: rgba(255, 255, 255, 0.88); }
+    .biz-card.theme-navy .card-footer {
+      background: rgba(0, 14, 42, 0.46);
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      color: rgba(255, 255, 255, 0.92);
+    }
+    .biz-card.theme-navy .campus-pill {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(245, 215, 127, 0.45);
+      color: #F7E199;
+    }
+
+    .biz-card.theme-white {
+      background: linear-gradient(155deg, #FFFFFF 0%, #F9FBFE 65%, #EEF3FA 100%);
+      color: #0F172A;
+      border-color: #CBD5E1;
+    }
+
+    .biz-card.theme-white .card-sub { color: #475569; }
+    .biz-card.theme-white .card-role { color: #004A99; }
+    .biz-card.theme-white .card-divider { background: linear-gradient(90deg, #00205B, #C59B27 65%, transparent); }
+    .biz-card.theme-white .card-meta { color: #334155; }
+    .biz-card.theme-white .card-footer {
+      background: #F1F5F9;
+      border-top: 1px solid #E2E8F0;
+      color: #1E293B;
+    }
+    .biz-card.theme-white .campus-pill {
+      background: #E8F0FA;
+      border: 1px solid #BFDBFE;
+      color: #00205B;
+    }
+
+    .biz-card.theme-gold {
+      background: linear-gradient(145deg, #1E180B 0%, #2F240D 55%, #17130A 100%);
+      color: #FFFDF7;
+      border-color: rgba(212, 170, 50, 0.65);
+    }
+
+    .biz-card.theme-gold .card-sub { color: rgba(255, 248, 224, 0.78); }
+    .biz-card.theme-gold .card-role { color: #E8C252; }
+    .biz-card.theme-gold .card-divider { background: linear-gradient(90deg, #E8C252, rgba(232, 194, 82, 0.15)); }
+    .biz-card.theme-gold .card-meta { color: rgba(255, 250, 235, 0.9); }
+    .biz-card.theme-gold .card-footer {
+      background: rgba(12, 9, 4, 0.55);
+      border-top: 1px solid rgba(232, 194, 82, 0.28);
+      color: #FFF6DC;
+    }
+    .biz-card.theme-gold .campus-pill {
+      background: rgba(232, 194, 82, 0.15);
+      border: 1px solid rgba(232, 194, 82, 0.48);
+      color: #F4D77E;
+    }
+
+    .card-top {
+      padding: 18px 22px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .logo-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 34px;
+      max-width: 240px;
+      border-radius: 7px;
+      transition: all 0.2s ease;
+    }
+
+    .logo-slot.plate {
+      background: rgba(255, 255, 255, 0.96);
+      padding: 5px 9px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+    }
+
+    .logo-slot img,
+    .logo-slot svg {
+      display: block;
+      max-height: 36px;
+      width: auto;
+      max-width: 224px;
+      object-fit: contain;
+    }
+
+    .logo-slot.wide-sig img,
+    .logo-slot.wide-sig svg {
+      max-height: 34px;
+      max-width: 256px;
+    }
+
+    .campus-pill {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+
+    .card-main {
+      padding: 6px 22px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex: 1;
+    }
+
+    .card-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .card-name-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .card-name-ko {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .card-degree-ko {
+      font-size: 12.5px;
+      font-weight: 600;
+      opacity: 0.88;
+    }
+
+    .card-name-en {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 25px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      line-height: 1.1;
+    }
+
+    .card-degree-en {
+      font-size: 12px;
+      font-weight: 600;
+      opacity: 0.86;
+    }
+
+    .card-role {
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-top: 3px;
+    }
+
+    .card-divider {
+      height: 1.5px;
+      width: 100%;
+      margin: 9px 0;
+      border-radius: 2px;
+    }
+
+    .card-affil {
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.42;
+    }
+
+    .card-sub {
+      font-size: 11px;
+      line-height: 1.42;
+      margin-top: 2px;
+    }
+
+    .card-meta {
+      font-size: 11px;
+      line-height: 1.44;
+      margin-top: 6px;
+      word-break: keep-all;
+    }
+
+    .visual-frame-34 {
+      width: 72px;
+      height: 96px;
+      aspect-ratio: 3 / 4;
+      border-radius: 9px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1.5px solid rgba(212, 170, 50, 0.55);
+      background: #E8EEF6;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+      position: relative;
+    }
+
+    .visual-frame-34 img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      transform-origin: center center;
+      transition: transform 0.15s ease;
+    }
+
+    .card-footer {
+      padding: 10px 22px;
+      font-size: 11px;
+      line-height: 1.45;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 14px;
+    }
+
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+      width: 100%;
+    }
+
+    .contact-item strong {
+      font-weight: 700;
+      margin-right: 3px;
+    }
+
+    .en-card .card-main {
+      align-items: flex-start;
+      padding-top: 8px;
+    }
+
+    .en-dept-block {
+      margin-top: 6px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      border-left: 3px solid var(--gold);
+    }
+
+    .biz-card.theme-white .en-dept-block {
+      background: rgba(0, 32, 91, 0.04);
+      border-left-color: var(--blue);
+    }
+
+    .en-dept-title {
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .en-addr-text {
+      font-size: 10.8px;
+      line-height: 1.4;
+      margin-top: 5px;
+      opacity: 0.9;
+    }
+
+    .export-panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .export-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .sig-preview-box {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      background: #FAFCFF;
+      font-size: 12.5px;
+    }
+
+    .site-footer {
+      background: var(--navy);
+      color: rgba(255, 255, 255, 0.88);
+      border-top: 2px solid var(--gold);
+      padding: 16px 20px;
+      text-align: center;
+      font-size: 12px;
+    }
+
+    .site-footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px 16px;
+    }
+
+    .site-footer strong {
+      color: var(--gold-light);
+      font-weight: 700;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--navy);
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      border-left: 4px solid var(--gold);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-title">
+        <span class="brand-badge">MJU WORKSHOP · VER 1.0</span>
+        <div>
+          <h1>명지대학교 교원 명함 공작소 ver 1.0 (일어일문학전공 제작)</h1>
+          <p>인문대학 일어일문학전공 · 국·영문 양면 명함 · 고해상도 PNG · vCard · 이메일 서명</p>
+        </div>
+      </div>
+      <div class="toolbar-actions">
+        <button type="button" class="btn btn-ghost" id="btnSampleHum">인문대 샘플</button>
+        <button type="button" class="btn btn-ghost" id="btnSampleNat">자연대 샘플</button>
+        <button type="button" class="btn btn-ghost" id="btnResetAll">전체 초기화</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="panel">
+      <div class="panel-header">
+        <h2>프로필 및 명함 설정</h2>
+        <span style="font-size:11px;color:var(--muted);font-weight:600;">자동 저장됨</span>
+      </div>
+      <div class="panel-body">
+        <div class="section-box">
+          <div class="section-title">1. 인적 · 직위 · 학위</div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="nameKo">성명 (국문)</label>
+              <input id="nameKo" type="text" value="김명지" />
+            </div>
+            <div class="field">
+              <label for="degreeKo">학위 (국문)</label>
+              <input id="degreeKo" type="text" value="문학박사" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="nameEn">Name (English)</label>
+              <input id="nameEn" type="text" value="Myongji Kim" />
+            </div>
+            <div class="field">
+              <label for="degreeEn">Degree (English)</label>
+              <input id="degreeEn" type="text" value="Ph.D. in Literature" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="positionKo">직위 · 보직 (국문)</label>
+              <input id="positionKo" type="text" value="교수 · 전공주임" />
+            </div>
+            <div class="field">
+              <label for="positionEn">Title / Role (English)</label>
+              <input id="positionEn" type="text" value="Professor, Major Chair" />
+            </div>
+          </div>
+        </div>
+
+        <div class="section-box">
+          <div class="section-title">2. 소속 · 주소 · 연락처</div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="collegeKo">단과대학 (국문)</label>
+              <input id="collegeKo" type="text" value="명지대학교 인문대학" />
+            </div>
+            <div class="field">
+              <label for="deptKo">학부 · 전공 (국문)</label>
+              <input id="deptKo" type="text" value="일어일문학전공" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="affilEn">Affiliation (English)</label>
+            <input id="affilEn" type="text" value="Major in Japanese Language & Literature, College of Humanities, Myongji University" />
+          </div>
+          <div class="field">
+            <label for="addressKo">주소 · 위치 (국문)</label>
+            <input id="addressKo" type="text" value="서울특별시 서대문구 거북골로 34 종합관 305호" />
+          </div>
+          <div class="field">
+            <label for="addressEn">Address (English)</label>
+            <input id="addressEn" type="text" value="Room 305, Jonghap-gwan (Academic Bldg.), 34 Geobukgol-ro, Seodaemun-gu, Seoul 03674, Republic of Korea" />
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="tel">Tel</label>
+              <input id="tel" type="text" value="02-300-0531" />
+            </div>
+            <div class="field">
+              <label for="mobile">Mobile</label>
+              <input id="mobile" type="text" value="010-1948-0531" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="email">E-mail</label>
+            <input id="email" type="email" value="mjkim@mju.ac.kr" />
+          </div>
+        </div>
+
+        <div class="section-box">
+          <div class="section-title">3. 공식 로고·시그니처 (9종) &amp; 3:4 이미지</div>
+          <div class="field">
+            <label>명지대학교 로고 · 시그니처 프리셋</label>
+            <div class="logo-preset-grid" id="logoPresetGrid"></div>
+          </div>
+          <div class="upload-row">
+            <label class="btn btn-soft" style="cursor:pointer;">
+              로고 파일 업로드
+              <input id="logoFileInput" type="file" accept="image/png,image/jpeg,image/svg+xml,image/webp" hidden />
+            </label>
+            <button type="button" class="btn" id="btnClearCustomLogo">기본 프리셋 사용</button>
+          </div>
+          <div class="helper-note">선택한 로고와 사진은 브라우저에 자동 저장되며, 별도 외부 링크 없이도 바로 표시됩니다.</div>
+
+          <div class="field" style="margin-top:12px;">
+            <label for="visualMode">인물 · 연구 이미지 모드 (세로 3:4 프레임)</label>
+            <select id="visualMode">
+              <option value="none">사용 안 함</option>
+              <option value="portrait">교수 인물 사진</option>
+              <option value="research">연구·자료 이미지</option>
+            </select>
+          </div>
+
+          <div id="visualControlsBox" style="display:none;">
+            <div class="upload-row" style="margin-top:4px;">
+              <label class="btn btn-soft" style="cursor:pointer;">
+                사진 파일 선택
+                <input id="visualFileInput" type="file" accept="image/png,image/jpeg,image/webp" hidden />
+              </label>
+              <button type="button" class="btn" id="btnResetVisualImg">기본 3:4 이미지</button>
+              <select id="visualFit" style="width:auto;padding:7px 10px;font-size:12px;">
+                <option value="cover">꽉 채움 (Cover)</option>
+                <option value="contain">전체 맞춤 (Contain)</option>
+              </select>
+            </div>
+            <div class="range-row">
+              <div class="range-box">
+                <label><span>Zoom</span><span id="zoomVal">100%</span></label>
+                <input id="visualZoom" type="range" min="100" max="160" step="2" value="100" />
+              </div>
+              <div class="range-box">
+                <label><span>Y축 위치</span><span id="posYVal">25%</span></label>
+                <input id="visualPosY" type="range" min="0" max="100" step="1" value="25" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-box">
+          <div class="section-title">4. 교원 정보 텍스트·HTML 자동 파싱</div>
+          <div class="field">
+            <label for="parseInput">학교 홈페이지 프로필 텍스트 또는 HTML 붙여넣기</label>
+            <textarea id="parseInput" placeholder="예: 김명지 문학박사 교수 인문대학 일어일문학전공 종합관 305호 02-300-0531 mjkim@mju.ac.kr"></textarea>
+          </div>
+          <button type="button" class="btn btn-primary" id="btnParseText">정보 자동 추출 적용</button>
+        </div>
+      </div>
+    </aside>
+
+    <section class="preview-stage">
+      <div class="studio-controls">
+        <div class="control-group">
+          <span class="control-label">테마</span>
+          <button type="button" class="chip-btn active" data-theme="navy">명지 로열 네이비</button>
+          <button type="button" class="chip-btn" data-theme="white">아카데믹 화이트</button>
+          <button type="button" class="chip-btn" data-theme="gold">프레스티지 골드</button>
+        </div>
+        <div class="control-group">
+          <span class="control-label">보기 모드</span>
+          <button type="button" class="chip-btn active" id="viewDualBtn">양면 동시 보기</button>
+          <button type="button" class="chip-btn" id="viewFlipBtn">앞/뒷면 전환 보기</button>
+          <button type="button" class="btn btn-soft" id="btnSwapSide" style="display:none;">뒷면 보기</button>
+        </div>
+      </div>
+
+      <div class="cards-viewport">
+        <div class="cards-grid" id="cardsGrid">
+          <div class="card-slot" id="frontSlot">
+            <div class="card-slot-caption">
+              <span>FRONT · 국문 명함</span>
+              <span>MYONGJI UNIVERSITY</span>
+            </div>
+            <div class="biz-card theme-navy" id="cardFront">
+              <div class="card-top">
+                <div class="logo-slot" id="frontLogoSlot"></div>
+                <span class="campus-pill">HUMANITIES CAMPUS</span>
+              </div>
+              <div class="card-main">
+                <div class="card-info">
+                  <div class="card-name-line">
+                    <span class="card-name-ko" id="outNameKo">김명지</span>
+                    <span class="card-degree-ko" id="outDegreeKo">(문학박사)</span>
+                  </div>
+                  <div class="card-role" id="outPositionKo">교수 · 전공주임</div>
+                  <div class="card-divider"></div>
+                  <div class="card-affil" id="outAffilKo">명지대학교 인문대학 일어일문학전공</div>
+                  <div class="card-meta" id="outAddressKo">서울특별시 서대문구 거북골로 34 종합관 305호</div>
+                </div>
+                <div class="visual-frame-34" id="frontVisualFrame" style="display:none;">
+                  <img id="frontVisualImg" alt="프로필 이미지" />
+                </div>
+              </div>
+              <div class="card-footer">
+                <div class="contact-row">
+                  <span class="contact-item"><strong>Tel</strong><span id="outTelKo">02-300-0531</span></span>
+                  <span class="contact-item"><strong>Mobile</strong><span id="outMobileKo">010-1948-0531</span></span>
+                  <span class="contact-item"><strong>E-mail</strong><span id="outEmailKo">mjkim@mju.ac.kr</span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-slot" id="backSlot">
+            <div class="card-slot-caption">
+              <span>BACK · 영문 명함 (ENGLISH)</span>
+              <span>SEOUL, KOREA</span>
+            </div>
+            <div class="biz-card en-card theme-navy" id="cardBack">
+              <div class="card-top">
+                <div class="logo-slot" id="backLogoSlot"></div>
+                <span class="campus-pill">MYONGJI UNIVERSITY</span>
+              </div>
+              <div class="card-main">
+                <div class="card-info">
+                  <div class="card-name-line">
+                    <span class="card-name-en" id="outNameEn">Myongji Kim</span>
+                    <span class="card-degree-en" id="outDegreeEn">, Ph.D. in Literature</span>
+                  </div>
+                  <div class="card-role" id="outPositionEn">Professor, Major Chair</div>
+                  <div class="card-divider"></div>
+                  <div class="en-dept-block">
+                    <div class="en-dept-title" id="outAffilEn">Major in Japanese Language &amp; Literature, College of Humanities, Myongji University</div>
+                    <div class="en-addr-text" id="outAddressEn">Room 305, Jonghap-gwan (Academic Bldg.), 34 Geobukgol-ro, Seodaemun-gu, Seoul 03674, Republic of Korea</div>
+                  </div>
+                </div>
+                <div class="visual-frame-34" id="backVisualFrame" style="display:none;">
+                  <img id="backVisualImg" alt="Profile visual" />
+                </div>
+              </div>
+              <div class="card-footer">
+                <div class="contact-row">
+                  <span class="contact-item"><strong>Tel</strong><span id="outTelEn">02-300-0531</span></span>
+                  <span class="contact-item"><strong>Mobile</strong><span id="outMobileEn">010-1948-0531</span></span>
+                  <span class="contact-item"><strong>E-mail</strong><span id="outEmailEn">mjkim@mju.ac.kr</span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="export-panel">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+          <div>
+            <h3 style="margin:0;font-size:15px;color:var(--navy);">고해상도 PNG · 연락처(vCard) · 이메일 서명</h3>
+            <p style="margin:2px 0 0;font-size:12px;color:var(--muted);">3배율 고해상도 이미지 저장, 스마트폰 연락처(.vcf) 내려받기, 이메일 서명 복사를 지원합니다.</p>
+          </div>
+        </div>
+
+        <div class="export-buttons">
+          <button type="button" class="btn btn-primary" id="btnPngFront">앞면(국문) PNG 저장</button>
+          <button type="button" class="btn btn-primary" id="btnPngBack">뒷면(영문) PNG 저장</button>
+          <button type="button" class="btn btn-gold" id="btnPngBoth">양면 합본 PNG 저장</button>
+          <button type="button" class="btn btn-soft" id="btnVcard">연락처(.vcf) 다운로드</button>
+          <button type="button" class="btn btn-soft" id="btnCopySig">이메일 서명 복사</button>
+        </div>
+
+        <div class="sig-preview-box" id="emailSignaturePreview"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <span>명지대학교 교원 명함 공작소 ver 1.0 (일어일문학전공 제작)</span>
+      <span>·</span>
+      <strong>made by 명지대 일어일문학전공 Professor KHD</strong>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'mju_faculty_workshop_ver1_khd_state';
+
+    const LOGO_PRESETS = [
+      {
+        id: 'symbol-navy',
+        label: '1. 기본 심볼',
+        wide: false,
+        svg: `<svg viewBox="0 0 124 40" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="16" fill="#00205B"/><path d="M12 26V14l8 7 8-7v12" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round"/><text x="43" y="18" font-family="sans-serif" font-size="11" font-weight="700" fill="#00205B">명지대학교</text><text x="43" y="30" font-family="sans-serif" font-size="7.5" font-weight="700" fill="#004A99">MYONGJI UNIV.</text></svg>`
+      },
+      {
+        id: 'circle-navy',
+        label: '2. 네이비 원형',
+        wide: false,
+        svg: `<svg viewBox="0 0 128 40" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="16" fill="#00286E" stroke="#C59B27" stroke-width="1.5"/><text x="20" y="24" text-anchor="middle" font-family="serif" font-size="12" font-weight="700" fill="#FFFDF7">明</text><text x="44" y="19" font-family="sans-serif" font-size="11" font-weight="700" fill="#00205B">명지대학교</text><text x="44" y="30" font-family="serif" font-size="9" font-weight="700" fill="#475569">SEOUL · YONGIN</text></svg>`
+      },
+      {
+        id: 'square-navy',
+        label: '3. 네이비 사각',
+        wide: false,
+        svg: `<svg viewBox="0 0 128 40" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="4" width="32" height="32" rx="7" fill="#00205B"/><path d="M10 27V13l10 9 10-9v14" fill="none" stroke="#F5D77F" stroke-width="2.2" stroke-linejoin="round"/><text x="44" y="19" font-family="sans-serif" font-size="11" font-weight="700" fill="#00205B">명지대학교</text><text x="44" y="30" font-family="sans-serif" font-size="7.5" font-weight="700" fill="#004A99">MJU · SINCE 1948</text></svg>`
+      },
+      {
+        id: 'square-gold',
+        label: '4. 골드 사각',
+        wide: false,
+        svg: `<svg viewBox="0 0 128 40" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="4" width="32" height="32" rx="7" fill="#B88B14"/><text x="20" y="25" text-anchor="middle" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">MJU</text><text x="44" y="19" font-family="sans-serif" font-size="11" font-weight="700" fill="#00205B">명지대학교</text><text x="44" y="30" font-family="sans-serif" font-size="7.5" font-weight="700" fill="#8A6508">PRESTIGE SIGNATURE</text></svg>`
+      },
+      {
+        id: 'square-sky',
+        label: '5. 스카이블루 사각',
+        wide: false,
+        svg: `<svg viewBox="0 0 128 40" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="4" width="32" height="32" rx="7" fill="#0066CC"/><path d="M11 24c4-7 14-7 18 0" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/><circle cx="20" cy="14" r="3" fill="#F5E6B8"/><text x="44" y="19" font-family="sans-serif" font-size="11" font-weight="700" fill="#00205B">명지대학교</text><text x="44" y="30" font-family="sans-serif" font-size="7.5" font-weight="700" fill="#0066CC">HUMANITIES &amp; ARTS</text></svg>`
+      },
+      {
+        id: 'horiz-ko',
+        label: '6. 국문 가로형',
+        wide: true,
+        svg: `<svg viewBox="0 0 216 36" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="5" width="4" height="26" rx="2" fill="#00205B"/><rect x="9" y="5" width="2.5" height="26" rx="1.2" fill="#C59B27"/><text x="18" y="23" font-family="serif" font-size="14.5" font-weight="700" fill="#00205B">명지대학교</text><line x1="104" y1="9" x2="104" y2="27" stroke="#CBD5E1" stroke-width="1.2"/><text x="112" y="21" font-family="sans-serif" font-size="9.5" font-weight="700" fill="#004A99">MYONGJI UNIVERSITY</text></svg>`
+      },
+      {
+        id: 'horiz-hanja',
+        label: '7. 한자 가로형',
+        wide: true,
+        svg: `<svg viewBox="0 0 216 36" xmlns="http://www.w3.org/2000/svg"><circle cx="18" cy="18" r="12" fill="#00205B"/><text x="18" y="22" text-anchor="middle" font-family="serif" font-size="11" font-weight="700" fill="#F5D77F">明</text><text x="36" y="23" font-family="serif" font-size="14" font-weight="700" fill="#00205B">明知大學校</text><text x="124" y="22" font-family="sans-serif" font-size="9" font-weight="600" fill="#475569">명지대학교</text></svg>`
+      },
+      {
+        id: 'stack-ko',
+        label: '8. 국문 상하형',
+        wide: false,
+        svg: `<svg viewBox="0 0 136 42" xmlns="http://www.w3.org/2000/svg"><text x="6" y="17" font-family="serif" font-size="13.5" font-weight="700" fill="#00205B">명지대학교</text><line x1="6" y1="22" x2="104" y2="22" stroke="#C59B27" stroke-width="1.5"/><text x="6" y="34" font-family="sans-serif" font-size="8" font-weight="700" fill="#004A99">MYONGJI UNIVERSITY</text></svg>`
+      },
+      {
+        id: 'stack-hanja',
+        label: '9. 한자 상하형',
+        wide: false,
+        svg: `<svg viewBox="0 0 136 42" xmlns="http://www.w3.org/2000/svg"><text x="6" y="17" font-family="serif" font-size="13.5" font-weight="700" fill="#00205B">明知大學校</text><line x1="6" y1="22" x2="104" y2="22" stroke="#00205B" stroke-width="1.5"/><text x="6" y="34" font-family="sans-serif" font-size="8" font-weight="700" fill="#8A6508">SINCE 1948 · SEOUL</text></svg>`
+      }
+    ];
+
+    const DEFAULT_STATE = {
+      nameKo: '김명지',
+      degreeKo: '문학박사',
+      nameEn: 'Myongji Kim',
+      degreeEn: 'Ph.D. in Literature',
+      positionKo: '교수 · 전공주임',
+      positionEn: 'Professor, Major Chair',
+      collegeKo: '명지대학교 인문대학',
+      deptKo: '일어일문학전공',
+      affilEn: 'Major in Japanese Language & Literature, College of Humanities, Myongji University',
+      addressKo: '서울특별시 서대문구 거북골로 34 종합관 305호',
+      addressEn: 'Room 305, Jonghap-gwan (Academic Bldg.), 34 Geobukgol-ro, Seodaemun-gu, Seoul 03674, Republic of Korea',
+      tel: '02-300-0531',
+      mobile: '010-1948-0531',
+      email: 'mjkim@mju.ac.kr',
+      logoId: 'symbol-navy',
+      customLogoDataUrl: '',
+      visualMode: 'none',
+      visualDataUrl: '',
+      visualFit: 'cover',
+      visualZoom: 100,
+      visualPosY: 25,
+      theme: 'navy',
+      viewMode: 'dual',
+      activeSide: 'front'
+    };
+
+    function loadInitialState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...DEFAULT_STATE };
+        const parsed = JSON.parse(raw);
+        return { ...DEFAULT_STATE, ...parsed };
+      } catch (e) {
+        return { ...DEFAULT_STATE };
+      }
+    }
+
+    let state = loadInitialState();
+
+    const $ = (id) => document.getElementById(id);
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const el = $('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    function svgToDataUrl(svgString) {
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgString.trim());
+    }
+
+    function makePlaceholderVisual(type) {
+      const svg = type === 'research'
+        ? `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="400" viewBox="0 0 300 400"><rect width="300" height="400" fill="#E8EEF6"/><rect x="28" y="42" width="244" height="316" rx="14" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2.5"/><rect x="54" y="72" width="84" height="10" rx="5" fill="#00205B"/><line x1="54" y1="108" x2="242" y2="108" stroke="#CBD5E1" stroke-width="4"/><line x1="54" y1="134" x2="220" y2="134" stroke="#CBD5E1" stroke-width="4"/><line x1="54" y1="160" x2="232" y2="160" stroke="#CBD5E1" stroke-width="4"/><rect x="54" y="194" width="192" height="104" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2"/><text x="150" y="252" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="700" fill="#00205B">MJU RESEARCH</text><text x="150" y="332" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#475569">JAPANESE STUDIES</text></svg>`
+        : `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="400" viewBox="0 0 300 400"><defs><linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#DCE8F8"/><stop offset="100%" stop-color="#F1F5FB"/></linearGradient></defs><rect width="300" height="400" fill="url(#bgGrad)"/><circle cx="150" cy="142" r="54" fill="#00205B"/><path d="M56 346c12-66 48-100 94-100s82 34 94 100" fill="#004A99"/><rect x="86" y="358" width="128" height="24" rx="12" fill="#FFFFFF" opacity="0.9"/><text x="150" y="374" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#00205B">FACULTY PROFILE</text></svg>`;
+      return svgToDataUrl(svg);
+    }
+
+    function renderLogoPresets() {
+      const grid = $('logoPresetGrid');
+      grid.innerHTML = '';
+      LOGO_PRESETS.forEach((p) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'logo-preset-btn' + (!state.customLogoDataUrl && state.logoId === p.id ? ' active' : '');
+        btn.innerHTML = `<span style="display:inline-flex;align-items:center;justify-content:center;height:24px;width:100%;overflow:hidden;">${p.svg}</span><span>${p.label}</span>`;
+        btn.addEventListener('click', () => {
+          state.customLogoDataUrl = '';
+          state.logoId = p.id;
+          saveState();
+          renderAll();
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderLogos() {
+      const preset = LOGO_PRESETS.find((p) => p.id === state.logoId) || LOGO_PRESETS[0];
+      const isDarkTheme = state.theme === 'navy' || state.theme === 'gold';
+      const slots = [$('frontLogoSlot'), $('backLogoSlot')];
+
+      slots.forEach((slot) => {
+        slot.classList.toggle('wide-sig', !state.customLogoDataUrl && !!preset.wide);
+        slot.classList.toggle('plate', isDarkTheme);
+        if (state.customLogoDataUrl) {
+          slot.innerHTML = `<img src="${state.customLogoDataUrl}" alt="명지대학교 로고" />`;
+        } else {
+          slot.innerHTML = preset.svg;
+        }
+      });
+    }
+
+    function renderVisualFrame() {
+      const show = state.visualMode !== 'none';
+      const frames = [$('frontVisualFrame'), $('backVisualFrame')];
+      const imgs = [$('frontVisualImg'), $('backVisualImg')];
+      const fallbackSrc = makePlaceholderVisual(state.visualMode === 'research' ? 'research' : 'portrait');
+      const src = state.visualDataUrl || fallbackSrc;
+
+      $('visualControlsBox').style.display = show ? 'block' : 'none';
+      $('zoomVal').textContent = `${state.visualZoom}%`;
+      $('posYVal').textContent = `${state.visualPosY}%`;
+
+      frames.forEach((frame, idx) => {
+        frame.style.display = show ? 'block' : 'none';
+        const img = imgs[idx];
+        img.onerror = () => {
+          if (img.src !== fallbackSrc) {
+            img.src = fallbackSrc;
+          }
+        };
+        img.src = src;
+        img.style.objectFit = state.visualFit;
+        img.style.objectPosition = `50% ${state.visualPosY}%`;
+        img.style.transform = `scale(${state.visualZoom / 100})`;
+      });
+    }
+
+    function renderThemeAndView() {
+      const cards = [$('cardFront'), $('cardBack')];
+      cards.forEach((c) => {
+        c.classList.remove('theme-navy', 'theme-white', 'theme-gold');
+        c.classList.add(`theme-${state.theme}`);
+      });
+
+      document.querySelectorAll('.chip-btn[data-theme]').forEach((b) => {
+        b.classList.toggle('active', b.dataset.theme === state.theme);
+      });
+
+      const isDual = state.viewMode === 'dual';
+      $('viewDualBtn').classList.toggle('active', isDual);
+      $('viewFlipBtn').classList.toggle('active', !isDual);
+      $('btnSwapSide').style.display = isDual ? 'none' : 'inline-flex';
+      $('cardsGrid').classList.toggle('single-mode', !isDual);
+
+      if (isDual) {
+        $('frontSlot').style.display = 'flex';
+        $('backSlot').style.display = 'flex';
+      } else {
+        $('frontSlot').style.display = state.activeSide === 'front' ? 'flex' : 'none';
+        $('backSlot').style.display = state.activeSide === 'back' ? 'flex' : 'none';
+        $('btnSwapSide').textContent = state.activeSide === 'front' ? '뒷면 보기' : '앞면 보기';
+      }
+    }
+
+    function renderEmailSignature() {
+      const degKo = state.degreeKo ? ` (${state.degreeKo})` : '';
+      const degEn = state.degreeEn ? `, ${state.degreeEn}` : '';
+      const affilKo = [state.collegeKo, state.deptKo].filter(Boolean).join(' ');
+
+      $('emailSignaturePreview').innerHTML = `
+        <div style="font-weight:700;color:#00205B;font-size:13.5px;">${state.nameKo}${degKo} <span style="font-weight:500;color:#475569;">| ${state.nameEn}${degEn}</span></div>
+        <div style="color:#004A99;font-weight:600;font-size:12px;margin-top:2px;">${state.positionKo} · ${state.positionEn}</div>
+        <div style="color:#1E293B;font-size:12px;margin-top:4px;">${affilKo}</div>
+        <div style="color:#475569;font-size:11.5px;">${state.affilEn}</div>
+        <div style="color:#334155;font-size:11.5px;margin-top:4px;">${state.addressKo}</div>
+        <div style="color:#475569;font-size:11px;">${state.addressEn}</div>
+        <div style="color:#0F172A;font-size:11.5px;margin-top:4px;"><strong>Tel:</strong> ${state.tel} &nbsp;|&nbsp; <strong>Mobile:</strong> ${state.mobile} &nbsp;|&nbsp; <strong>E-mail:</strong> ${state.email}</div>
+      `;
+    }
+
+    function renderTextFields() {
+      $('outNameKo').textContent = state.nameKo || '성명';
+      $('outDegreeKo').textContent = state.degreeKo ? `(${state.degreeKo})` : '';
+      $('outPositionKo').textContent = state.positionKo || '';
+      $('outAffilKo').textContent = [state.collegeKo, state.deptKo].filter(Boolean).join(' ') || '명지대학교';
+      $('outAddressKo').textContent = state.addressKo || '';
+      $('outTelKo').textContent = state.tel || '-';
+      $('outMobileKo').textContent = state.mobile || '-';
+      $('outEmailKo').textContent = state.email || '-';
+
+      $('outNameEn').textContent = state.nameEn || 'Name';
+      $('outDegreeEn').textContent = state.degreeEn ? `, ${state.degreeEn}` : '';
+      $('outPositionEn').textContent = state.positionEn || '';
+      $('outAffilEn').textContent = state.affilEn || '';
+      $('outAddressEn').textContent = state.addressEn || '';
+      $('outTelEn').textContent = state.tel || '-';
+      $('outMobileEn').textContent = state.mobile || '-';
+      $('outEmailEn').textContent = state.email || '-';
+    }
+
+    function syncInputsFromState() {
+      $('nameKo').value = state.nameKo;
+      $('degreeKo').value = state.degreeKo;
+      $('nameEn').value = state.nameEn;
+      $('degreeEn').value = state.degreeEn;
+      $('positionKo').value = state.positionKo;
+      $('positionEn').value = state.positionEn;
+      $('collegeKo').value = state.collegeKo;
+      $('deptKo').value = state.deptKo;
+      $('affilEn').value = state.affilEn;
+      $('addressKo').value = state.addressKo;
+      $('addressEn').value = state.addressEn;
+      $('tel').value = state.tel;
+      $('mobile').value = state.mobile;
+      $('email').value = state.email;
+      $('visualMode').value = state.visualMode;
+      $('visualFit').value = state.visualFit;
+      $('visualZoom').value = state.visualZoom;
+      $('visualPosY').value = state.visualPosY;
+    }
+
+    function renderAll() {
+      renderLogoPresets();
+      renderTextFields();
+      renderLogos();
+      renderVisualFrame();
+      renderThemeAndView();
+      renderEmailSignature();
+    }
+
+    function bindInputs() {
+      const map = [
+        ['nameKo', 'nameKo'],
+        ['degreeKo', 'degreeKo'],
+        ['nameEn', 'nameEn'],
+        ['degreeEn', 'degreeEn'],
+        ['positionKo', 'positionKo'],
+        ['positionEn', 'positionEn'],
+        ['collegeKo', 'collegeKo'],
+        ['deptKo', 'deptKo'],
+        ['affilEn', 'affilEn'],
+        ['addressKo', 'addressKo'],
+        ['addressEn', 'addressEn'],
+        ['tel', 'tel'],
+        ['mobile', 'mobile'],
+        ['email', 'email']
+      ];
+
+      map.forEach(([elId, key]) => {
+        $(elId).addEventListener('input', (e) => {
+          state[key] = e.target.value;
+          saveState();
+          renderTextFields();
+          renderEmailSignature();
+        });
+      });
+
+      $('logoFileInput').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          state.customLogoDataUrl = String(reader.result || '');
+          saveState();
+          renderAll();
+          showToast('커스텀 로고 이미지를 적용했습니다.');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      $('btnClearCustomLogo').addEventListener('click', () => {
+        state.customLogoDataUrl = '';
+        $('logoFileInput').value = '';
+        saveState();
+        renderAll();
+        showToast('기본 프리셋 로고로 전환했습니다.');
+      });
+
+      $('visualMode').addEventListener('change', (e) => {
+        state.visualMode = e.target.value;
+        saveState();
+        renderVisualFrame();
+      });
+
+      $('visualFileInput').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          state.visualDataUrl = String(reader.result || '');
+          if (state.visualMode === 'none') state.visualMode = 'portrait';
+          $('visualMode').value = state.visualMode;
+          saveState();
+          renderVisualFrame();
+          showToast('3:4 프레임 사진을 적용했습니다.');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      $('btnResetVisualImg').addEventListener('click', () => {
+        state.visualDataUrl = '';
+        $('visualFileInput').value = '';
+        saveState();
+        renderVisualFrame();
+        showToast('기본 3:4 이미지로 되돌렸습니다.');
+      });
+
+      $('visualFit').addEventListener('change', (e) => {
+        state.visualFit = e.target.value;
+        saveState();
+        renderVisualFrame();
+      });
+
+      $('visualZoom').addEventListener('input', (e) => {
+        state.visualZoom = Number(e.target.value);
+        saveState();
+        renderVisualFrame();
+      });
+
+      $('visualPosY').addEventListener('input', (e) => {
+        state.visualPosY = Number(e.target.value);
+        saveState();
+        renderVisualFrame();
+      });
+
+      document.querySelectorAll('.chip-btn[data-theme]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.theme = btn.dataset.theme;
+          saveState();
+          renderLogos();
+          renderThemeAndView();
+        });
+      });
+
+      $('viewDualBtn').addEventListener('click', () => {
+        state.viewMode = 'dual';
+        saveState();
+        renderThemeAndView();
+      });
+
+      $('viewFlipBtn').addEventListener('click', () => {
+        state.viewMode = 'flip';
+        saveState();
+        renderThemeAndView();
+      });
+
+      $('btnSwapSide').addEventListener('click', () => {
+        state.activeSide = state.activeSide === 'front' ? 'back' : 'front';
+        saveState();
+        renderThemeAndView();
+      });
+
+      $('btnSampleHum').addEventListener('click', () => {
+        state = {
+          ...DEFAULT_STATE,
+          visualDataUrl: state.visualDataUrl,
+          customLogoDataUrl: state.customLogoDataUrl
+        };
+        saveState();
+        syncInputsFromState();
+        renderAll();
+        showToast('인문대학 일어일문학전공 샘플을 적용했습니다.');
+      });
+
+      $('btnSampleNat').addEventListener('click', () => {
+        state = {
+          ...DEFAULT_STATE,
+          nameKo: '한서진',
+          degreeKo: '이학박사',
+          nameEn: 'Seojin Han',
+          degreeEn: 'Ph.D. in Chemistry',
+          positionKo: '교수',
+          positionEn: 'Professor',
+          collegeKo: '명지대학교 자연과학대학',
+          deptKo: '화학과',
+          affilEn: 'Department of Chemistry, College of Natural Sciences, Myongji University',
+          addressKo: '경기도 용인시 처인구 명지로 116 자연캠퍼스 제1공학관 412호',
+          addressEn: 'Room 412, Engineering Bldg. 1, 116 Myongji-ro, Cheoin-gu, Yongin-si, Gyeonggi-do 17058, Republic of Korea',
+          tel: '031-330-6142',
+          mobile: '010-2026-6142',
+          email: 'sjhan@mju.ac.kr',
+          logoId: 'square-navy',
+          customLogoDataUrl: state.customLogoDataUrl,
+          visualDataUrl: state.visualDataUrl
+        };
+        saveState();
+        syncInputsFromState();
+        renderAll();
+        showToast('자연과학대학 화학과 샘플을 적용했습니다.');
+      });
+
+      $('btnResetAll').addEventListener('click', () => {
+        state = { ...DEFAULT_STATE };
+        $('logoFileInput').value = '';
+        $('visualFileInput').value = '';
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        syncInputsFromState();
+        renderAll();
+        showToast('모든 항목을 초기 상태로 되돌렸습니다.');
+      });
+
+      $('btnParseText').addEventListener('click', () => {
+        const raw = $('parseInput').value.trim();
+        if (!raw) {
+          showToast('추출할 텍스트나 HTML을 먼저 입력하세요.');
+          return;
+        }
+        const plain = raw.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+        const emailMatch = plain.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/);
+        const phones = plain.match(/(?:02|0\d{2})-\d{3,4}-\d{4}/g) || [];
+        const koNameMatch = plain.match(/([가-힣]{2,4})\s*(?:교수|문학박사|이학박사|박사)/);
+
+        if (koNameMatch) state.nameKo = koNameMatch[1];
+        if (emailMatch) state.email = emailMatch[0];
+        if (phones[0]) state.tel = phones[0];
+        if (phones[1]) state.mobile = phones[1];
+        if (plain.includes('문학박사')) state.degreeKo = '문학박사';
+        if (plain.includes('이학박사')) state.degreeKo = '이학박사';
+
+        saveState();
+        syncInputsFromState();
+        renderTextFields();
+        renderEmailSignature();
+        showToast('텍스트에서 주요 프로필 정보를 추출했습니다.');
+      });
+
+      async function captureCard(element) {
+        return html2canvas(element, {
+          scale: 3,
+          useCORS: true,
+          allowTaint: true,
+          backgroundColor: null,
+          logging: false
+        });
+      }
+
+      async function exportPng(mode) {
+        if (typeof html2canvas !== 'function') {
+          showToast('이미지 저장 라이브러리를 불러오지 못했습니다.');
+          return;
+        }
+        try {
+          const safeName = (state.nameEn || 'professor').toLowerCase().replace(/\s+/g, '_');
+          if (mode === 'front' || mode === 'back') {
+            const target = mode === 'front' ? $('cardFront') : $('cardBack');
+            const canvas = await captureCard(target);
+            const a = document.createElement('a');
+            a.download = `명지대학교_교원_명함_공작소_ver1.0_${mode}_${safeName}.png`;
+            a.href = canvas.toDataURL('image/png');
+            a.click();
+            showToast(`${mode === 'front' ? '앞면(국문)' : '뒷면(영문)'} 고해상도 PNG를 저장했습니다.`);
+          } else {
+            const c1 = await captureCard($('cardFront'));
+            const c2 = await captureCard($('cardBack'));
+            const gap = 36;
+            const out = document.createElement('canvas');
+            out.width = Math.max(c1.width, c2.width);
+            out.height = c1.height + c2.height + gap;
+            const ctx = out.getContext('2d');
+            ctx.drawImage(c1, 0, 0);
+            ctx.drawImage(c2, 0, c1.height + gap);
+            const a = document.createElement('a');
+            a.download = `명지대학교_교원_명함_공작소_ver1.0_both_${safeName}.png`;
+            a.href = out.toDataURL('image/png');
+            a.click();
+            showToast('양면 합본 고해상도 PNG를 저장했습니다.');
+          }
+        } catch (err) {
+          showToast('PNG 저장 중 오류가 발생했습니다.');
+        }
+      }
+
+      $('btnPngFront').addEventListener('click', () => exportPng('front'));
+      $('btnPngBack').addEventListener('click', () => exportPng('back'));
+      $('btnPngBoth').addEventListener('click', () => exportPng('both'));
+
+      $('btnVcard').addEventListener('click', () => {
+        const org = `${[state.collegeKo, state.deptKo].filter(Boolean).join(' ')};${state.affilEn}`;
+        const vcf = [
+          'BEGIN:VCARD',
+          'VERSION:3.0',
+          `N:${state.nameKo};;;;`,
+          `FN:${state.nameKo} (${state.nameEn})`,
+          `ORG:${org}`,
+          `TITLE:${state.positionKo} / ${state.positionEn}`,
+          `TEL;TYPE=WORK,VOICE:${state.tel}`,
+          `TEL;TYPE=CELL,VOICE:${state.mobile}`,
+          `EMAIL;TYPE=PREF,INTERNET:${state.email}`,
+          `ADR;TYPE=WORK:;;${state.addressKo};;;;`,
+          'END:VCARD'
+        ].join('\r\n');
+
+        const blob = new Blob([vcf], { type: 'text/vcard;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${state.nameKo}_명지대학교_교원_명함_공작소_ver1.0.vcf`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('연락처(.vcf) 파일을 다운로드했습니다.');
+      });
+
+      $('btnCopySig').addEventListener('click', async () => {
+        const degKo = state.degreeKo ? ` (${state.degreeKo})` : '';
+        const degEn = state.degreeEn ? `, ${state.degreeEn}` : '';
+        const affilKo = [state.collegeKo, state.deptKo].filter(Boolean).join(' ');
+        const plainSig = [
+          `${state.nameKo}${degKo} | ${state.nameEn}${degEn}`,
+          `${state.positionKo} · ${state.positionEn}`,
+          affilKo,
+          state.affilEn,
+          state.addressKo,
+          state.addressEn,
+          `Tel: ${state.tel} | Mobile: ${state.mobile} | E-mail: ${state.email}`
+        ].join('\n');
+
+        try {
+          if (navigator.clipboard && window.ClipboardItem) {
+            const htmlBlob = new Blob([$('emailSignaturePreview').innerHTML], { type: 'text/html' });
+            const textBlob = new Blob([plainSig], { type: 'text/plain' });
+            await navigator.clipboard.write([new ClipboardItem({ 'text/html': htmlBlob, 'text/plain': textBlob })]);
+          } else {
+            await navigator.clipboard.writeText(plainSig);
+          }
+          showToast('이메일 서명을 클립보드에 복사했습니다.');
+        } catch (e) {
+          showToast('이메일 서명 복사에 실패했습니다.');
+        }
+      });
+    }
+
+    bindInputs();
+    syncInputsFromState();
+    renderAll();
+  </script>
+</body>
+</html>
