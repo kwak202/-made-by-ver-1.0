@@ -318,7 +318,7 @@
     .photo-slot-card {
       border: 1px solid #E2E8F0;
       border-radius: 12px;
-      padding: 9px 10px;
+      padding: 10px 11px;
       background: #FAFBFD;
       margin-top: 8px;
     }
@@ -344,6 +344,24 @@
       font-weight: 700;
       color: #334155;
       cursor: pointer;
+    }
+
+    .photo-mini-preview {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: #475569;
+    }
+
+    .photo-mini-preview img {
+      width: 40px;
+      height: 40px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid #CBD5E1;
+      flex-shrink: 0;
     }
 
     .preview-stage {
@@ -443,7 +461,6 @@
       padding: 0 4px;
     }
 
-    /* Business Card Format */
     .biz-card {
       width: 100%;
       aspect-ratio: 1.75 / 1;
@@ -645,7 +662,6 @@
     .biz-card.theme-4.ink-10 .name-ko-spaced,
     .biz-card.theme-9.ink-10 .name-ko-spaced { color: #FDBA74; }
 
-    /* Card Internal Layout */
     .card-head-row {
       display: flex;
       align-items: flex-start;
@@ -710,7 +726,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
       flex: 1;
       min-height: 0;
       padding: 4px 0;
@@ -765,12 +781,12 @@
       justify-content: flex-end;
       gap: 6px;
       flex-shrink: 0;
-      max-height: 92px;
+      max-height: 112px;
     }
 
     .qr-box {
-      width: 56px;
-      height: 56px;
+      width: 54px;
+      height: 54px;
       border-radius: 6px;
       background: #FFFFFF;
       border: 1px solid #E2E8F0;
@@ -784,8 +800,8 @@
     }
 
     .qr-grid {
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       display: grid;
       grid-template-columns: repeat(7, 1fr);
       grid-template-rows: repeat(7, 1fr);
@@ -810,9 +826,9 @@
     }
 
     .compact-photo {
-      border-radius: 7px;
+      border-radius: 8px;
       overflow: hidden;
-      border: 1px solid rgba(15, 23, 42, 0.16);
+      border: 1.5px solid rgba(15, 23, 42, 0.22);
       background: #E2E8F0;
       display: flex;
       align-items: center;
@@ -823,18 +839,18 @@
     .biz-card.theme-2 .compact-photo,
     .biz-card.theme-4 .compact-photo,
     .biz-card.theme-9 .compact-photo {
-      border-color: rgba(255, 255, 255, 0.35);
+      border-color: rgba(255, 255, 255, 0.45);
     }
 
-    .compact-photos-wrap.count-1 .compact-photo.ratio-34 { width: 52px; height: 70px; }
-    .compact-photos-wrap.count-1 .compact-photo.ratio-11 { width: 58px; height: 58px; }
-    .compact-photos-wrap.count-1 .compact-photo.ratio-169 { width: 76px; height: 43px; }
+    .compact-photos-wrap.count-1 .compact-photo.ratio-34 { width: 68px; height: 90px; }
+    .compact-photos-wrap.count-1 .compact-photo.ratio-11 { width: 76px; height: 76px; }
+    .compact-photos-wrap.count-1 .compact-photo.ratio-169 { width: 96px; height: 54px; }
 
-    .compact-photos-wrap.count-2 .compact-photo { width: 44px; height: 54px; }
-    .compact-photos-wrap.count-2 .compact-photo.ratio-169 { width: 56px; height: 34px; }
+    .compact-photos-wrap.count-2 .compact-photo { width: 52px; height: 68px; }
+    .compact-photos-wrap.count-2 .compact-photo.ratio-169 { width: 64px; height: 38px; }
 
-    .compact-photos-wrap.count-3 .compact-photo { width: 34px; height: 46px; }
-    .compact-photos-wrap.count-3 .compact-photo.ratio-169 { width: 42px; height: 28px; }
+    .compact-photos-wrap.count-3 .compact-photo { width: 40px; height: 56px; }
+    .compact-photos-wrap.count-3 .compact-photo.ratio-169 { width: 48px; height: 30px; }
 
     .compact-photo img {
       width: 100%;
@@ -851,10 +867,10 @@
       justify-content: center;
       background: #E2E8F0;
       color: #0F172A;
-      font-size: 8px;
+      font-size: 9px;
       font-weight: 800;
       text-align: center;
-      padding: 2px;
+      padding: 3px;
     }
 
     .card-rule {
@@ -981,7 +997,7 @@
         <span class="brand-badge">MJU WORKSHOP · VER 1.0</span>
         <div>
           <h1>명지대학교 교원 명함 공작소 ver 1.0 (일어일문학전공 제작)</h1>
-          <p>인문대학 일어일문학전공 · 앞면 국문 / 뒷면 영문·일문 선택 · 10종 디자인·폰트·색상 · 이미지 추출</p>
+          <p>인문대학 일어일문학전공 · 앞면 국문 / 뒷면 영문·일문 선택 · 10종 디자인·폰트·색상 · 사진·로고 반영</p>
         </div>
       </div>
       <div class="toolbar-actions">
@@ -997,7 +1013,7 @@
     <aside class="panel">
       <div class="panel-header">
         <h2>프로필 및 커스터마이즈</h2>
-        <span style="font-size:11px;color:var(--muted);font-weight:700;">인쇄 규격 반영</span>
+        <span style="font-size:11px;color:var(--muted);font-weight:700;">사진 · 로고 즉시 반영</span>
       </div>
       <div class="panel-body">
         <div class="section-box">
@@ -1118,6 +1134,7 @@
               <input type="checkbox" id="showQrCheck" checked /> QR 표시
             </label>
           </div>
+          <div id="logoMiniPreview" class="photo-mini-preview" style="display:none;"></div>
           <div class="range-box" style="margin-top:7px;">
             <label><span>로고 크기</span><span id="logoScaleVal">105%</span></label>
             <input id="logoScale" type="range" min="80" max="140" step="5" value="105" />
@@ -1272,7 +1289,7 @@
       <div class="export-panel">
         <div>
           <h3 style="margin:0;font-size:15px;color:var(--navy);">명함 이미지 추출(PNG) · 연락처(.vcf) · 이메일 서명</h3>
-          <p style="margin:2px 0 0;font-size:12px;color:var(--muted);">명함 제작 사이트 업로드용 이미지 추출과 연락처·서명 내보내기를 지원합니다.</p>
+          <p style="margin:2px 0 0;font-size:12px;color:var(--muted);">선택한 사진·로고·QR·텍스트가 그대로 PNG 이미지로 추출됩니다.</p>
         </div>
 
         <div class="spec-bar">
@@ -1355,9 +1372,9 @@
         viewMode: "dual",
         activeSide: "front",
         photos: [
-          { id: 1, label: "사진 1 · 프로필", enabled: false, url: "", ratio: "ratio-34", fit: "cover", zoom: 100, posY: 25 },
-          { id: 2, label: "사진 2 · 연구자료", enabled: false, url: "", ratio: "ratio-11", fit: "cover", zoom: 100, posY: 50 },
-          { id: 3, label: "사진 3 · 캠퍼스", enabled: false, url: "", ratio: "ratio-169", fit: "cover", zoom: 100, posY: 50 }
+          { id: 1, label: "사진 1 · 프로필", enabled: false, url: "", name: "", ratio: "ratio-34", fit: "cover", zoom: 100, posY: 25 },
+          { id: 2, label: "사진 2 · 연구자료", enabled: false, url: "", name: "", ratio: "ratio-11", fit: "cover", zoom: 100, posY: 50 },
+          { id: 3, label: "사진 3 · 캠퍼스", enabled: false, url: "", name: "", ratio: "ratio-169", fit: "cover", zoom: 100, posY: 50 }
         ]
       };
 
@@ -1406,7 +1423,7 @@
         el.textContent = msg;
         el.className = "toast show";
         clearTimeout(window.__toastTimer);
-        window.__toastTimer = setTimeout(function () { el.className = "toast"; }, 2400);
+        window.__toastTimer = setTimeout(function () { el.className = "toast"; }, 2500);
       }
 
       function formatSpacedName(str) {
@@ -1444,123 +1461,170 @@
           "</div>";
       }
 
-      function readFileAsDataUrl(file, onSuccess, onError) {
+      function readImageFile(file, onLoaded) {
         if (!file) return;
         if (window.FileReader) {
           var reader = new FileReader();
           reader.onload = function () {
-            if (reader.result) onSuccess(String(reader.result));
-            else onError();
+            if (reader.result) {
+              onLoaded(String(reader.result));
+            } else {
+              onLoaded(URL.createObjectURL(file));
+            }
           };
           reader.onerror = function () {
-            try { onSuccess(URL.createObjectURL(file)); }
-            catch (e) { onError(); }
+            onLoaded(URL.createObjectURL(file));
           };
           reader.readAsDataURL(file);
         } else {
-          try { onSuccess(URL.createObjectURL(file)); }
-          catch (e) { onError(); }
+          onLoaded(URL.createObjectURL(file));
         }
       }
 
-      function renderPhotoControls() {
+      function updatePhotoBodyVisibility(idx) {
+        var p = state.photos[idx];
+        var body = byId("photoBody_" + idx);
+        var prev = byId("photoMini_" + idx);
+        if (body) body.style.display = p.enabled ? "block" : "none";
+        if (prev) {
+          if (p.enabled && p.url) {
+            prev.style.display = "flex";
+            prev.innerHTML = '<img src="' + p.url + '" alt="' + p.label + '" /><span>선택됨: ' + (p.name || "사진 파일") + "</span>";
+          } else {
+            prev.style.display = "none";
+            prev.innerHTML = "";
+          }
+        }
+      }
+
+      function initPhotoSlots() {
         var box = byId("photoSlotsContainer");
         if (!box) return;
         box.innerHTML = "";
+
         for (var i = 0; i < state.photos.length; i++) {
           (function (idx) {
             var p = state.photos[idx];
             var wrap = document.createElement("div");
             wrap.className = "photo-slot-card";
+            wrap.innerHTML =
+              '<div class="photo-slot-head">' +
+                '<span class="photo-slot-title">' + p.label + "</span>" +
+                '<label class="photo-slot-toggle"><input type="checkbox" id="photoEn_' + idx + '" /> 표시</label>' +
+              "</div>" +
+              '<div id="photoBody_' + idx + '" style="display:none;">' +
+                '<div class="upload-row">' +
+                  '<label class="btn btn-soft" style="cursor:pointer;padding:6px 10px;font-size:11px;">사진 선택<input type="file" accept="image/*" hidden id="photoFile_' + idx + '" /></label>' +
+                  '<select id="photoRatio_' + idx + '" style="width:auto;padding:6px 8px;font-size:11px;">' +
+                    '<option value="ratio-34">3:4 세로</option>' +
+                    '<option value="ratio-11">1:1 정사각</option>' +
+                    '<option value="ratio-169">16:9 가로</option>' +
+                  "</select>" +
+                  '<select id="photoFit_' + idx + '" style="width:auto;padding:6px 8px;font-size:11px;">' +
+                    '<option value="cover">Cover</option>' +
+                    '<option value="contain">Contain</option>' +
+                  "</select>" +
+                  '<button type="button" class="btn" style="padding:6px 8px;font-size:11px;" id="photoClr_' + idx + '">초기화</button>' +
+                "</div>" +
+                '<div id="photoMini_' + idx + '" class="photo-mini-preview" style="display:none;"></div>' +
+                '<div class="range-row">' +
+                  '<div class="range-box"><label><span>확대</span><span id="photoZoomVal_' + idx + '">' + p.zoom + '%</span></label>' +
+                    '<input type="range" min="100" max="150" step="2" value="' + p.zoom + '" id="photoZoom_' + idx + '" /></div>' +
+                  '<div class="range-box"><label><span>Y위치</span><span id="photoPosYVal_' + idx + '">' + p.posY + '%</span></label>' +
+                    '<input type="range" min="0" max="100" step="1" value="' + p.posY + '" id="photoPosY_' + idx + '" /></div>' +
+                "</div>" +
+              "</div>";
 
-            var head = document.createElement("div");
-            head.className = "photo-slot-head";
-            head.innerHTML =
-              '<span class="photo-slot-title">' + p.label + "</span>" +
-              '<label class="photo-slot-toggle"><input type="checkbox" ' + (p.enabled ? "checked" : "") + ' id="photoEn_' + idx + '" /> 표시</label>';
-            wrap.appendChild(head);
-
-            var body = document.createElement("div");
-            body.style.display = p.enabled ? "block" : "none";
-            body.innerHTML =
-              '<div class="upload-row">' +
-                '<label class="btn btn-soft" style="cursor:pointer;padding:6px 10px;font-size:11px;">사진 선택<input type="file" accept="image/*" hidden id="photoFile_' + idx + '" /></label>' +
-                '<select id="photoRatio_' + idx + '" style="width:auto;padding:6px 8px;font-size:11px;">' +
-                  '<option value="ratio-34"' + (p.ratio === "ratio-34" ? " selected" : "") + '>3:4 세로</option>' +
-                  '<option value="ratio-11"' + (p.ratio === "ratio-11" ? " selected" : "") + '>1:1 정사각</option>' +
-                  '<option value="ratio-169"' + (p.ratio === "ratio-169" ? " selected" : "") + '>16:9 가로</option>' +
-                '</select>' +
-                '<select id="photoFit_' + idx + '" style="width:auto;padding:6px 8px;font-size:11px;">' +
-                  '<option value="cover"' + (p.fit === "cover" ? " selected" : "") + '>Cover</option>' +
-                  '<option value="contain"' + (p.fit === "contain" ? " selected" : "") + '>Contain</option>' +
-                '</select>' +
-                '<button type="button" class="btn" style="padding:6px 8px;font-size:11px;" id="photoClr_' + idx + '">초기화</button>' +
-              '</div>' +
-              '<div class="range-row">' +
-                '<div class="range-box"><label><span>확대</span><span>' + p.zoom + '%</span></label>' +
-                  '<input type="range" min="100" max="150" step="2" value="' + p.zoom + '" id="photoZoom_' + idx + '" /></div>' +
-                '<div class="range-box"><label><span>Y위치</span><span>' + p.posY + '%</span></label>' +
-                  '<input type="range" min="0" max="100" step="1" value="' + p.posY + '" id="photoPosY_' + idx + '" /></div>' +
-              '</div>';
-            wrap.appendChild(body);
             box.appendChild(wrap);
 
             byId("photoEn_" + idx).addEventListener("change", function (e) {
               state.photos[idx].enabled = e.target.checked;
-              renderPhotoControls();
+              updatePhotoBodyVisibility(idx);
               renderVisuals();
             });
 
-            if (p.enabled) {
-              byId("photoFile_" + idx).addEventListener("change", function (e) {
-                var f = e.target.files && e.target.files[0];
-                if (!f) return;
-                readFileAsDataUrl(f, function (url) {
-                  state.photos[idx].url = url;
-                  renderVisuals();
-                  toast(p.label + " 이미지를 적용했습니다.");
-                }, function () {
-                  toast("이미지를 불러올 수 없습니다.");
-                });
-                e.target.value = "";
-              });
+            byId("photoFile_" + idx).addEventListener("change", function (e) {
+              var f = e.target.files && e.target.files[0];
+              if (!f) return;
+              state.photos[idx].enabled = true;
+              state.photos[idx].name = f.name;
+              byId("photoEn_" + idx).checked = true;
+              updatePhotoBodyVisibility(idx);
 
-              byId("photoRatio_" + idx).addEventListener("change", function (e) {
-                state.photos[idx].ratio = e.target.value;
+              readImageFile(f, function (url) {
+                state.photos[idx].url = url;
+                updatePhotoBodyVisibility(idx);
                 renderVisuals();
+                toast(p.label + " (" + f.name + ") 반영 완료");
               });
+              e.target.value = "";
+            });
 
-              byId("photoFit_" + idx).addEventListener("change", function (e) {
-                state.photos[idx].fit = e.target.value;
-                renderVisuals();
-              });
+            byId("photoRatio_" + idx).addEventListener("change", function (e) {
+              state.photos[idx].ratio = e.target.value;
+              renderVisuals();
+            });
 
-              byId("photoZoom_" + idx).addEventListener("input", function (e) {
-                state.photos[idx].zoom = Number(e.target.value);
-                renderPhotoControls();
-                renderVisuals();
-              });
+            byId("photoFit_" + idx).addEventListener("change", function (e) {
+              state.photos[idx].fit = e.target.value;
+              renderVisuals();
+            });
 
-              byId("photoPosY_" + idx).addEventListener("input", function (e) {
-                state.photos[idx].posY = Number(e.target.value);
-                renderPhotoControls();
-                renderVisuals();
-              });
+            byId("photoZoom_" + idx).addEventListener("input", function (e) {
+              state.photos[idx].zoom = Number(e.target.value);
+              byId("photoZoomVal_" + idx).textContent = state.photos[idx].zoom + "%";
+              renderVisuals();
+            });
 
-              byId("photoClr_" + idx).addEventListener("click", function () {
-                state.photos[idx].url = "";
-                state.photos[idx].zoom = 100;
-                state.photos[idx].posY = 25;
-                renderPhotoControls();
-                renderVisuals();
-              });
-            }
+            byId("photoPosY_" + idx).addEventListener("input", function (e) {
+              state.photos[idx].posY = Number(e.target.value);
+              byId("photoPosYVal_" + idx).textContent = state.photos[idx].posY + "%";
+              renderVisuals();
+            });
+
+            byId("photoClr_" + idx).addEventListener("click", function () {
+              state.photos[idx].url = "";
+              state.photos[idx].name = "";
+              state.photos[idx].zoom = 100;
+              state.photos[idx].posY = 25;
+              byId("photoZoom_" + idx).value = 100;
+              byId("photoPosY_" + idx).value = 25;
+              byId("photoZoomVal_" + idx).textContent = "100%";
+              byId("photoPosYVal_" + idx).textContent = "25%";
+              updatePhotoBodyVisibility(idx);
+              renderVisuals();
+            });
           })(i);
+        }
+      }
+
+      function syncPhotoInputsFromState() {
+        for (var i = 0; i < state.photos.length; i++) {
+          var p = state.photos[i];
+          if (byId("photoEn_" + i)) byId("photoEn_" + i).checked = p.enabled;
+          if (byId("photoRatio_" + i)) byId("photoRatio_" + i).value = p.ratio;
+          if (byId("photoFit_" + i)) byId("photoFit_" + i).value = p.fit;
+          if (byId("photoZoom_" + i)) byId("photoZoom_" + i).value = p.zoom;
+          if (byId("photoPosY_" + i)) byId("photoPosY_" + i).value = p.posY;
+          if (byId("photoZoomVal_" + i)) byId("photoZoomVal_" + i).textContent = p.zoom + "%";
+          if (byId("photoPosYVal_" + i)) byId("photoPosYVal_" + i).textContent = p.posY + "%";
+          updatePhotoBodyVisibility(i);
         }
       }
 
       function renderLogos() {
         if (byId("logoScaleVal")) byId("logoScaleVal").textContent = state.logoScale + "%";
+        var miniLogo = byId("logoMiniPreview");
+        if (miniLogo) {
+          if (state.customLogoUrl) {
+            miniLogo.style.display = "flex";
+            miniLogo.innerHTML = '<img src="' + state.customLogoUrl + '" alt="로고 미리보기" /><span>커스텀 로고 적용 중</span>';
+          } else {
+            miniLogo.style.display = "none";
+            miniLogo.innerHTML = "";
+          }
+        }
+
         var scale = state.logoScale / 100;
         var titleKo = state.collegeKo || "명지대학교";
         var isJa = state.backLang === "ja";
@@ -1610,9 +1674,7 @@
                 photosHtml += '<img src="' + p.url + '" alt="' + p.label + '" style="object-fit:' + p.fit +
                   ";object-position:50% " + p.posY + "%;transform:scale(" + sc + ');" />';
               } else {
-                photosHtml += '<div class="compact-photo-ph" style="transform:scale(' + sc + ');">' +
-                  (pIdx === 0 ? (state.nameKo ? state.nameKo.charAt(0) : "사진") : "사진 " + (pIdx + 1)) +
-                  "</div>";
+                photosHtml += '<div class="compact-photo-ph" style="transform:scale(' + sc + ');">사진 선택 필요</div>';
               }
               photosHtml += "</div>";
             }
@@ -1703,16 +1765,64 @@
         byId("btnSwapSide").textContent = state.activeSide === "front" ? "뒷면 보기" : "앞면 보기";
       }
 
-      function drawCardToCanvas(side) {
+      function loadImageElement(src) {
+        return new Promise(function (resolve) {
+          if (!src) { resolve(null); return; }
+          var img = new Image();
+          img.crossOrigin = "anonymous";
+          img.onload = function () { resolve(img); };
+          img.onerror = function () { resolve(null); };
+          img.src = src;
+        });
+      }
+
+      function drawFittedPhoto(ctx, img, x, y, w, h, photoObj) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(x, y, w, h);
+        ctx.clip();
+
+        ctx.fillStyle = "#E2E8F0";
+        ctx.fillRect(x, y, w, h);
+
+        if (img && img.naturalWidth && img.naturalHeight) {
+          var zoom = (photoObj.zoom || 100) / 100;
+          var iw = img.naturalWidth;
+          var ih = img.naturalHeight;
+          var scale;
+          if (photoObj.fit === "contain") {
+            scale = Math.min(w / iw, h / ih) * zoom;
+          } else {
+            scale = Math.max(w / iw, h / ih) * zoom;
+          }
+          var dw = iw * scale;
+          var dh = ih * scale;
+          var posFactor = Math.min(1, Math.max(0, (photoObj.posY !== undefined ? photoObj.posY : 50) / 100));
+          var dx = x + (w - dw) / 2;
+          var dy = y + (h - dh) * posFactor;
+          ctx.drawImage(img, dx, dy, dw, dh);
+        }
+        ctx.restore();
+
+        ctx.strokeStyle = "rgba(15, 23, 42, 0.25)";
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(x, y, w, h);
+      }
+
+      async function buildSideCanvas(side) {
         var dim = getSpecDims();
         var bleedPx = state.includeBleed ? 18 : 0;
-        var baseW = dim.w + bleedPx * 2;
-        var baseH = dim.h + bleedPx * 2;
         var scale = Number(state.exportScale) || 3;
+        var totalW = dim.w + bleedPx * 2;
+        var totalH = dim.h + bleedPx * 2;
+
+        var activePhotos = state.photos.filter(function (p) { return p.enabled && p.url; });
+        var loadedPhotos = await Promise.all(activePhotos.map(function (p) { return loadImageElement(p.url); }));
+        var logoImg = state.customLogoUrl ? await loadImageElement(state.customLogoUrl) : null;
 
         var canvas = document.createElement("canvas");
-        canvas.width = Math.round(baseW * scale);
-        canvas.height = Math.round(baseH * scale);
+        canvas.width = Math.round(totalW * scale);
+        canvas.height = Math.round(totalH * scale);
         var ctx = canvas.getContext("2d");
         ctx.scale(scale, scale);
 
@@ -1722,49 +1832,58 @@
         var roleColor = customInk || pal.role;
         var nameColor = (state.ink !== "1" && customInk) ? customInk : pal.fg;
 
-        // Background
-        var grad = ctx.createLinearGradient(0, 0, baseW, baseH);
+        var grad = ctx.createLinearGradient(0, 0, totalW, totalH);
         grad.addColorStop(0, pal.bg1);
         grad.addColorStop(1, pal.bg2);
         ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, baseW, baseH);
+        ctx.fillRect(0, 0, totalW, totalH);
 
-        // Bleed / Trim guide
         if (state.includeBleed) {
           ctx.save();
           ctx.setLineDash([5, 4]);
-          ctx.strokeStyle = "rgba(180, 83, 9, 0.55)";
+          ctx.strokeStyle = "rgba(180, 83, 9, 0.72)";
           ctx.lineWidth = 1;
           ctx.strokeRect(bleedPx, bleedPx, dim.w, dim.h);
           ctx.restore();
         }
 
-        var x0 = bleedPx + 32;
-        var y0 = bleedPx + 26;
-        var innerW = dim.w - 64;
-        var bottomY = bleedPx + dim.h - 24;
-
+        var x0 = bleedPx + 30;
+        var y0 = bleedPx + 24;
+        var innerW = dim.w - 60;
+        var bottomY = bleedPx + dim.h - 22;
         var isFront = side === "front";
         var isJa = !isFront && state.backLang === "ja";
 
-        // Top left brand
+        // Logo / Brand
         ctx.textAlign = "left";
-        ctx.fillStyle = pal.fg;
-        ctx.font = "800 18px " + fontFamily;
-        ctx.fillText(isFront ? (state.collegeKo || "명지대학교") : (isJa ? "明知大学" : (state.collegeKo || "명지대학교")), x0, y0 + 14);
-
-        ctx.fillStyle = pal.muted;
-        ctx.font = "700 10px " + fontFamily;
-        ctx.fillText("MYONGJI UNIVERSITY", x0, y0 + 28);
+        var lScale = (state.logoScale || 105) / 100;
+        if (logoImg && logoImg.naturalWidth && logoImg.naturalHeight) {
+          var maxH = 34 * lScale;
+          var maxW = 210 * lScale;
+          var rLogo = Math.min(maxW / logoImg.naturalWidth, maxH / logoImg.naturalHeight);
+          var lw = logoImg.naturalWidth * rLogo;
+          var lh = logoImg.naturalHeight * rLogo;
+          ctx.drawImage(logoImg, x0, y0, lw, lh);
+          ctx.fillStyle = pal.muted;
+          ctx.font = "700 9.5px " + fontFamily;
+          ctx.fillText("MYONGJI UNIVERSITY", x0, y0 + lh + 12);
+        } else {
+          ctx.fillStyle = pal.fg;
+          ctx.font = "800 " + Math.round(17 * lScale) + "px " + fontFamily;
+          ctx.fillText(isFront ? (state.collegeKo || "명지대학교") : (isJa ? "明知大学" : (state.collegeKo || "명지대학교")), x0, y0 + 14);
+          ctx.fillStyle = pal.muted;
+          ctx.font = "700 9.5px " + fontFamily;
+          ctx.fillText("MYONGJI UNIVERSITY", x0, y0 + 27);
+        }
 
         // Top right dept & specialty
         ctx.textAlign = "right";
         ctx.fillStyle = pal.sub;
-        ctx.font = "600 12px " + fontFamily;
-        var topLine1 = isFront ? state.deptKo : (isJa ? state.affilJa : state.affilEn);
-        var topLine2 = isFront ? state.specialtyKo : (isJa ? state.specialtyJa : state.specialtyKo);
-        ctx.fillText(topLine1 || "", x0 + innerW, y0 + 12);
-        ctx.fillText(topLine2 || "", x0 + innerW, y0 + 28);
+        ctx.font = "600 11.5px " + fontFamily;
+        var top1 = isFront ? state.deptKo : (isJa ? state.affilJa : state.affilEn);
+        var top2 = isFront ? state.specialtyKo : (isJa ? state.specialtyJa : state.specialtyKo);
+        ctx.fillText(top1 || "", x0 + innerW, y0 + 12);
+        ctx.fillText(top2 || "", x0 + innerW, y0 + 27);
 
         // Middle person block
         var midY = bleedPx + dim.h * 0.48;
@@ -1778,49 +1897,63 @@
 
         ctx.textAlign = "left";
         ctx.fillStyle = roleColor;
-        ctx.font = "700 13px " + fontFamily;
+        ctx.font = "700 12.5px " + fontFamily;
         ctx.fillText(roleText, x0, midY - 18);
 
         ctx.fillStyle = nameColor;
-        ctx.font = "800 30px " + fontFamily;
-        ctx.fillText(mainName, x0, midY + 12);
+        ctx.font = "800 28px " + fontFamily;
+        ctx.fillText(mainName, x0, midY + 10);
 
         ctx.fillStyle = pal.sub;
-        ctx.font = "600 12px " + fontFamily;
-        ctx.fillText(subLine, x0, midY + 32);
+        ctx.font = "600 11.5px " + fontFamily;
+        ctx.fillText(subLine, x0, midY + 29);
 
-        // QR box on right
+        // Right visuals: photos + QR
+        var rightCursorX = x0 + innerW;
+        var photoH = activePhotos.length === 1 ? 84 : (activePhotos.length === 2 ? 68 : 56);
+        var photoW = activePhotos.length === 1 ? 66 : (activePhotos.length === 2 ? 54 : 42);
+        var gap = 6;
+
+        for (var pIdx = activePhotos.length - 1; pIdx >= 0; pIdx--) {
+          rightCursorX -= photoW;
+          drawFittedPhoto(ctx, loadedPhotos[pIdx], rightCursorX, midY - photoH / 2, photoW, photoH, activePhotos[pIdx]);
+          rightCursorX -= gap;
+        }
+
         if (state.showQr) {
-          var qrSize = 72;
-          var qrX = x0 + innerW - qrSize;
-          var qrY = midY - 32;
+          var qrSize = 66;
+          rightCursorX -= qrSize;
+          var qrX = rightCursorX;
+          var qrY = midY - qrSize / 2;
+
           ctx.fillStyle = "#FFFFFF";
           ctx.fillRect(qrX, qrY, qrSize, qrSize);
           ctx.strokeStyle = "#CBD5E1";
+          ctx.lineWidth = 1;
           ctx.strokeRect(qrX, qrY, qrSize, qrSize);
 
           var seed = 0;
           var s = (state.nameKo || "") + (state.email || "");
           for (var i = 0; i < s.length; i++) seed = (seed * 31 + s.charCodeAt(i)) % 99991;
-          var cell = 7;
-          var gridStartX = qrX + 11.5;
-          var gridStartY = qrY + 8;
+          var cell = 6.5;
+          var gsX = qrX + 10.2;
+          var gsY = qrY + 7;
           ctx.fillStyle = "#18181B";
           for (var r = 0; r < 7; r++) {
             for (var c = 0; c < 7; c++) {
               var finder = (r < 2 && c < 2) || (r < 2 && c > 4) || (r > 4 && c < 2);
               if (finder || (((r * 7 + c + seed) % 3) === 0)) {
-                ctx.fillRect(gridStartX + c * cell, gridStartY + r * cell, cell - 1, cell - 1);
+                ctx.fillRect(gsX + c * cell, gsY + r * cell, cell - 1, cell - 1);
               }
             }
           }
           ctx.fillStyle = "#57534E";
-          ctx.font = "800 7px sans-serif";
+          ctx.font = "800 6.5px sans-serif";
           ctx.textAlign = "center";
           ctx.fillText("PROFILE QR", qrX + qrSize / 2, qrY + qrSize - 5);
         }
 
-        // Rule & Footer
+        // Footer rule & info
         ctx.strokeStyle = pal.rule;
         ctx.lineWidth = 1;
         ctx.beginPath();
@@ -1830,7 +1963,7 @@
 
         ctx.textAlign = "left";
         ctx.fillStyle = pal.fg;
-        ctx.font = "600 12px " + fontFamily;
+        ctx.font = "600 11.5px " + fontFamily;
         ctx.fillText("T. " + (state.tel || "-"), x0, bottomY - 10);
 
         ctx.textAlign = "right";
@@ -1838,7 +1971,7 @@
 
         ctx.textAlign = "left";
         ctx.fillStyle = pal.muted;
-        ctx.font = "500 10.5px " + fontFamily;
+        ctx.font = "500 10px " + fontFamily;
         var addr = isFront ? state.addressKo : (isJa ? state.addressJa : state.addressEn);
         ctx.fillText(addr || "", x0, bottomY + 6);
 
@@ -1853,17 +1986,25 @@
           a.click();
           toast(filename + " 파일을 추출했습니다.");
         } catch (e) {
-          toast("이미지 추출 중 오류가 발생했습니다. (인쇄/PDF 저장을 이용해 주세요)");
+          toast("이미지 보안 정책(CORS)으로 PNG 추출이 차단되었습니다. [인쇄 / PDF 저장]을 이용해 주세요.");
         }
       }
 
-      function exportBothPng() {
-        var cFront = drawCardToCanvas("front");
-        var cBack = drawCardToCanvas("back");
+      async function exportSingleSide(side) {
+        toast("사진·로고·정보를 반영해 PNG를 생성 중입니다...");
+        var canvas = await buildSideCanvas(side);
+        var suffix = side === "front" ? "_앞면_국문_" : (state.backLang === "ja" ? "_뒷면_일문_" : "_뒷면_영문_");
+        downloadCanvasPng(canvas, (state.nameKo || "명함") + suffix + state.cardSpec + ".png");
+      }
+
+      async function exportBothPng() {
+        toast("앞·뒷면 합본 PNG를 생성 중입니다...");
+        var cFront = await buildSideCanvas("front");
+        var cBack = await buildSideCanvas("back");
         var gap = 24 * (Number(state.exportScale) || 3);
 
         var combined = document.createElement("canvas");
-        combined.width = cFront.width;
+        combined.width = Math.max(cFront.width, cBack.width);
         combined.height = cFront.height + cBack.height + gap;
         var ctx = combined.getContext("2d");
         ctx.fillStyle = "#E2E8F0";
@@ -1883,10 +2024,10 @@
         if (byId("cardSpecSelect")) byId("cardSpecSelect").value = state.cardSpec;
         if (byId("exportScaleSelect")) byId("exportScaleSelect").value = String(state.exportScale);
         if (byId("bleedCheck")) byId("bleedCheck").checked = state.includeBleed;
+        syncPhotoInputsFromState();
       }
 
       function renderAll() {
-        renderPhotoControls();
         renderLogos();
         renderVisuals();
         renderTexts();
@@ -1932,12 +2073,11 @@
         });
 
         byId("btnExportFrontPng").addEventListener("click", function () {
-          downloadCanvasPng(drawCardToCanvas("front"), (state.nameKo || "명함") + "_앞면_국문_" + state.cardSpec + ".png");
+          exportSingleSide("front");
         });
 
         byId("btnExportBackPng").addEventListener("click", function () {
-          var langTag = state.backLang === "ja" ? "뒷면_일문" : "뒷면_영문";
-          downloadCanvasPng(drawCardToCanvas("back"), (state.nameKo || "명함") + "_" + langTag + "_" + state.cardSpec + ".png");
+          exportSingleSide("back");
         });
 
         byId("btnExportBothPng").addEventListener("click", exportBothPng);
@@ -1950,12 +2090,10 @@
         byId("logoFileInput").addEventListener("change", function (e) {
           var f = e.target.files && e.target.files[0];
           if (!f) return;
-          readFileAsDataUrl(f, function (url) {
+          readImageFile(f, function (url) {
             state.customLogoUrl = url;
             renderLogos();
-            toast("로고 파일을 적용했습니다.");
-          }, function () {
-            toast("로고 파일을 읽을 수 없습니다.");
+            toast("로고 (" + f.name + ")를 적용했습니다.");
           });
           e.target.value = "";
         });
@@ -2097,9 +2235,9 @@
           state.viewMode = "dual";
           state.activeSide = "front";
           state.photos = [
-            { id: 1, label: "사진 1 · 프로필", enabled: false, url: "", ratio: "ratio-34", fit: "cover", zoom: 100, posY: 25 },
-            { id: 2, label: "사진 2 · 연구자료", enabled: false, url: "", ratio: "ratio-11", fit: "cover", zoom: 100, posY: 50 },
-            { id: 3, label: "사진 3 · 캠퍼스", enabled: false, url: "", ratio: "ratio-169", fit: "cover", zoom: 100, posY: 50 }
+            { id: 1, label: "사진 1 · 프로필", enabled: false, url: "", name: "", ratio: "ratio-34", fit: "cover", zoom: 100, posY: 25 },
+            { id: 2, label: "사진 2 · 연구자료", enabled: false, url: "", name: "", ratio: "ratio-11", fit: "cover", zoom: 100, posY: 50 },
+            { id: 3, label: "사진 3 · 캠퍼스", enabled: false, url: "", name: "", ratio: "ratio-169", fit: "cover", zoom: 100, posY: 50 }
           ];
           byId("logoFileInput").value = "";
           syncInputs();
@@ -2175,6 +2313,7 @@
         });
       }
 
+      initPhotoSlots();
       bindEvents();
       syncInputs();
       renderAll();
