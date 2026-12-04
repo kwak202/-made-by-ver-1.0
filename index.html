@@ -264,6 +264,39 @@
       resize: vertical;
     }
 
+    .qr-url-panel {
+      background: #F8FAFC;
+      border: 1px solid #DCE5F2;
+      border-radius: 10px;
+      padding: 10px 11px;
+      margin-top: 8px;
+    }
+
+    .qr-preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .qr-mini-btn {
+      padding: 4px 8px;
+      font-size: 10.5px;
+      border-radius: 7px;
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: #0B1F44;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .qr-url-caption {
+      font-size: 10.5px;
+      color: #64748B;
+      margin-top: 5px;
+      word-break: break-all;
+    }
+
     .official-ui-box {
       background: #F8FAFC;
       border: 1px solid #DCE5F2;
@@ -330,18 +363,25 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .photo-slot-title {
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--navy);
+    }
+
+    .photo-side-toggles {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
     }
 
     .photo-slot-toggle {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       font-size: 11px;
       font-weight: 700;
       color: #334155;
@@ -743,6 +783,9 @@
       font-size: 10.5px;
       font-weight: 700;
       margin-bottom: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .name-ko-spaced {
@@ -765,10 +808,20 @@
       text-overflow: ellipsis;
     }
 
+    .name-lab-line {
+      font-size: 9.5px;
+      font-weight: 700;
+      margin-top: 2px;
+      color: var(--card-sub);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
     .en-card-affil {
       font-size: 9.5px;
       font-weight: 600;
-      margin-top: 4px;
+      margin-top: 3px;
       line-height: 1.3;
       color: var(--card-sub);
       display: -webkit-box;
@@ -787,12 +840,12 @@
     }
 
     .qr-box {
-      width: 54px;
-      height: 54px;
+      width: 66px;
+      height: 76px;
       border-radius: 6px;
       background: #FFFFFF;
       border: 1px solid #E2E8F0;
-      padding: 4px;
+      padding: 4px 4px 3px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -801,24 +854,24 @@
       color: #18181B;
     }
 
-    .qr-grid {
-      width: 36px;
-      height: 36px;
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      grid-template-rows: repeat(7, 1fr);
-      gap: 1px;
+    .qr-canvas {
+      width: 56px;
+      height: 56px;
+      display: block;
+      image-rendering: pixelated;
     }
 
-    .qr-cell { background: #18181B; }
-    .qr-cell.empty { background: transparent; }
-
     .qr-caption {
-      font-size: 6px;
+      font-size: 5.5px;
       font-weight: 800;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
       color: #57534E;
       line-height: 1;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
     }
 
     .compact-photos-wrap {
@@ -892,12 +945,15 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      font-size: 10px;
+      flex-wrap: wrap;
+      gap: 4px 10px;
+      font-size: 9.5px;
       font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .footer-contact-item {
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
     .footer-addr {
@@ -999,7 +1055,7 @@
         <span class="brand-badge">MJU WORKSHOP · VER 1.0</span>
         <div>
           <h1>명지대학교 교원 명함 공작소 ver 1.0 (일어일문학전공 제작)</h1>
-          <p>인문대학 일어일문학전공 · 앞면 국문 / 뒷면 영문·일문 선택 · 10종 디자인·폰트·색상 · 사진·로고 반영</p>
+          <p>인문대학 일어일문학전공 · 앞면 국문 / 뒷면 영문·일문 선택 · 10종 디자인·폰트·색상 · 홈페이지 URL QR 생성</p>
         </div>
       </div>
       <div class="toolbar-actions">
@@ -1015,11 +1071,11 @@
     <aside class="panel">
       <div class="panel-header">
         <h2>프로필 및 커스터마이즈</h2>
-        <span style="font-size:11px;color:var(--muted);font-weight:700;">사진 · 로고 즉시 반영</span>
+        <span style="font-size:11px;color:var(--muted);font-weight:700;">URL QR · 사진 · 로고 반영</span>
       </div>
       <div class="panel-body">
         <div class="section-box">
-          <div class="section-title">1. 인적 · 직위 · 학위 · 전공</div>
+          <div class="section-title">1. 인적 · 직위 · 학위 · 전공 · 연구소</div>
           <div class="grid-2">
             <div class="field">
               <label for="nameKo">성명 (국문)</label>
@@ -1068,6 +1124,21 @@
             <div class="field">
               <label for="specialtyJa">専門分野 (日本語)</label>
               <input id="specialtyJa" type="text" value="日本近現代文学・比較文学" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="labName">연구소 (이름 아래 표기)</label>
+              <input id="labName" type="text" placeholder="예: 한일비교문화연구소" value="" />
+            </div>
+            <div class="field">
+              <label for="labDisplayMode">연구소 넣기 (면 선택)</label>
+              <select id="labDisplayMode">
+                <option value="none" selected>선택 안 함 (표시 안 함)</option>
+                <option value="front">앞면(국문)에 넣기</option>
+                <option value="back">뒷면(영/일문)에 넣기</option>
+                <option value="both">앞·뒷면 모두 넣기</option>
+              </select>
             </div>
           </div>
         </div>
@@ -1121,7 +1192,7 @@
         </div>
 
         <div class="section-box">
-          <div class="section-title">3. 공식 로고 · QR · 다중 사진</div>
+          <div class="section-title">3. 공식 로고 · 홈페이지 QR · 사진1~3 (국문/외국어 개별 표시)</div>
           <div class="official-ui-box">
             명지대학교 공식 로고 다운로드:<br />
             <a href="https://www.mju.ac.kr/mjukr/329/subview.do" target="_blank" rel="noopener noreferrer">https://www.mju.ac.kr/mjukr/329/subview.do</a>
@@ -1142,6 +1213,19 @@
             <input id="logoScale" type="range" min="80" max="140" step="5" value="105" />
           </div>
 
+          <div class="qr-url-panel">
+            <div class="field" style="margin-bottom:4px;">
+              <label for="qrUrlInput">QR 연결 홈페이지 URL (연구소 · 교수 개인 홈페이지)</label>
+              <input id="qrUrlInput" type="url" placeholder="https://lab.mju.ac.kr 또는 https://professor.mju.ac.kr" value="https://www.mju.ac.kr" />
+            </div>
+            <div class="qr-preset-row">
+              <button type="button" class="qr-mini-btn" id="btnQrLabPreset">연구소 홈페이지 예시</button>
+              <button type="button" class="qr-mini-btn" id="btnQrProfPreset">교수 개인 홈페이지 예시</button>
+              <button type="button" class="qr-mini-btn" id="btnQrMjuPreset">명지대 기본</button>
+            </div>
+            <div class="qr-url-caption" id="qrNormalizedPreview">QR 인코딩 주소: https://www.mju.ac.kr</div>
+          </div>
+
           <div id="photoSlotsContainer"></div>
         </div>
 
@@ -1149,7 +1233,7 @@
           <div class="section-title">4. 텍스트 자동 추출</div>
           <div class="field">
             <label for="parseInput">프로필 텍스트 붙여넣기</label>
-            <textarea id="parseInput" placeholder="예: 곽명지 문학박사 교수 인문대학 일어일문학과 02-300-0564 kwakmyongji@mju.ac.kr"></textarea>
+            <textarea id="parseInput" placeholder="예: 곽명지 문학박사 교수 인문대학 일어일문학과 02-300-0564 010-3000-0564 kwakmyongji@mju.ac.kr"></textarea>
           </div>
           <button type="button" class="btn btn-primary" id="btnParseText">정보 추출 적용</button>
         </div>
@@ -1236,15 +1320,17 @@
                   <div class="role-line" id="outRoleLineKo">교수 · 문학박사</div>
                   <div class="name-ko-spaced" id="outNameKoSpaced">곽 명 지</div>
                   <div class="name-sub-en" id="outNameEnSub">Kwak, Myongji</div>
+                  <div class="name-lab-line" id="outLabLineKo" style="display:none;"></div>
                 </div>
                 <div class="card-visual-col" id="frontVisualCol"></div>
               </div>
 
               <div class="card-foot-block">
                 <div class="card-rule"></div>
-                <div class="footer-line">
-                  <span>T. <span id="outTelKo">02-300-0564</span></span>
-                  <span>E. <span id="outEmailKo">kwakmyongji@mju.ac.kr</span></span>
+                <div class="footer-line" id="outContactLineKo">
+                  <span class="footer-contact-item">T. <span id="outTelKo">02-300-0564</span></span>
+                  <span class="footer-contact-item" id="outMobileWrapKo">M. <span id="outMobileKo">010-3000-0564</span></span>
+                  <span class="footer-contact-item">E. <span id="outEmailKo">kwakmyongji@mju.ac.kr</span></span>
                 </div>
                 <div class="footer-addr" id="outAddressKo">서울특별시 서대문구 거북골로 34 명지대학교 인문캠퍼스</div>
               </div>
@@ -1270,6 +1356,7 @@
                 <div class="card-person-col">
                   <div class="role-line" id="outRoleLineBack">Professor · Ph.D.</div>
                   <div class="name-ko-spaced" id="outNameBackMain" style="letter-spacing:0.06em;font-size:20px;">Kwak, Myongji</div>
+                  <div class="name-lab-line" id="outLabLineBack" style="display:none;"></div>
                   <div class="en-card-affil" id="outAffilBack">Dept. of Japanese Language &amp; Literature, Myongji University</div>
                 </div>
                 <div class="card-visual-col" id="backVisualCol"></div>
@@ -1277,9 +1364,10 @@
 
               <div class="card-foot-block">
                 <div class="card-rule"></div>
-                <div class="footer-line">
-                  <span>T. <span id="outTelBack">02-300-0564</span></span>
-                  <span>E. <span id="outEmailBack">kwakmyongji@mju.ac.kr</span></span>
+                <div class="footer-line" id="outContactLineBack">
+                  <span class="footer-contact-item">T. <span id="outTelBack">02-300-0564</span></span>
+                  <span class="footer-contact-item" id="outMobileWrapBack">M. <span id="outMobileBack">010-3000-0564</span></span>
+                  <span class="footer-contact-item">E. <span id="outEmailBack">kwakmyongji@mju.ac.kr</span></span>
                 </div>
                 <div class="footer-addr" id="outAddressBack">34 Geobukgol-ro, Seodaemun-gu, Seoul 03674, Republic of Korea</div>
               </div>
@@ -1291,7 +1379,7 @@
       <div class="export-panel">
         <div>
           <h3 style="margin:0;font-size:15px;color:var(--navy);">명함 PDF · PNG 출력 · 연락처(.vcf) · 이메일 서명</h3>
-          <p style="margin:2px 0 0;font-size:12px;color:var(--muted);">미리보기의 사진·로고·QR·텍스트가 그대로 PDF와 PNG로 저장됩니다.</p>
+          <p style="margin:2px 0 0;font-size:12px;color:var(--muted);">미리보기의 홈페이지 QR·사진·로고·텍스트가 그대로 PDF와 PNG로 저장됩니다.</p>
         </div>
 
         <div class="spec-bar">
@@ -1304,7 +1392,6 @@
           </select>
 
           <span>이미지 해상도: <strong>600 DPI</strong></span>
-
         </div>
 
         <div class="export-buttons">
@@ -1345,6 +1432,8 @@
         specialtyKo: "일본근현대문학 · 비교문학",
         positionEn: "Professor, Japanese Literature",
         specialtyJa: "日本近現代文学・比較文学",
+        labName: "",
+        labDisplayMode: "none",
         collegeKo: "명지대학교",
         deptKo: "인문대학 일어일문학과",
         affilEn: "Dept. of Japanese Language & Literature, Myongji University",
@@ -1360,15 +1449,16 @@
         customLogoUrl: "",
         logoScale: 105,
         showQr: true,
+        qrUrl: "https://www.mju.ac.kr",
         theme: "1",
         font: "1",
         ink: "1",
         viewMode: "dual",
         activeSide: "front",
         photos: [
-          { id: 1, label: "사진 1 · 프로필", enabled: false, url: "", name: "", ratio: "ratio-34", fit: "cover", zoom: 100, posY: 25 },
-          { id: 2, label: "사진 2 · 연구자료", enabled: false, url: "", name: "", ratio: "ratio-11", fit: "cover", zoom: 100, posY: 50 },
-          { id: 3, label: "사진 3 · 캠퍼스", enabled: false, url: "", name: "", ratio: "ratio-169", fit: "cover", zoom: 100, posY: 50 }
+          { id: 1, label: "사진1", showFront: false, showBack: false, url: "", name: "", ratio: "ratio-34", fit: "cover", zoom: 100, posY: 25 },
+          { id: 2, label: "사진2", showFront: false, showBack: false, url: "", name: "", ratio: "ratio-11", fit: "cover", zoom: 100, posY: 50 },
+          { id: 3, label: "사진3", showFront: false, showBack: false, url: "", name: "", ratio: "ratio-169", fit: "cover", zoom: 100, posY: 50 }
         ]
       };
 
@@ -1380,6 +1470,13 @@
         el.className = "toast show";
         clearTimeout(window.__toastTimer);
         window.__toastTimer = setTimeout(function () { el.className = "toast"; }, 2500);
+      }
+
+      function normalizeQrUrl(raw) {
+        var trimmed = (raw || "").trim();
+        if (!trimmed) return "https://www.mju.ac.kr";
+        if (/^(https?:\/\/|mailto:|tel:)/i.test(trimmed)) return trimmed;
+        return "https://" + trimmed;
       }
 
       function formatSpacedName(str) {
@@ -1399,25 +1496,363 @@
         }
       }
 
-      function buildQrHtml(seedText) {
-        var seed = 0;
-        var s = seedText || "MJU";
-        for (var i = 0; i < s.length; i++) seed = (seed * 31 + s.charCodeAt(i)) % 99991;
-        var cells = "";
-        for (var r = 0; r < 7; r++) {
-          for (var c = 0; c < 7; c++) {
-            var isFinder = (r < 2 && c < 2) || (r < 2 && c > 4) || (r > 4 && c < 2);
-            var bit = isFinder ? true : (((r * 7 + c + seed) % 3) === 0);
-            cells += '<span class="qr-cell' + (bit ? "" : " empty") + '"></span>';
+      /* ── Standard QR Code (Version 1..6 Byte Mode, Error Correction L) ── */
+      var QRGenerator = (function () {
+        var EXP = new Uint8Array(256);
+        var LOG = new Uint8Array(256);
+        var val = 1;
+        for (var i = 0; i < 255; i++) {
+          EXP[i] = val;
+          LOG[val] = i;
+          val <<= 1;
+          if (val & 0x100) val ^= 0x11d;
+        }
+        for (var j = 255; j < 512; j++) EXP[j] = EXP[j - 255];
+
+        function gfMul(a, b) {
+          if (a === 0 || b === 0) return 0;
+          return EXP[(LOG[a] + LOG[b]) % 255];
+        }
+
+        function rsGeneratorPoly(ecLen) {
+          var poly = [1];
+          for (var i = 0; i < ecLen; i++) {
+            var next = new Array(poly.length + 1).fill(0);
+            var factor = EXP[i];
+            for (var j = 0; j < poly.length; j++) {
+              next[j] ^= poly[j];
+              next[j + 1] ^= gfMul(poly[j], factor);
+            }
+            poly = next;
+          }
+          return poly.slice(1);
+        }
+
+        function rsEncode(data, ecLen) {
+          var gen = rsGeneratorPoly(ecLen);
+          var rem = new Array(ecLen).fill(0);
+          for (var i = 0; i < data.length; i++) {
+            var factor = data[i] ^ rem[0];
+            rem.shift();
+            rem.push(0);
+            for (var j = 0; j < ecLen; j++) {
+              rem[j] ^= gfMul(gen[j], factor);
+            }
+          }
+          return rem;
+        }
+
+        var SPECS = [
+          [1, 21, 19, 7],
+          [2, 25, 34, 10],
+          [3, 29, 55, 15],
+          [4, 33, 80, 20],
+          [5, 37, 108, 26],
+          [6, 41, 136, 18]
+        ];
+
+        function toUtf8Bytes(str) {
+          var bytes = [];
+          for (var i = 0; i < str.length; i++) {
+            var code = str.charCodeAt(i);
+            if (code < 0x80) {
+              bytes.push(code);
+            } else if (code < 0x800) {
+              bytes.push(0xc0 | (code >> 6), 0x80 | (code & 0x3f));
+            } else if (code >= 0xd800 && code <= 0xdbff && i + 1 < str.length) {
+              var next = str.charCodeAt(++i);
+              var cp = 0x10000 + ((code - 0xd800) << 10) + (next - 0xdc00);
+              bytes.push(
+                0xf0 | (cp >> 18),
+                0x80 | ((cp >> 12) & 0x3f),
+                0x80 | ((cp >> 6) & 0x3f),
+                0x80 | (cp & 0x3f)
+              );
+            } else {
+              bytes.push(0xe0 | (code >> 12), 0x80 | ((code >> 6) & 0x3f), 0x80 | (code & 0x3f));
+            }
+          }
+          return bytes;
+        }
+
+        function placeFinder(matrix, reserved, r0, c0, size) {
+          for (var r = -1; r <= 7; r++) {
+            for (var c = -1; c <= 7; c++) {
+              var rr = r0 + r;
+              var cc = c0 + c;
+              if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+              var dark =
+                r >= 0 && r <= 6 && (c === 0 || c === 6) ||
+                c >= 0 && c <= 6 && (r === 0 || r === 6) ||
+                (r >= 2 && r <= 4 && c >= 2 && c <= 4);
+              matrix[rr][cc] = dark;
+              reserved[rr][cc] = true;
+            }
           }
         }
-        return '<div class="qr-box" title="연락처 QR">' +
-          '<div class="qr-grid">' + cells + "</div>" +
-          '<div class="qr-caption">PROFILE QR</div>' +
-          "</div>";
-      }
 
-      // 큰 사진은 줄여서 저장하고, 열 수 없는 형식(HEIC 등)은 알려 준다
+        function placeAlignment(matrix, reserved, centerR, centerC) {
+          for (var r = -2; r <= 2; r++) {
+            for (var c = -2; c <= 2; c++) {
+              var rr = centerR + r;
+              var cc = centerC + c;
+              if (reserved[rr][cc]) continue;
+              var dark = Math.abs(r) === 2 || Math.abs(c) === 2 || (r === 0 && c === 0);
+              matrix[rr][cc] = dark;
+              reserved[rr][cc] = true;
+            }
+          }
+        }
+
+        function reserveFormatArea(reserved, size) {
+          for (var i = 0; i < 8; i++) {
+            if (i < size) {
+              reserved[8][i] = true;
+              reserved[i][8] = true;
+              reserved[8][size - 1 - i] = true;
+              reserved[size - 1 - i][8] = true;
+            }
+          }
+          reserved[8][8] = true;
+          reserved[size - 8][8] = true;
+        }
+
+        function maskFn(maskId, r, c) {
+          switch (maskId) {
+            case 0: return (r + c) % 2 === 0;
+            case 1: return r % 2 === 0;
+            case 2: return c % 3 === 0;
+            case 3: return (r + c) % 3 === 0;
+            case 4: return (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0;
+            case 5: return ((r * c) % 2) + ((r * c) % 3) === 0;
+            case 6: return (((r * c) % 2) + ((r * c) % 3)) % 2 === 0;
+            default: return (((r + c) % 2) + ((r * c) % 3)) % 2 === 0;
+          }
+        }
+
+        var FORMAT_BITS = [
+          0x77c4, 0x72f3, 0x7daa, 0x789d, 0x662f, 0x6318, 0x6c41, 0x6976
+        ];
+
+        function writeFormatInfo(matrix, size, maskId) {
+          var bits = FORMAT_BITS[maskId & 7];
+          for (var i = 0; i < 15; i++) {
+            var bit = ((bits >> (14 - i)) & 1) === 1;
+            if (i < 6) matrix[8][i] = bit;
+            else if (i === 6) matrix[8][7] = bit;
+            else if (i === 7) matrix[8][8] = bit;
+            else if (i === 8) matrix[7][8] = bit;
+            else matrix[14 - i][8] = bit;
+
+            if (i < 8) {
+              matrix[size - 1 - i][8] = bit;
+            } else {
+              matrix[8][size - 15 + i] = bit;
+            }
+          }
+        }
+
+        function scoreMatrix(matrix, size) {
+          var penalty = 0;
+          for (var r = 0; r < size; r++) {
+            var runH = 1;
+            var runV = 1;
+            for (var c = 1; c < size; c++) {
+              if (matrix[r][c] === matrix[r][c - 1]) {
+                runH++;
+              } else {
+                if (runH >= 5) penalty += 3 + (runH - 5);
+                runH = 1;
+              }
+              if (matrix[c][r] === matrix[c - 1][r]) {
+                runV++;
+              } else {
+                if (runV >= 5) penalty += 3 + (runV - 5);
+                runV = 1;
+              }
+            }
+            if (runH >= 5) penalty += 3 + (runH - 5);
+            if (runV >= 5) penalty += 3 + (runV - 5);
+          }
+          for (var r2 = 0; r2 < size - 1; r2++) {
+            for (var c2 = 0; c2 < size - 1; c2++) {
+              var v = matrix[r2][c2];
+              if (v === matrix[r2][c2 + 1] && v === matrix[r2 + 1][c2] && v === matrix[r2 + 1][c2 + 1]) {
+                penalty += 3;
+              }
+            }
+          }
+          return penalty;
+        }
+
+        function createMatrix(text) {
+          var bytes = toUtf8Bytes(text || "https://www.mju.ac.kr");
+          var chosen = SPECS[SPECS.length - 1];
+          for (var s = 0; s < SPECS.length; s++) {
+            var countBits = SPECS[s][0] < 10 ? 8 : 16;
+            var maxPayloadBytes = SPECS[s][2] - Math.ceil((4 + countBits) / 8);
+            if (bytes.length <= maxPayloadBytes) {
+              chosen = SPECS[s];
+              break;
+            }
+          }
+
+          var version = chosen[0];
+          var size = chosen[1];
+          var dataCapacity = chosen[2];
+          var ecLen = chosen[3];
+          var countBits = version < 10 ? 8 : 16;
+
+          var bits = [];
+          function pushBits(num, len) {
+            for (var b = len - 1; b >= 0; b--) {
+              bits.push((num >> b) & 1);
+            }
+          }
+
+          pushBits(4, 4);
+          pushBits(bytes.length, countBits);
+          for (var i = 0; i < bytes.length; i++) {
+            pushBits(bytes[i], 8);
+          }
+
+          var totalDataBits = dataCapacity * 8;
+          var termLen = Math.min(4, totalDataBits - bits.length);
+          if (termLen > 0) pushBits(0, termLen);
+          while (bits.length % 8 !== 0 && bits.length < totalDataBits) bits.push(0);
+
+          var codewords = [];
+          for (var k = 0; k < bits.length; k += 8) {
+            var byteVal = 0;
+            for (var n = 0; n < 8; n++) {
+              byteVal = (byteVal << 1) | (bits[k + n] || 0);
+            }
+            codewords.push(byteVal);
+          }
+
+          var padToggle = 0;
+          while (codewords.length < dataCapacity) {
+            codewords.push(padToggle % 2 === 0 ? 0xec : 0x11);
+            padToggle++;
+          }
+
+          var allCodewords = [];
+          if (version === 6) {
+            var half = Math.floor(dataCapacity / 2);
+            var b1 = codewords.slice(0, half);
+            var b2 = codewords.slice(half);
+            var ec1 = rsEncode(b1, ecLen);
+            var ec2 = rsEncode(b2, ecLen);
+            for (var d = 0; d < Math.max(b1.length, b2.length); d++) {
+              if (d < b1.length) allCodewords.push(b1[d]);
+              if (d < b2.length) allCodewords.push(b2[d]);
+            }
+            for (var e = 0; e < ecLen; e++) {
+              allCodewords.push(ec1[e]);
+              allCodewords.push(ec2[e]);
+            }
+          } else {
+            var ec = rsEncode(codewords, ecLen);
+            allCodewords = codewords.concat(ec);
+          }
+
+          var baseMatrix = Array.from({ length: size }, function () { return new Array(size).fill(false); });
+          var reserved = Array.from({ length: size }, function () { return new Array(size).fill(false); });
+
+          placeFinder(baseMatrix, reserved, 0, 0, size);
+          placeFinder(baseMatrix, reserved, 0, size - 7, size);
+          placeFinder(baseMatrix, reserved, size - 7, 0, size);
+
+          for (var t = 8; t < size - 8; t++) {
+            var timingBit = t % 2 === 0;
+            if (!reserved[6][t]) { baseMatrix[6][t] = timingBit; reserved[6][t] = true; }
+            if (!reserved[t][6]) { baseMatrix[t][6] = timingBit; reserved[t][6] = true; }
+          }
+
+          if (version >= 2) {
+            var alignPos = version === 2 ? [18] : version === 3 ? [22] : version === 4 ? [26] : version === 5 ? [30] : [18, 34];
+            for (var ar = 0; ar < alignPos.length; ar++) {
+              for (var ac = 0; ac < alignPos.length; ac++) {
+                placeAlignment(baseMatrix, reserved, alignPos[ar], alignPos[ac]);
+              }
+            }
+          }
+
+          reserveFormatArea(reserved, size);
+
+          var bitIdx = 0;
+          var upward = true;
+          for (var col = size - 1; col >= 1; col -= 2) {
+            if (col === 6) col = 5;
+            for (var step = 0; step < size; step++) {
+              var row = upward ? (size - 1 - step) : step;
+              for (var sub = 0; sub < 2; sub++) {
+                var c = col - sub;
+                if (!reserved[row][c]) {
+                  var bitVal = 0;
+                  if (bitIdx < allCodewords.length * 8) {
+                    var cwIdx = Math.floor(bitIdx / 8);
+                    var bitPos = 7 - (bitIdx % 8);
+                    bitVal = (allCodewords[cwIdx] >> bitPos) & 1;
+                    bitIdx++;
+                  }
+                  baseMatrix[row][c] = bitVal === 1;
+                }
+              }
+            }
+            upward = !upward;
+          }
+
+          var bestMatrix = null;
+          var bestScore = Infinity;
+          for (var m = 0; m < 8; m++) {
+            var candidate = baseMatrix.map(function (r) { return r.slice(); });
+            for (var rr = 0; rr < size; rr++) {
+              for (var cc = 0; cc < size; cc++) {
+                if (!reserved[rr][cc] && maskFn(m, rr, cc)) {
+                  candidate[rr][cc] = !candidate[rr][cc];
+                }
+              }
+            }
+            writeFormatInfo(candidate, size, m);
+            var sc = scoreMatrix(candidate, size);
+            if (sc < bestScore) {
+              bestScore = sc;
+              bestMatrix = candidate;
+            }
+          }
+
+          return { size: size, matrix: bestMatrix };
+        }
+
+        function drawToCanvas(canvas, text, quietModules) {
+          var quiet = quietModules === undefined ? 2 : quietModules;
+          var qr = createMatrix(text);
+          var totalModules = qr.size + quiet * 2;
+          var pxSize = canvas.width || 112;
+          var ctx = canvas.getContext("2d");
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.fillStyle = "#FFFFFF";
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+          var cell = pxSize / totalModules;
+          ctx.fillStyle = "#18181B";
+          for (var r = 0; r < qr.size; r++) {
+            for (var c = 0; c < qr.size; c++) {
+              if (qr.matrix[r][c]) {
+                var x = Math.floor((c + quiet) * cell);
+                var y = Math.floor((r + quiet) * cell);
+                var w = Math.ceil((c + quiet + 1) * cell) - x;
+                var h = Math.ceil((r + quiet + 1) * cell) - y;
+                ctx.fillRect(x, y, w, h);
+              }
+            }
+          }
+        }
+
+        return { createMatrix: createMatrix, drawToCanvas: drawToCanvas };
+      })();
+
       function readImageFile(file, onLoaded) {
         if (!file) return;
         var fail = function () {
@@ -1445,13 +1880,14 @@
 
       function updatePhotoBodyVisibility(idx) {
         var p = state.photos[idx];
+        var anySide = p.showFront || p.showBack;
         var body = byId("photoBody_" + idx);
         var prev = byId("photoMini_" + idx);
-        if (body) body.style.display = p.enabled ? "block" : "none";
+        if (body) body.style.display = anySide ? "block" : "none";
         if (prev) {
-          if (p.enabled && p.url) {
+          if (anySide && p.url) {
             prev.style.display = "flex";
-            prev.innerHTML = '<img src="' + p.url + '" alt="' + p.label + '" /><span>선택됨: ' + (p.name || "사진 파일") + "</span>";
+            prev.innerHTML = '<img src="' + p.url + '" alt="' + p.label + '" /><span>선택됨: ' + (p.name || p.label) + "</span>";
           } else {
             prev.style.display = "none";
             prev.innerHTML = "";
@@ -1472,7 +1908,10 @@
             wrap.innerHTML =
               '<div class="photo-slot-head">' +
                 '<span class="photo-slot-title">' + p.label + "</span>" +
-                '<label class="photo-slot-toggle"><input type="checkbox" id="photoEn_' + idx + '" /> 표시</label>' +
+                '<div class="photo-side-toggles">' +
+                  '<label class="photo-slot-toggle"><input type="checkbox" id="photoFront_' + idx + '" /> 국문</label>' +
+                  '<label class="photo-slot-toggle"><input type="checkbox" id="photoBack_' + idx + '" /> 영·일문</label>' +
+                "</div>" +
               "</div>" +
               '<div id="photoBody_' + idx + '" style="display:none;">' +
                 '<div class="upload-row">' +
@@ -1499,8 +1938,14 @@
 
             box.appendChild(wrap);
 
-            byId("photoEn_" + idx).addEventListener("change", function (e) {
-              state.photos[idx].enabled = e.target.checked;
+            byId("photoFront_" + idx).addEventListener("change", function (e) {
+              state.photos[idx].showFront = e.target.checked;
+              updatePhotoBodyVisibility(idx);
+              renderVisuals();
+            });
+
+            byId("photoBack_" + idx).addEventListener("change", function (e) {
+              state.photos[idx].showBack = e.target.checked;
               updatePhotoBodyVisibility(idx);
               renderVisuals();
             });
@@ -1508,9 +1953,11 @@
             byId("photoFile_" + idx).addEventListener("change", function (e) {
               var f = e.target.files && e.target.files[0];
               if (!f) return;
-              state.photos[idx].enabled = true;
+              if (!state.photos[idx].showFront && !state.photos[idx].showBack) {
+                state.photos[idx].showFront = true;
+                byId("photoFront_" + idx).checked = true;
+              }
               state.photos[idx].name = f.name;
-              byId("photoEn_" + idx).checked = true;
               updatePhotoBodyVisibility(idx);
 
               readImageFile(f, function (url) {
@@ -1563,7 +2010,8 @@
       function syncPhotoInputsFromState() {
         for (var i = 0; i < state.photos.length; i++) {
           var p = state.photos[i];
-          if (byId("photoEn_" + i)) byId("photoEn_" + i).checked = p.enabled;
+          if (byId("photoFront_" + i)) byId("photoFront_" + i).checked = p.showFront;
+          if (byId("photoBack_" + i)) byId("photoBack_" + i).checked = p.showBack;
           if (byId("photoRatio_" + i)) byId("photoRatio_" + i).value = p.ratio;
           if (byId("photoFit_" + i)) byId("photoFit_" + i).value = p.fit;
           if (byId("photoZoom_" + i)) byId("photoZoom_" + i).value = p.zoom;
@@ -1614,51 +2062,99 @@
         if (byId("backLogoWrap")) byId("backLogoWrap").innerHTML = backHtml;
       }
 
-      function renderVisuals() {
-        var activePhotos = [];
-        for (var i = 0; i < state.photos.length; i++) {
-          if (state.photos[i].enabled) activePhotos.push(state.photos[i]);
-        }
-
-        var cols = [byId("frontVisualCol"), byId("backVisualCol")];
-        var qrHtml = state.showQr ? buildQrHtml((state.nameKo || "") + (state.email || "")) : "";
-
-        for (var c = 0; c < cols.length; c++) {
-          if (!cols[c]) continue;
-          var photosHtml = "";
-          if (activePhotos.length > 0) {
-            photosHtml += '<div class="compact-photos-wrap count-' + activePhotos.length + '">';
-            for (var pIdx = 0; pIdx < activePhotos.length; pIdx++) {
-              var p = activePhotos[pIdx];
-              var sc = p.zoom / 100;
-              photosHtml += '<div class="compact-photo ' + p.ratio + '">';
-              if (p.url) {
-                photosHtml += '<img src="' + p.url + '" alt="' + p.label + '" style="object-fit:' + p.fit +
-                  ";object-position:50% " + p.posY + "%;transform:scale(" + sc + ');" />';
-              } else {
-                photosHtml += '<div class="compact-photo-ph" style="transform:scale(' + sc + ');">사진 선택 필요</div>';
-              }
-              photosHtml += "</div>";
+      function buildSideVisualHtml(sidePhotos, encodedUrl, shortLabel, canvasId) {
+        var photosHtml = "";
+        if (sidePhotos.length > 0) {
+          photosHtml += '<div class="compact-photos-wrap count-' + sidePhotos.length + '">';
+          for (var pIdx = 0; pIdx < sidePhotos.length; pIdx++) {
+            var p = sidePhotos[pIdx];
+            var sc = p.zoom / 100;
+            photosHtml += '<div class="compact-photo ' + p.ratio + '">';
+            if (p.url) {
+              photosHtml += '<img src="' + p.url + '" alt="' + p.label + '" style="object-fit:' + p.fit +
+                ";object-position:50% " + p.posY + "%;transform:scale(" + sc + ');" />';
+            } else {
+              photosHtml += '<div class="compact-photo-ph" style="transform:scale(' + sc + ');">' + p.label + "</div>";
             }
             photosHtml += "</div>";
           }
-          cols[c].innerHTML = qrHtml + photosHtml;
+          photosHtml += "</div>";
+        }
+
+        var qrHtml = "";
+        if (state.showQr) {
+          qrHtml =
+            '<div class="qr-box" title="' + encodedUrl.replace(/"/g, "&quot;") + '">' +
+              '<canvas id="' + canvasId + '" class="qr-canvas" width="168" height="168"></canvas>' +
+              '<div class="qr-caption">' + (shortLabel || "URL QR") + "</div>" +
+            "</div>";
+        }
+
+        return qrHtml + photosHtml;
+      }
+
+      function renderVisuals() {
+        var encodedUrl = normalizeQrUrl(state.qrUrl);
+        if (byId("qrNormalizedPreview")) {
+          byId("qrNormalizedPreview").textContent = "QR 인코딩 주소: " + encodedUrl;
+        }
+
+        var frontPhotos = [];
+        var backPhotos = [];
+        for (var i = 0; i < state.photos.length; i++) {
+          if (state.photos[i].showFront) frontPhotos.push(state.photos[i]);
+          if (state.photos[i].showBack) backPhotos.push(state.photos[i]);
+        }
+
+        var shortLabel = encodedUrl.replace(/^https?:\/\//i, "").replace(/\/$/, "");
+
+        if (byId("frontVisualCol")) {
+          byId("frontVisualCol").innerHTML = buildSideVisualHtml(frontPhotos, encodedUrl, shortLabel, "qrCanvasFront");
+        }
+        if (byId("backVisualCol")) {
+          byId("backVisualCol").innerHTML = buildSideVisualHtml(backPhotos, encodedUrl, shortLabel, "qrCanvasBack");
+        }
+
+        if (state.showQr) {
+          var qFront = byId("qrCanvasFront");
+          var qBack = byId("qrCanvasBack");
+          if (qFront) QRGenerator.drawToCanvas(qFront, encodedUrl, 2);
+          if (qBack) QRGenerator.drawToCanvas(qBack, encodedUrl, 2);
         }
       }
 
       function renderTexts() {
+        var labTrim = (state.labName || "").trim();
+        var showLabFront = !!(labTrim && (state.labDisplayMode === "front" || state.labDisplayMode === "both"));
+        var showLabBack = !!(labTrim && (state.labDisplayMode === "back" || state.labDisplayMode === "both"));
+
         var roleKo = [state.positionKo, state.degreeKo].filter(Boolean).join(" · ") || "교수";
+
         byId("outDeptKo").textContent = state.deptKo || "";
         byId("outSpecialtyKo").textContent = state.specialtyKo || "";
         byId("outRoleLineKo").textContent = roleKo;
         byId("outNameKoSpaced").textContent = formatSpacedName(state.nameKo || "곽명지");
         byId("outNameEnSub").textContent = state.nameEn || "";
+
+        var labElKo = byId("outLabLineKo");
+        labElKo.textContent = showLabFront ? labTrim : "";
+        labElKo.style.display = showLabFront ? "block" : "none";
+
         byId("outTelKo").textContent = state.tel || "-";
+
+        var mobileTrim = (state.mobile || "").trim();
+        byId("outMobileKo").textContent = mobileTrim;
+        byId("outMobileWrapKo").style.display = mobileTrim ? "inline" : "none";
+
         byId("outEmailKo").textContent = state.email || "-";
         byId("outAddressKo").textContent = state.addressKo || "";
 
         var isJa = state.backLang === "ja";
         byId("backCaptionLabel").textContent = isJa ? "BACK · 日本語" : "BACK · ENGLISH";
+
+        var labElBack = byId("outLabLineBack");
+        labElBack.textContent = showLabBack ? labTrim : "";
+        labElBack.style.display = showLabBack ? "block" : "none";
 
         if (isJa) {
           byId("outDeptBackTop").textContent = state.affilJa || "明知大学 人文大学 日本語日本文学科";
@@ -1682,17 +2178,23 @@
         }
 
         byId("outTelBack").textContent = state.tel || "-";
+        byId("outMobileBack").textContent = mobileTrim;
+        byId("outMobileWrapBack").style.display = mobileTrim ? "inline" : "none";
         byId("outEmailBack").textContent = state.email || "-";
 
         byId("emailSignaturePreview").innerHTML =
           '<div style="font-weight:700;color:#0B1F44;">' + state.nameKo + (state.degreeKo ? " (" + state.degreeKo + ")" : "") +
           ' <span style="font-weight:500;color:#475569;">| ' + state.nameEn + " · " + state.nameJa + "</span></div>" +
-          '<div style="color:#9E3B2B;font-weight:600;margin-top:2px;">' + roleKo + " · " + (state.specialtyKo || "") + "</div>" +
+          (labTrim ? '<div style="color:#0F172A;font-weight:700;margin-top:2px;">' + labTrim + "</div>" : "") +
+          '<div style="color:#9E3B2B;font-weight:600;margin-top:2px;">' + [state.positionKo, state.degreeKo].filter(Boolean).join(" · ") +
+          (state.specialtyKo ? " · " + state.specialtyKo : "") + "</div>" +
           '<div style="color:#1E293B;margin-top:4px;">' + [state.collegeKo, state.deptKo].filter(Boolean).join(" ") + "</div>" +
           '<div style="color:#475569;font-size:11px;">' + state.affilEn + " / " + state.affilJa + "</div>" +
           '<div style="color:#334155;font-size:11px;margin-top:4px;">' + state.addressKo + "</div>" +
           '<div style="color:#0F172A;font-size:11px;margin-top:4px;"><strong>T.</strong> ' + state.tel +
-          " | <strong>M.</strong> " + state.mobile + " | <strong>E.</strong> " + state.email + "</div>";
+          (mobileTrim ? " | <strong>M.</strong> " + mobileTrim : "") +
+          " | <strong>E.</strong> " + state.email +
+          " | <strong>WEB.</strong> " + normalizeQrUrl(state.qrUrl) + "</div>";
       }
 
       function syncChipActive(selector, attrName, activeVal) {
@@ -1745,11 +2247,9 @@
         ctx.closePath();
       }
 
-      // 미리보기 카드를 복제해 그대로 그린다. 사진·로고는 직접 그려 비율과 위치를 맞춘다.
       async function renderCard(side, bleed) {
         if (!window.html2canvas) throw new Error("출력 도구를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.");
         var mm = getSpecMm();
-        // 화면 미리보기와 같은 폭으로 배치해야 글자 크기·줄바꿈이 같아진다
         var CARD_W = byId("cardFront").offsetWidth || byId("cardBack").offsetWidth || 420;
         var pxPerMm = CARD_W / mm[0];
         var h = CARD_W * mm[1] / mm[0];
@@ -1770,6 +2270,14 @@
           var imgs = Array.prototype.slice.call(card.querySelectorAll("img"));
           await Promise.all(imgs.map(function (im) { return im.decode().catch(function () {}); }));
 
+          var srcQrCanvas = source.querySelector("canvas.qr-canvas");
+          var dstQrCanvas = card.querySelector("canvas.qr-canvas");
+          if (srcQrCanvas && dstQrCanvas) {
+            dstQrCanvas.width = srcQrCanvas.width;
+            dstQrCanvas.height = srcQrCanvas.height;
+            dstQrCanvas.getContext("2d").drawImage(srcQrCanvas, 0, 0);
+          }
+
           var base = card.getBoundingClientRect();
           var layers = imgs.map(function (im) {
             var photo = im.closest(".compact-photo");
@@ -1783,12 +2291,10 @@
             return layer;
           });
 
-          // 출력 도구가 글자 아랫부분을 자르지 않도록 한 줄 영역의 잘림을 푼다
-          card.querySelectorAll(".name-ko-spaced, .name-sub-en, .en-card-affil, .footer-line, .footer-addr").forEach(function (el) {
+          card.querySelectorAll(".name-ko-spaced, .name-sub-en, .name-lab-line, .en-card-affil, .footer-line, .footer-addr").forEach(function (el) {
             el.style.overflow = "visible";
             if (el.classList.contains("en-card-affil")) el.style.display = "block";
           });
-          // 글자를 하나씩 화면 위치에 그리게 해 영문 간격이 벌어지지 않게 한다
           card.querySelectorAll("div, span").forEach(function (el) {
             if (getComputedStyle(el).letterSpacing === "normal") el.style.letterSpacing = "0.01px";
           });
@@ -1804,14 +2310,12 @@
 
           var p = Math.round(pad * scale);
           var W = out.width - p * 2, H = out.height - p * 2;
-          // 소수점 높이 때문에 아래에 빈 줄이 생기지 않게 넉넉히 그린 뒤 정확히 잘라 낸다
           var trim = document.createElement("canvas");
           trim.width = W;
           trim.height = H;
           trim.getContext("2d").drawImage(shot, 0, 0);
           shot = trim;
           if (p) {
-            // 도련 영역: 카드 가장자리 안쪽 색을 바깥으로 늘려 채운다
             var sw = shot.width, sh = shot.height, i = 4;
             ctx.drawImage(shot, 0, i, sw, 1, p, 0, W, p + i);
             ctx.drawImage(shot, 0, sh - 1 - i, sw, 1, p, out.height - p - i, W, p + i);
@@ -1929,9 +2433,11 @@
       }
 
       function syncInputs() {
-        var ids = ["nameKo", "degreeKo", "nameEn", "degreeEn", "nameJa", "degreeJa", "positionKo", "specialtyKo", "positionEn", "specialtyJa", "collegeKo", "deptKo", "affilEn", "affilJa", "addressKo", "addressEn", "addressJa", "tel", "mobile", "email", "logoScale"];
+        var ids = ["nameKo", "degreeKo", "nameEn", "degreeEn", "nameJa", "degreeJa", "positionKo", "specialtyKo", "positionEn", "specialtyJa", "labName", "labDisplayMode", "collegeKo", "deptKo", "affilEn", "affilJa", "addressKo", "addressEn", "addressJa", "tel", "mobile", "email", "logoScale", "qrUrlInput"];
         for (var i = 0; i < ids.length; i++) {
-          if (byId(ids[i])) byId(ids[i]).value = state[ids[i]];
+          if (byId(ids[i])) {
+            byId(ids[i]).value = ids[i] === "qrUrlInput" ? state.qrUrl : state[ids[i]];
+          }
         }
         if (byId("showQrCheck")) byId("showQrCheck").checked = state.showQr;
         if (byId("cardSpecSelect")) byId("cardSpecSelect").value = state.cardSpec;
@@ -1946,17 +2452,51 @@
       }
 
       function bindEvents() {
-        var textIds = ["nameKo", "degreeKo", "nameEn", "degreeEn", "nameJa", "degreeJa", "positionKo", "specialtyKo", "positionEn", "specialtyJa", "collegeKo", "deptKo", "affilEn", "affilJa", "addressKo", "addressEn", "addressJa", "tel", "mobile", "email"];
+        var textIds = ["nameKo", "degreeKo", "nameEn", "degreeEn", "nameJa", "degreeJa", "positionKo", "specialtyKo", "positionEn", "specialtyJa", "labName", "collegeKo", "deptKo", "affilEn", "affilJa", "addressKo", "addressEn", "addressJa", "tel", "mobile", "email"];
         for (var i = 0; i < textIds.length; i++) {
           (function (key) {
             byId(key).addEventListener("input", function (e) {
               state[key] = e.target.value;
               renderLogos();
               renderTexts();
-              renderVisuals();
             });
           })(textIds[i]);
         }
+
+        byId("labDisplayMode").addEventListener("change", function (e) {
+          state.labDisplayMode = e.target.value;
+          renderTexts();
+        });
+
+        byId("qrUrlInput").addEventListener("input", function (e) {
+          state.qrUrl = e.target.value;
+          renderVisuals();
+          renderTexts();
+        });
+
+        byId("btnQrLabPreset").addEventListener("click", function () {
+          state.qrUrl = "https://lab.mju.ac.kr/jp-lit";
+          byId("qrUrlInput").value = state.qrUrl;
+          renderVisuals();
+          renderTexts();
+          toast("연구소 홈페이지 예시 URL을 반영했습니다.");
+        });
+
+        byId("btnQrProfPreset").addEventListener("click", function () {
+          state.qrUrl = "https://sites.google.com/mju.ac.kr/prof-kwak";
+          byId("qrUrlInput").value = state.qrUrl;
+          renderVisuals();
+          renderTexts();
+          toast("교수 개인 홈페이지 예시 URL을 반영했습니다.");
+        });
+
+        byId("btnQrMjuPreset").addEventListener("click", function () {
+          state.qrUrl = "https://www.mju.ac.kr";
+          byId("qrUrlInput").value = state.qrUrl;
+          renderVisuals();
+          renderTexts();
+          toast("명지대학교 기본 URL을 반영했습니다.");
+        });
 
         var bBtns = document.querySelectorAll(".chip-btn[data-backlang]");
         for (var b = 0; b < bBtns.length; b++) {
@@ -2064,6 +2604,8 @@
           state.specialtyKo = "일본근현대문학 · 비교문학";
           state.positionEn = "Professor, Japanese Literature";
           state.specialtyJa = "日本近現代文学・比較文学";
+          state.labName = "";
+          state.labDisplayMode = "none";
           state.collegeKo = "명지대학교";
           state.deptKo = "인문대학 일어일문학과";
           state.affilEn = "Dept. of Japanese Language & Literature, Myongji University";
@@ -2074,6 +2616,7 @@
           state.tel = "02-300-0564";
           state.mobile = "010-3000-0564";
           state.email = "kwakmyongji@mju.ac.kr";
+          state.qrUrl = "https://www.mju.ac.kr";
           syncInputs();
           renderAll();
           toast("인문대학 샘플을 적용했습니다.");
@@ -2090,6 +2633,8 @@
           state.specialtyKo = "물리화학 · 나노소재";
           state.positionEn = "Professor, Chemistry";
           state.specialtyJa = "物理化学・ナノ材料";
+          state.labName = "";
+          state.labDisplayMode = "none";
           state.collegeKo = "명지대학교";
           state.deptKo = "자연과학대학 화학과";
           state.affilEn = "Dept. of Chemistry, College of Natural Sciences, Myongji University";
@@ -2100,6 +2645,7 @@
           state.tel = "031-330-6142";
           state.mobile = "010-2026-6142";
           state.email = "sjhan@mju.ac.kr";
+          state.qrUrl = "https://www.mju.ac.kr";
           syncInputs();
           renderAll();
           toast("자연과학대학 샘플을 적용했습니다.");
@@ -2116,6 +2662,8 @@
           state.specialtyKo = "일본근현대문학 · 비교문학";
           state.positionEn = "Professor, Japanese Literature";
           state.specialtyJa = "日本近現代文学・比較文学";
+          state.labName = "";
+          state.labDisplayMode = "none";
           state.collegeKo = "명지대학교";
           state.deptKo = "인문대학 일어일문학과";
           state.affilEn = "Dept. of Japanese Language & Literature, Myongji University";
@@ -2131,15 +2679,16 @@
           state.customLogoUrl = "";
           state.logoScale = 105;
           state.showQr = true;
+          state.qrUrl = "https://www.mju.ac.kr";
           state.theme = "1";
           state.font = "1";
           state.ink = "1";
           state.viewMode = "dual";
           state.activeSide = "front";
           state.photos = [
-            { id: 1, label: "사진 1 · 프로필", enabled: false, url: "", name: "", ratio: "ratio-34", fit: "cover", zoom: 100, posY: 25 },
-            { id: 2, label: "사진 2 · 연구자료", enabled: false, url: "", name: "", ratio: "ratio-11", fit: "cover", zoom: 100, posY: 50 },
-            { id: 3, label: "사진 3 · 캠퍼스", enabled: false, url: "", name: "", ratio: "ratio-169", fit: "cover", zoom: 100, posY: 50 }
+            { id: 1, label: "사진1", showFront: false, showBack: false, url: "", name: "", ratio: "ratio-34", fit: "cover", zoom: 100, posY: 25 },
+            { id: 2, label: "사진2", showFront: false, showBack: false, url: "", name: "", ratio: "ratio-11", fit: "cover", zoom: 100, posY: 50 },
+            { id: 3, label: "사진3", showFront: false, showBack: false, url: "", name: "", ratio: "ratio-169", fit: "cover", zoom: 100, posY: 50 }
           ];
           byId("logoFileInput").value = "";
           syncInputs();
@@ -2154,10 +2703,17 @@
           var em = plain.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/);
           var ph = plain.match(/(?:02|0\d{2})-\d{3,4}-\d{4}/g) || [];
           var nm = plain.match(/([가-힣]{2,4})\s*(?:교수|문학박사|이학박사|박사)/);
+          var urlMatch = plain.match(/https?:\/\/[^\s]+/i);
+          var labMatch = plain.match(/([가-힣A-Za-z0-9·\s]{2,25}연구소)/);
           if (nm) state.nameKo = nm[1];
           if (em) state.email = em[0];
           if (ph[0]) state.tel = ph[0];
           if (ph[1]) state.mobile = ph[1];
+          if (urlMatch) state.qrUrl = urlMatch[0];
+          if (labMatch) {
+            state.labName = labMatch[1].trim();
+            if (state.labDisplayMode === "none") state.labDisplayMode = "both";
+          }
           if (plain.indexOf("문학박사") > -1) state.degreeKo = "문학박사";
           if (plain.indexOf("이학박사") > -1) state.degreeKo = "이학박사";
           syncInputs();
@@ -2172,11 +2728,12 @@
             "VERSION:3.0",
             "N:" + state.nameKo + ";;;;",
             "FN:" + state.nameKo + " (" + state.nameEn + ")",
-            "ORG:" + [state.collegeKo, state.deptKo].filter(Boolean).join(" ") + ";" + state.affilEn,
+            "ORG:" + [state.collegeKo, state.deptKo, state.labName].filter(Boolean).join(" ") + ";" + state.affilEn,
             "TITLE:" + state.positionKo + " / " + state.positionEn,
             "TEL;TYPE=WORK,VOICE:" + state.tel,
             "TEL;TYPE=CELL,VOICE:" + state.mobile,
             "EMAIL;TYPE=PREF,INTERNET:" + state.email,
+            "URL:" + normalizeQrUrl(state.qrUrl),
             "ADR;TYPE=WORK:;;" + state.addressKo + ";;;;",
             "END:VCARD"
           ].join("\r\n");
@@ -2191,14 +2748,17 @@
         });
 
         byId("btnCopySig").addEventListener("click", function () {
+          var mobileTrim = (state.mobile || "").trim();
+          var labTrim = (state.labName || "").trim();
           var txt = [
             state.nameKo + (state.degreeKo ? " (" + state.degreeKo + ")" : "") + " | " + state.nameEn + " · " + state.nameJa,
-            [state.positionKo, state.degreeKo].filter(Boolean).join(" · ") + " · " + (state.specialtyKo || ""),
+            labTrim ? labTrim : "",
+            [state.positionKo, state.degreeKo].filter(Boolean).join(" · ") + (state.specialtyKo ? " · " + state.specialtyKo : ""),
             [state.collegeKo, state.deptKo].filter(Boolean).join(" "),
             state.affilEn + " / " + state.affilJa,
             state.addressKo,
-            "T. " + state.tel + " | M. " + state.mobile + " | E. " + state.email
-          ].join("\n");
+            "T. " + state.tel + (mobileTrim ? " | M. " + mobileTrim : "") + " | E. " + state.email + " | WEB. " + normalizeQrUrl(state.qrUrl)
+          ].filter(Boolean).join("\n");
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(txt).then(function () {
               toast("이메일 서명을 복사했습니다.");
@@ -2209,7 +2769,6 @@
             toast("브라우저에서 직접 복사해 주세요.");
           }
         });
-
       }
 
       initPhotoSlots();
