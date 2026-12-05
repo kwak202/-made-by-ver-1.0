@@ -512,7 +512,6 @@
       flex-shrink: 0;
     }
 
-    /* 실제 높이/글자 크기 확대로 로고 아래 영문명이 겹치거나 사라지지 않도록 보장 */
     .head-logo-wrap {
       display: inline-flex;
       flex-direction: column;
@@ -639,6 +638,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
+      flex-shrink: 0;
     }
 
     .qr-canvas {
@@ -659,20 +659,30 @@
 
     .compact-photos-wrap {
       display: flex;
-      gap: 6px;
+      gap: 7px;
       align-items: center;
+      flex-shrink: 0;
     }
 
+    /* QR 코드 크기(54x54px)에 맞춘 사진1, 2, 3 사이즈 */
     .compact-photo {
       border-radius: 8px;
-      border: 1.5px solid rgba(148, 163, 184, 0.5);
+      border: 1.5px solid rgba(148, 163, 184, 0.55);
       overflow: hidden;
-      background: rgba(255, 255, 255, 0.8);
+      background: rgba(255, 255, 255, 0.85);
+      flex-shrink: 0;
     }
 
-    .compact-photo.ratio-34 { width: 42px; height: 56px; }
-    .compact-photo.ratio-11 { width: 52px; height: 52px; }
-    .compact-photo.ratio-169 { width: 64px; height: 38px; }
+    .compact-photo.ratio-34 { width: 44px; height: 58px; }
+    .compact-photo.ratio-11 { width: 56px; height: 56px; }
+    .compact-photo.ratio-169 { width: 72px; height: 44px; }
+
+    .compact-photos-wrap.count-2 .compact-photo.ratio-34,
+    .compact-photos-wrap.count-3 .compact-photo.ratio-34 { width: 38px; height: 50px; }
+    .compact-photos-wrap.count-2 .compact-photo.ratio-11,
+    .compact-photos-wrap.count-3 .compact-photo.ratio-11 { width: 48px; height: 48px; }
+    .compact-photos-wrap.count-2 .compact-photo.ratio-169,
+    .compact-photos-wrap.count-3 .compact-photo.ratio-169 { width: 60px; height: 38px; }
 
     .compact-photo img {
       width: 100%;
@@ -686,8 +696,9 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 9px;
-      color: #64748B;
+      font-size: 10px;
+      font-weight: 700;
+      color: #475569;
     }
 
     .card-foot-block {
@@ -1211,8 +1222,8 @@
               <div class="card-head-row">
                 <div class="head-logo-wrap" id="backLogoWrap"></div>
                 <div class="top-right-sub" id="outTopSubBack">
-                  <div id="outDeptBackTop">Dept. of Japanese Language &amp; Literature</div>
-                  <div id="outSpecialtyBackTop">Modern Japanese &amp; Comparative Lit.</div>
+                  <div id="outDeptBackTop"></div>
+                  <div id="outSpecialtyBackTop"></div>
                 </div>
               </div>
 
@@ -2095,7 +2106,7 @@
         labElBack.style.display = showLabBack ? "block" : "none";
 
         if (isJa) {
-          byId("outDeptBackTop").textContent = state.affilJa || "明知大学 人文大学 日本語日本文学科";
+          byId("outDeptBackTop").textContent = "";
           byId("outSpecialtyBackTop").textContent = state.specialtyJa || "";
           byId("outRoleLineBack").textContent = state.degreeJa || "文学博士 · 教授";
           byId("outNameBackMain").textContent = formatSpacedName(state.nameJa || "郭明智");
@@ -2105,7 +2116,8 @@
           byId("outAddressBack").textContent = state.addressJa || "";
         } else {
           var roleEn = [state.positionEn, state.degreeEn].filter(Boolean).join(" · ") || "Professor";
-          byId("outDeptBackTop").textContent = state.affilEn || "Myongji University";
+          // 영문 뒷면 상단 중복 표기를 없애고 이름 아래에만 소속 표시
+          byId("outDeptBackTop").textContent = "";
           byId("outSpecialtyBackTop").textContent = state.specialtyKo || "";
           byId("outRoleLineBack").textContent = roleEn;
           byId("outNameBackMain").textContent = state.nameEn || "Name";
