@@ -1549,7 +1549,7 @@
         var out = src;
         for (var i = 0; i < TERM_DICT.length; i++) {
           var item = TERM_DICT[i];
-          var escaped = item.ko.replace(/[.*+?^${}()|[\]\]/g, "\$&");
+          var escaped = item.ko.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
           out = out.replace(new RegExp(escaped, "g"), targetLang === "en" ? item.en : item.ja);
         }
 
@@ -1791,6 +1791,7 @@
 
         function createMatrix(text) {
           var bytes = toUtf8Bytes(text || "https://www.mju.ac.kr");
+          if (bytes.length > 134) return null; // 버전 6-L 최대 용량
           var chosen = SPECS[SPECS.length - 1];
           for (var s = 0; s < SPECS.length; s++) {
             var countBits = SPECS[s][0] < 10 ? 8 : 16;
@@ -1874,7 +1875,7 @@
           }
 
           if (version >= 2) {
-            var alignPos = version === 2 ? [18] : version === 3 ? [22] : version === 4 ? [26] : version === 5 ? [30] : [18, 34];
+            var alignPos = version === 2 ? [18] : version === 3 ? [22] : version === 4 ? [26] : version === 5 ? [30] : [34];
             for (var ar = 0; ar < alignPos.length; ar++) {
               for (var ac = 0; ac < alignPos.length; ac++) {
                 placeAlignment(baseMatrix, reserved, alignPos[ar], alignPos[ac]);
@@ -1932,6 +1933,7 @@
         function drawToCanvas(canvas, text, quietModules) {
           var quiet = quietModules === undefined ? 3 : quietModules;
           var qr = createMatrix(text);
+          if (!qr) return false;
           var totalModules = qr.size + quiet * 2;
           var pxSize = canvas.width || 210;
           var ctx = canvas.getContext("2d");
@@ -2312,7 +2314,9 @@
 
         var encodedUrl = normalizeQrUrl(state.qrUrl);
         if (byId("qrNormalizedPreview")) {
-          byId("qrNormalizedPreview").textContent = "QR 인코딩 주소: " + encodedUrl;
+          byId("qrNormalizedPreview").textContent = new TextEncoder().encode(encodedUrl).length > 134
+            ? "주소가 너무 길어 QR을 만들 수 없습니다. 134바이트 이하의 짧은 주소를 입력해 주세요."
+            : "QR 인코딩 주소: " + encodedUrl;
         }
 
         var frontPhotos = [];
@@ -2333,11 +2337,11 @@
 
         if (state.showQrFront) {
           var qFront = byId("qrCanvasFront");
-          if (qFront) QRGenerator.drawToCanvas(qFront, encodedUrl, 3);
+          if (qFront && QRGenerator.drawToCanvas(qFront, encodedUrl, 3) === false) qFront.parentNode.remove();
         }
         if (state.showQrBack) {
           var qBack = byId("qrCanvasBack");
-          if (qBack) QRGenerator.drawToCanvas(qBack, encodedUrl, 3);
+          if (qBack && QRGenerator.drawToCanvas(qBack, encodedUrl, 3) === false) qBack.parentNode.remove();
         }
       }
 
@@ -3234,16 +3238,9 @@
             "URL:" + normalizeQrUrl(state.qrUrl),
             "ADR;TYPE=WORK:;;" + state.addressKo + ";;;;",
             "END:VCARD"
-          ].join("
-");
+          ].join("\r\n");
           var blob = new Blob([vcf], { type: "text/vcard;charset=utf-8" });
-          var url = URL.createObjectURL(blob);
-          var a = document.createElement("a");
-          a.href = url;
-          a.download = state.nameKo + "_명지대학교_교원_명함_공작소_ver1.0.vcf";
-          a.click();
-          URL.revokeObjectURL(url);
-          toast("연락처(.vcf)를 저장했습니다.");
+          saveBlob(blob, state.nameKo + "_명지대학교_교원_명함_공작소_ver1.0.vcf");
         });
 
         byId("btnCopySig").addEventListener("click", function () {
@@ -3259,8 +3256,7 @@
             state.affilEn + " / " + state.affilJa,
             state.addressKo,
             "T. " + state.tel + (mobileTrim ? " | M. " + mobileTrim : "") + " | E. " + state.email + " | WEB. " + normalizeQrUrl(state.qrUrl)
-          ].filter(Boolean).join("
-");
+          ].filter(Boolean).join("\n");
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(txt).then(function () {
               toast("이메일 서명을 복사했습니다.");
