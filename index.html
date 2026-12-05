@@ -1143,6 +1143,7 @@
             </label>
             <button type="button" class="btn" id="btnClearCustomLogo">텍스트 로고</button>
           </div>
+          <label class="photo-slot-toggle" style="margin-top:6px;font-size:11px;"><input type="checkbox" id="logoMatchBg" checked /> 카드 배경색을 로고 배경색에 맞춤 (어두운 디자인)</label>
           <div id="logoMiniPreview" class="photo-mini-preview" style="display:none;"></div>
 
           <div class="range-row" style="margin-top:7px;">
@@ -1984,6 +1985,31 @@
         reader.readAsDataURL(file);
       }
 
+      // 로고의 네 모서리가 같은 어두운 색이면 그 색을 돌려준다 (아니면 "")
+      function detectLogoBg(url, done) {
+        var img = new Image();
+        img.onload = function () {
+          var c = document.createElement("canvas");
+          var w = c.width = img.width, h = c.height = img.height;
+          var ctx = c.getContext("2d");
+          ctx.drawImage(img, 0, 0);
+          var m = Math.min(2, w - 1, h - 1);
+          var px = [[m, m], [w - 1 - m, m], [m, h - 1 - m], [w - 1 - m, h - 1 - m]].map(function (p) { return ctx.getImageData(p[0], p[1], 1, 1).data; });
+          var bg = [0, 1, 2].map(function (k) { return Math.round((px[0][k] + px[1][k] + px[2][k] + px[3][k]) / 4); });
+          var uniform = px.every(function (d) { return d[3] > 250 && [0, 1, 2].every(function (k) { return Math.abs(d[k] - bg[k]) < 16; }); });
+          var dark = 0.299 * bg[0] + 0.587 * bg[1] + 0.114 * bg[2] < 150;
+          done(uniform && dark ? "rgb(" + bg.join(",") + ")" : "");
+        };
+        img.src = url;
+      }
+
+      // 어두운 디자인(2, 4, 9번)에서만 카드 배경을 로고색으로 바꾼다
+      function applyCardBg() {
+        var use = byId("logoMatchBg").checked && /^(2|4|9)$/.test(state.theme) ? state.logoBg || "" : "";
+        byId("cardFront").style.background = use;
+        byId("cardBack").style.background = use;
+      }
+
       function updatePhotoBodyVisibility(idx) {
         var p = state.photos[idx];
         var anySide = p.showFront || p.showBack;
@@ -2455,6 +2481,7 @@
         var cls = "biz-card theme-" + state.theme + " font-" + state.font + " ink-" + state.ink + " " + specClass;
         byId("cardFront").className = cls;
         byId("cardBack").className = cls;
+        applyCardBg();
 
         renderItemColors();
         renderTexts();
@@ -3002,12 +3029,21 @@
           readImageFile(f, function (url) {
             state.customLogoUrl = url;
             renderLogos();
+            detectLogoBg(url, function (bg) {
+              state.logoBg = bg;
+              if (bg && byId("logoMatchBg").checked && !/^(2|4|9)$/.test(state.theme)) state.theme = "2";
+              renderView();
+            });
             toast("로고 (" + f.name + ")를 적용했습니다.");
           });
           e.target.value = "";
         });
 
+        byId("logoMatchBg").addEventListener("change", applyCardBg);
+
         byId("btnClearCustomLogo").addEventListener("click", function () {
+          state.logoBg = "";
+          applyCardBg();
           state.customLogoUrl = "";
           byId("logoFileInput").value = "";
           renderLogos();
@@ -3154,6 +3190,8 @@
           state.backLang = "en";
           state.cardSpec = "86x54";
           state.customLogoUrl = "";
+          state.logoBg = "";
+          byId("logoMatchBg").checked = true;
           state.logoScale = 140;
           state.logoSubGap = 5;
           state.logoSubOffset = 42;
