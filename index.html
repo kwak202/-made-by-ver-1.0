@@ -945,7 +945,7 @@
 
           <div class="field">
             <label for="researchAreaKo">연구 영역 (한국어 · 앞면)</label>
-            <textarea id="researchAreaKo" placeholder="예: 일본근현대문학·동아시아 비교문학 식민기 한일·재일코리안·오키나와·AA작가회의 및 일본 애니·게임 포스트아포칼립틱 서사 연구">일본근현대문학·동아시아 비교문학 식민기 한일·재일코리안·오키나와·AA작가회의 및 일본 애니·게임 포스트아포칼립틱 서사 연구</textarea>
+            <textarea id="researchAreaKo" placeholder="예: 일본근현대문학·재일조선인문학·오키나와문학·기지접경문학·김사량-김시종-마타요시에이키-메도루마슌-아베 고보 etc.">일본근현대문학·재일조선인문학·오키나와문학·기지접경문학·김사량-김시종-마타요시에이키-메도루마슌-아베 고보 etc.</textarea>
           </div>
 
           <div class="field">
@@ -1424,7 +1424,7 @@
 
   <script>
     (function () {
-      var SAMPLE_RESEARCH_KO = "일본근현대문학·동아시아 비교문학 식민기 한일·재일코리안·오키나와·AA작가회의 및 일본 애니·게임 포스트아포칼립틱 서사 연구";
+      var SAMPLE_RESEARCH_KO = "일본근현대문학·재일조선인문학·오키나와문학·기지접경문학·김사량-김시종-마타요시에이키-메도루마슌-아베 고보 etc.";
 
       var state = {
         nameKo: "곽명지",
@@ -1541,9 +1541,9 @@
         // 샘플 문장 정확 일치 고속 변환
         if (src === SAMPLE_RESEARCH_KO) {
           if (targetLang === "en") {
-            return "Modern & Contemporary Japanese Literature; East Asian Comparative Literature — Colonial-Era Korea–Japan, Zainichi Koreans, Okinawa, Asian–African Writers' Conference, and Post-Apocalyptic Narratives in Japanese Anime & Games";
+            return "Modern & Contemporary Japanese Literature; Zainichi Korean Literature; Okinawan Literature; Military Base and Borderland Literature; Kim Sa-ryang, Kim Sijong, Matayoshi Eiki, Medoruma Shun, Abe Kōbō, etc.";
           }
-          return "日本近現代文学・東アジア比較文学 植民地期韓日・在日コリアン・沖縄・AA作家会議および日本アニメ・ゲームにおけるポストアポカリプス物語研究";
+          return "日本近現代文学・在日朝鮮人文学・沖縄文学・基地接境文学・金史良－金時鐘－又吉栄喜－目取真俊－安部公房 etc.";
         }
 
         var out = src;
@@ -2579,7 +2579,6 @@
 
           ctx.scale(scale, scale);
           ctx.translate(pad, pad);
-          var darkTheme = /theme-(2|4|9)/.test(source.className);
           layers.forEach(function (l) {
             var nw = l.img.naturalWidth, nh = l.img.naturalHeight;
             if (!nw || !nh) return;
@@ -2598,15 +2597,8 @@
               ctx.translate(-(x + w / 2), -(y + hh / 2));
               ctx.drawImage(l.img, dx, dy, dw, dh);
             } else {
-              if (!darkTheme) ctx.globalCompositeOperation = "multiply";
+              // 로고는 미리보기와 똑같이 원본 색 그대로 그린다
               var ix = x, iy = y, iw = w, ih = hh;
-              if (darkTheme) {
-                ctx.fillStyle = "rgba(255,255,255,0.95)";
-                roundedPath(ctx, x, y, w, hh, 6);
-                ctx.fill();
-                var s = state.logoScale / 100;
-                ix += 7 * s; iy += 3 * s; iw -= 14 * s; ih -= 6 * s;
-              }
               var r = Math.min(iw / nw, ih / nh);
               ctx.drawImage(l.img, ix + (iw - nw * r) / 2, iy + (ih - nh * r) / 2, nw * r, nh * r);
             }
