@@ -160,6 +160,10 @@
       font-weight: 700;
       color: var(--navy);
       margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
     }
 
     .grid-2 {
@@ -193,6 +197,57 @@
     .field textarea {
       min-height: 64px;
       resize: vertical;
+    }
+
+    .item-color-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 8px;
+      padding: 6px 8px;
+      margin-bottom: 6px;
+    }
+
+    .item-color-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #1E293B;
+      flex: 1;
+    }
+
+    .item-color-controls {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .color-picker-input {
+      width: 34px;
+      height: 24px;
+      padding: 0;
+      border: 1px solid #CBD5E1;
+      border-radius: 5px;
+      background: #FFFFFF;
+      cursor: pointer;
+    }
+
+    .mini-clear-btn {
+      border: 1px solid #CBD5E1;
+      background: #F8FAFC;
+      color: #475569;
+      border-radius: 5px;
+      padding: 3px 6px;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mini-clear-btn:hover {
+      background: #E2E8F0;
+      color: #0F172A;
     }
 
     .official-ui-box {
@@ -456,7 +511,6 @@
       gap: 10px;
     }
 
-    /* 로고와 하단 영문 대학명을 하나의 블록으로 묶어 로고 폭 기준 가운데 정렬 지원 */
     .head-logo-wrap {
       display: inline-flex;
       flex-direction: column;
@@ -749,7 +803,7 @@
         <span class="brand-badge">MJU WORKSHOP · VER 1.0</span>
         <div>
           <h1>명지대학교 교원 명함 공작소 ver 1.0 (일어일문학전공 제작)</h1>
-          <p>인문대학 일어일문학전공 · 앞면 국문 / 뒷면 영문·일문 선택 · 10종 디자인·폰트·색상 · 홈페이지 URL QR 생성</p>
+          <p>인문대학 일어일문학전공 · 앞면 국문 / 뒷면 영문·일문 선택 · 10종 디자인·폰트·항목별 색상 · 홈페이지 URL QR 생성</p>
         </div>
       </div>
       <div class="toolbar-actions">
@@ -765,7 +819,7 @@
     <aside class="panel">
       <div class="panel-header">
         <h2>프로필 및 커스터마이즈</h2>
-        <span style="font-size:11px;color:var(--muted);font-weight:700;">URL QR · 사진 · 로고 반영</span>
+        <span style="font-size:11px;color:var(--muted);font-weight:700;">항목별 색상 · URL QR · 로고</span>
       </div>
       <div class="panel-body">
         <div class="section-box">
@@ -886,7 +940,65 @@
         </div>
 
         <div class="section-box">
-          <div class="section-title">3. 공식 로고 · 홈페이지 QR · 사진1~3 (국문/외국어 개별 표시)</div>
+          <div class="section-title">
+            <span>3. 항목별 폰트 색상</span>
+            <button type="button" class="mini-clear-btn" id="btnResetItemColors">개별 색상 해제</button>
+          </div>
+          <div style="font-size:10.5px;color:#64748B;margin-bottom:8px;">
+            원하는 항목만 개별 색상을 지정할 수 있습니다. 지정하지 않은 항목은 상단의 테마·글자색을 따릅니다.
+          </div>
+
+          <div class="item-color-row">
+            <span class="item-color-label">성명 (국문/영·일문)</span>
+            <div class="item-color-controls">
+              <input type="color" class="color-picker-input" id="color_name" value="#0B1F44" />
+              <button type="button" class="mini-clear-btn" data-clear-color="name">자동</button>
+            </div>
+          </div>
+
+          <div class="item-color-row">
+            <span class="item-color-label">직위 · 학위 · 연구소</span>
+            <div class="item-color-controls">
+              <input type="color" class="color-picker-input" id="color_roleLab" value="#9E3B2B" />
+              <button type="button" class="mini-clear-btn" data-clear-color="roleLab">자동</button>
+            </div>
+          </div>
+
+          <div class="item-color-row">
+            <span class="item-color-label">상단 소속 · 전공</span>
+            <div class="item-color-controls">
+              <input type="color" class="color-picker-input" id="color_topSub" value="#1546A0" />
+              <button type="button" class="mini-clear-btn" data-clear-color="topSub">자동</button>
+            </div>
+          </div>
+
+          <div class="item-color-row">
+            <span class="item-color-label">로고 하단 영문 (MYONGJI UNIVERSITY)</span>
+            <div class="item-color-controls">
+              <input type="color" class="color-picker-input" id="color_logoSub" value="#1546A0" />
+              <button type="button" class="mini-clear-btn" data-clear-color="logoSub">자동</button>
+            </div>
+          </div>
+
+          <div class="item-color-row">
+            <span class="item-color-label">연락처 (T. / M. / E.)</span>
+            <div class="item-color-controls">
+              <input type="color" class="color-picker-input" id="color_contact" value="#1E293B" />
+              <button type="button" class="mini-clear-btn" data-clear-color="contact">자동</button>
+            </div>
+          </div>
+
+          <div class="item-color-row" style="margin-bottom:0;">
+            <span class="item-color-label">주소 (국문/영문/일문)</span>
+            <div class="item-color-controls">
+              <input type="color" class="color-picker-input" id="color_address" value="#475569" />
+              <button type="button" class="mini-clear-btn" data-clear-color="address">자동</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-box">
+          <div class="section-title">4. 공식 로고 · 홈페이지 QR · 사진1~3</div>
           <div class="official-ui-box">
             명지대학교 공식 로고 다운로드:<br />
             <a href="https://www.mju.ac.kr/mjukr/329/subview.do" target="_blank" rel="noopener noreferrer">https://www.mju.ac.kr/mjukr/329/subview.do</a>
@@ -973,7 +1085,7 @@
         </div>
 
         <div class="section-box">
-          <div class="section-title">4. 텍스트 자동 추출</div>
+          <div class="section-title">5. 텍스트 자동 추출</div>
           <div class="field">
             <label for="parseInput">프로필 텍스트 붙여넣기</label>
             <textarea id="parseInput" placeholder="예: 곽명지 문학박사 교수 인문대학 일어일문학과 02-300-0564 010-3000-0564 kwakmyongji@mju.ac.kr"></textarea>
@@ -1020,7 +1132,7 @@
         </div>
 
         <div class="control-row">
-          <span class="control-label">글자색 (10종)</span>
+          <span class="control-label">전체색 (10종)</span>
           <button type="button" class="chip-btn active" data-ink="1"><span class="swatch-dot" style="background:linear-gradient(135deg,#1C1917,#1546A0);"></span>1. 기본 자동</button>
           <button type="button" class="chip-btn" data-ink="2"><span class="swatch-dot" style="background:#FACC15;"></span>2. 옐로우</button>
           <button type="button" class="chip-btn" data-ink="3"><span class="swatch-dot" style="background:#1D4ED8;"></span>3. 로열 블루</button>
@@ -1051,7 +1163,7 @@
             <div class="biz-card theme-1 font-1 ink-1 spec-86x54" id="cardFront">
               <div class="card-head-row">
                 <div class="head-logo-wrap" id="frontLogoWrap"></div>
-                <div class="top-right-sub">
+                <div class="top-right-sub" id="outTopSubKo">
                   <div id="outDeptKo">인문대학 일어일문학과</div>
                   <div id="outSpecialtyKo">일본근현대문학 · 비교문학</div>
                 </div>
@@ -1087,7 +1199,7 @@
             <div class="biz-card theme-1 font-1 ink-1 spec-86x54" id="cardBack">
               <div class="card-head-row">
                 <div class="head-logo-wrap" id="backLogoWrap"></div>
-                <div class="top-right-sub">
+                <div class="top-right-sub" id="outTopSubBack">
                   <div id="outDeptBackTop">Dept. of Japanese Language &amp; Literature</div>
                   <div id="outSpecialtyBackTop">Modern Japanese &amp; Comparative Lit.</div>
                 </div>
@@ -1120,7 +1232,7 @@
       <div class="export-panel">
         <div>
           <h3 style="margin:0;font-size:15px;color:var(--navy);">명함 PDF · PNG 출력 · 연락처(.vcf) · 이메일 서명</h3>
-          <p style="margin:2px 0 0;font-size:12px;color:var(--muted);">미리보기의 홈페이지 QR·사진·로고·텍스트가 그대로 PDF와 PNG로 저장됩니다.</p>
+          <p style="margin:2px 0 0;font-size:12px;color:var(--muted);">미리보기의 홈페이지 QR·사진·로고·항목별 색상·텍스트가 그대로 PDF와 PNG로 저장됩니다.</p>
         </div>
 
         <div class="spec-bar">
@@ -1193,6 +1305,14 @@
         logoSubFont: "inherit",
         logoSubColor: "auto",
         logoSubAlign: "center",
+        itemColors: {
+          name: "",
+          roleLab: "",
+          topSub: "",
+          logoSub: "",
+          contact: "",
+          address: ""
+        },
         showQrFront: true,
         showQrBack: true,
         qrUrl: "https://www.mju.ac.kr",
@@ -1767,16 +1887,54 @@
         }
       }
 
+      function applyItemColor(el, key) {
+        if (!el) return;
+        var custom = state.itemColors && state.itemColors[key];
+        el.style.color = custom ? custom : "";
+      }
+
+      function renderItemColors() {
+        applyItemColor(byId("outNameKoSpaced"), "name");
+        applyItemColor(byId("outNameEnSub"), "name");
+        applyItemColor(byId("outNameBackMain"), "name");
+
+        applyItemColor(byId("outRoleLineKo"), "roleLab");
+        applyItemColor(byId("outRoleLineBack"), "roleLab");
+        applyItemColor(byId("outLabLineKo"), "roleLab");
+        applyItemColor(byId("outLabLineBack"), "roleLab");
+
+        applyItemColor(byId("outTopSubKo"), "topSub");
+        applyItemColor(byId("outTopSubBack"), "topSub");
+        applyItemColor(byId("outAffilBack"), "topSub");
+
+        var logoSubEls = document.querySelectorAll(".top-left-en");
+        for (var i = 0; i < logoSubEls.length; i++) {
+          applyItemColor(logoSubEls[i], "logoSub");
+        }
+
+        applyItemColor(byId("outContactLineKo"), "contact");
+        applyItemColor(byId("outContactLineBack"), "contact");
+
+        applyItemColor(byId("outAddressKo"), "address");
+        applyItemColor(byId("outAddressBack"), "address");
+      }
+
       function getSubLabelClass() {
         var fontCls = state.logoSubFont && state.logoSubFont !== "inherit" ? " subfont-" + state.logoSubFont : "";
-        var colorCls = " subcolor-" + (state.logoSubColor || "auto");
+        var colorCls = state.itemColors.logoSub ? "" : (" subcolor-" + (state.logoSubColor || "auto"));
         var alignCls = state.logoSubAlign === "center" ? " subalign-center" : (state.logoSubAlign === "left" ? " subalign-left" : "");
         return "top-left-en" + fontCls + colorCls + alignCls;
       }
 
       function getSubLabelStyle() {
-        if (state.logoSubAlign === "center" || state.logoSubAlign === "left") return "";
-        return ' style="margin-left:' + Number(state.logoSubOffset || 0) + 'px;"';
+        var styles = [];
+        if (state.logoSubAlign !== "center" && state.logoSubAlign !== "left") {
+          styles.push("margin-left:" + Number(state.logoSubOffset || 0) + "px;");
+        }
+        if (state.itemColors.logoSub) {
+          styles.push("color:" + state.itemColors.logoSub + ";");
+        }
+        return styles.length ? ' style="' + styles.join("") + '"' : "";
       }
 
       function renderLogos() {
@@ -1820,6 +1978,7 @@
 
         if (byId("frontLogoWrap")) byId("frontLogoWrap").innerHTML = frontHtml;
         if (byId("backLogoWrap")) byId("backLogoWrap").innerHTML = backHtml;
+        renderItemColors();
       }
 
       function buildSideVisualHtml(sidePhotos, showQrOnSide, encodedUrl, shortLabel, canvasId) {
@@ -1944,6 +2103,8 @@
         byId("outMobileWrapBack").style.display = mobileTrim ? "inline" : "none";
         byId("outEmailBack").textContent = state.email || "-";
 
+        renderItemColors();
+
         byId("emailSignaturePreview").innerHTML =
           '<div style="font-weight:700;color:#0B1F44;">' + state.nameKo + (state.degreeKo ? " (" + state.degreeKo + ")" : "") +
           ' <span style="font-weight:500;color:#475569;">| ' + state.nameEn + " · " + state.nameJa + "</span></div>" +
@@ -1971,6 +2132,8 @@
         var cls = "biz-card theme-" + state.theme + " font-" + state.font + " ink-" + state.ink + " " + specClass;
         byId("cardFront").className = cls;
         byId("cardBack").className = cls;
+
+        renderItemColors();
 
         var dim = getSpecDims();
         byId("frontSpecBadge").textContent = dim.label;
@@ -2206,6 +2369,22 @@
             else byId(ids[i]).value = state[ids[i]];
           }
         }
+        var colorKeys = ["name", "roleLab", "topSub", "logoSub", "contact", "address"];
+        var defaultPickers = {
+          name: "#0B1F44",
+          roleLab: "#9E3B2B",
+          topSub: "#1546A0",
+          logoSub: "#1546A0",
+          contact: "#1E293B",
+          address: "#475569"
+        };
+        for (var c = 0; c < colorKeys.length; c++) {
+          var k = colorKeys[c];
+          var picker = byId("color_" + k);
+          if (picker) {
+            picker.value = state.itemColors[k] || defaultPickers[k];
+          }
+        }
         if (byId("showQrFrontCheck")) byId("showQrFrontCheck").checked = state.showQrFront;
         if (byId("showQrBackCheck")) byId("showQrBackCheck").checked = state.showQrBack;
         if (byId("cardSpecSelect")) byId("cardSpecSelect").value = state.cardSpec;
@@ -2231,6 +2410,45 @@
           })(textIds[i]);
         }
 
+        var colorKeys = ["name", "roleLab", "topSub", "logoSub", "contact", "address"];
+        for (var c = 0; c < colorKeys.length; c++) {
+          (function (key) {
+            var picker = byId("color_" + key);
+            if (picker) {
+              picker.addEventListener("input", function (e) {
+                state.itemColors[key] = e.target.value;
+                renderLogos();
+                renderItemColors();
+              });
+            }
+          })(colorKeys[c]);
+        }
+
+        var clearBtns = document.querySelectorAll("[data-clear-color]");
+        for (var cb = 0; cb < clearBtns.length; cb++) {
+          clearBtns[cb].addEventListener("click", function () {
+            var k = this.getAttribute("data-clear-color");
+            state.itemColors[k] = "";
+            renderLogos();
+            renderItemColors();
+            toast("해당 항목 색상을 자동(테마/전체색)으로 되돌렸습니다.");
+          });
+        }
+
+        byId("btnResetItemColors").addEventListener("click", function () {
+          state.itemColors = {
+            name: "",
+            roleLab: "",
+            topSub: "",
+            logoSub: "",
+            contact: "",
+            address: ""
+          };
+          renderLogos();
+          renderItemColors();
+          toast("항목별 개별 색상을 모두 해제했습니다.");
+        });
+
         byId("labDisplayMode").addEventListener("change", function (e) {
           state.labDisplayMode = e.target.value;
           renderTexts();
@@ -2251,6 +2469,7 @@
         });
 
         byId("logoSubColorSelect").addEventListener("change", function (e) {
+          state.itemColors.logoSub = "";
           state.logoSubColor = e.target.value;
           renderLogos();
         });
@@ -2488,6 +2707,14 @@
           state.logoSubFont = "inherit";
           state.logoSubColor = "auto";
           state.logoSubAlign = "center";
+          state.itemColors = {
+            name: "",
+            roleLab: "",
+            topSub: "",
+            logoSub: "",
+            contact: "",
+            address: ""
+          };
           state.showQrFront = true;
           state.showQrBack = true;
           state.qrUrl = "https://www.mju.ac.kr";
