@@ -733,7 +733,7 @@
       display: inline-flex;
       flex-direction: column;
       align-items: flex-start;
-      max-width: 240px;
+      max-width: 245px;
     }
 
     .head-logo-wrap img {
@@ -764,13 +764,46 @@
     }
 
     .top-left-en {
-      font-size: 9px;
+      font-size: 9.5px;
       font-weight: 700;
       letter-spacing: 0.06em;
-      margin-top: 2px;
+      margin-top: 3px;
       text-transform: uppercase;
       color: var(--card-muted);
+      line-height: 1.25;
     }
+
+    /* Logo sub-label font presets */
+    .top-left-en.subfont-gothic {
+      font-family: "Noto Sans KR", "Pretendard", "Malgun Gothic", sans-serif;
+      letter-spacing: 0.04em;
+    }
+    .top-left-en.subfont-serif {
+      font-family: "Noto Serif KR", "Nanum Myeongjo", Georgia, serif;
+      letter-spacing: 0.05em;
+    }
+    .top-left-en.subfont-gowun {
+      font-family: "Gowun Batang", "Nanum Myeongjo", serif;
+      letter-spacing: 0.04em;
+    }
+    .top-left-en.subfont-mono {
+      font-family: "Nanum Gothic Coding", monospace;
+      letter-spacing: 0.03em;
+    }
+
+    /* Logo sub-label color presets */
+    .top-left-en.subcolor-auto { color: var(--card-muted); }
+    .top-left-en.subcolor-white { color: #FFFFFF; }
+    .top-left-en.subcolor-gold { color: #D9A426; }
+    .biz-card.theme-2 .top-left-en.subcolor-gold,
+    .biz-card.theme-4 .top-left-en.subcolor-gold,
+    .biz-card.theme-9 .top-left-en.subcolor-gold { color: #FDE047; }
+    .top-left-en.subcolor-sky { color: #2563EB; }
+    .biz-card.theme-2 .top-left-en.subcolor-sky,
+    .biz-card.theme-4 .top-left-en.subcolor-sky,
+    .biz-card.theme-9 .top-left-en.subcolor-sky { color: #93C5FD; }
+    .top-left-en.subcolor-navy { color: #0B1F44; }
+    .top-left-en.subcolor-charcoal { color: #1E293B; }
 
     .top-right-sub {
       text-align: right;
@@ -851,19 +884,19 @@
       display: flex;
       align-items: center;
       justify-content: flex-end;
-      gap: 5px;
+      gap: 14px;
       flex-shrink: 0;
-      max-height: 112px;
+      max-height: 116px;
     }
 
-    /* 2/3 scaled QR box (66x76 -> 44x51) & canvas (56 -> 37) */
+    /* Original scannable QR box (66x76) & canvas (56) with bottom label */
     .qr-box {
-      width: 44px;
-      height: 51px;
-      border-radius: 4px;
+      width: 66px;
+      height: 76px;
+      border-radius: 5px;
       background: #FFFFFF;
       border: 1px solid #E2E8F0;
-      padding: 3px 3px 2px;
+      padding: 4px 4px 3px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -873,14 +906,14 @@
     }
 
     .qr-canvas {
-      width: 37px;
-      height: 37px;
+      width: 56px;
+      height: 56px;
       display: block;
       image-rendering: pixelated;
     }
 
     .qr-caption {
-      font-size: 4px;
+      font-size: 6px;
       font-weight: 800;
       letter-spacing: 0.02em;
       color: #57534E;
@@ -895,7 +928,7 @@
     .compact-photos-wrap {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
     }
 
     .compact-photo {
@@ -915,15 +948,15 @@
       border-color: rgba(255, 255, 255, 0.45);
     }
 
-    .compact-photos-wrap.count-1 .compact-photo.ratio-34 { width: 68px; height: 90px; }
-    .compact-photos-wrap.count-1 .compact-photo.ratio-11 { width: 76px; height: 76px; }
-    .compact-photos-wrap.count-1 .compact-photo.ratio-169 { width: 96px; height: 54px; }
+    .compact-photos-wrap.count-1 .compact-photo.ratio-34 { width: 66px; height: 88px; }
+    .compact-photos-wrap.count-1 .compact-photo.ratio-11 { width: 74px; height: 74px; }
+    .compact-photos-wrap.count-1 .compact-photo.ratio-169 { width: 92px; height: 52px; }
 
-    .compact-photos-wrap.count-2 .compact-photo { width: 52px; height: 68px; }
-    .compact-photos-wrap.count-2 .compact-photo.ratio-169 { width: 64px; height: 38px; }
+    .compact-photos-wrap.count-2 .compact-photo { width: 50px; height: 66px; }
+    .compact-photos-wrap.count-2 .compact-photo.ratio-169 { width: 62px; height: 36px; }
 
-    .compact-photos-wrap.count-3 .compact-photo { width: 40px; height: 56px; }
-    .compact-photos-wrap.count-3 .compact-photo.ratio-169 { width: 48px; height: 30px; }
+    .compact-photos-wrap.count-3 .compact-photo { width: 38px; height: 54px; }
+    .compact-photos-wrap.count-3 .compact-photo.ratio-169 { width: 46px; height: 28px; }
 
     .compact-photo img {
       width: 100%;
@@ -1228,9 +1261,33 @@
             <input id="logoScale" type="range" min="80" max="140" step="5" value="105" />
           </div>
 
+          <div class="grid-2" style="margin-top:7px;">
+            <div class="field" style="margin-bottom:0;">
+              <label for="logoSubFontSelect">로고 하단 영문 폰트</label>
+              <select id="logoSubFontSelect">
+                <option value="inherit" selected>카드 폰트 따름</option>
+                <option value="gothic">고딕 / 산스 (Sans)</option>
+                <option value="serif">명조 / 세리프 (Serif)</option>
+                <option value="gowun">고운 바탕 (Gowun)</option>
+                <option value="mono">모노 코딩 (Mono)</option>
+              </select>
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="logoSubColorSelect">로고 하단 영문 색상</label>
+              <select id="logoSubColorSelect">
+                <option value="auto" selected>테마 자동</option>
+                <option value="white">화이트 (#FFFFFF)</option>
+                <option value="gold">골드 (#D9A426)</option>
+                <option value="sky">로열 스카이 (#2563EB)</option>
+                <option value="navy">딥 네이비 (#0B1F44)</option>
+                <option value="charcoal">딥 차콜 (#1E293B)</option>
+              </select>
+            </div>
+          </div>
+
           <div class="qr-url-panel">
             <div class="qr-toggle-bar">
-              <span class="qr-toggle-label">QR 표시 (2/3 크기)</span>
+              <span class="qr-toggle-label">QR 표시 (원래 크기 · 사진과 간격 분리)</span>
               <div class="photo-side-toggles">
                 <label class="photo-slot-toggle"><input type="checkbox" id="showQrFrontCheck" checked /> 국문</label>
                 <label class="photo-slot-toggle"><input type="checkbox" id="showQrBackCheck" checked /> 영·일문</label>
@@ -1470,6 +1527,8 @@
         cardSpec: "86x54",
         customLogoUrl: "",
         logoScale: 105,
+        logoSubFont: "inherit",
+        logoSubColor: "auto",
         showQrFront: true,
         showQrBack: true,
         qrUrl: "https://www.mju.ac.kr",
@@ -2045,6 +2104,12 @@
         }
       }
 
+      function getSubLabelClass() {
+        var fontCls = state.logoSubFont && state.logoSubFont !== "inherit" ? " subfont-" + state.logoSubFont : "";
+        var colorCls = " subcolor-" + (state.logoSubColor || "auto");
+        return "top-left-en" + fontCls + colorCls;
+      }
+
       function renderLogos() {
         if (byId("logoScaleVal")) byId("logoScaleVal").textContent = state.logoScale + "%";
         var miniLogo = byId("logoMiniPreview");
@@ -2061,6 +2126,7 @@
         var scale = state.logoScale / 100;
         var titleKo = state.collegeKo || "명지대학교";
         var isJa = state.backLang === "ja";
+        var subCls = getSubLabelClass();
 
         var frontHtml = "";
         var backHtml = "";
@@ -2068,17 +2134,17 @@
         if (state.customLogoUrl) {
           frontHtml =
             '<img src="' + state.customLogoUrl + '" alt="명지대학교 로고" style="transform:scale(' + scale + ');transform-origin:left top;" />' +
-            '<div class="top-left-en">MYONGJI UNIVERSITY</div>';
+            '<div class="' + subCls + '">MYONGJI UNIVERSITY</div>';
           backHtml =
             '<img src="' + state.customLogoUrl + '" alt="명지대학교 로고" style="transform:scale(' + scale + ');transform-origin:left top;" />' +
-            '<div class="top-left-en">' + (isJa ? "MYONGJI UNIVERSITY · 明知大学" : "MYONGJI UNIVERSITY") + "</div>";
+            '<div class="' + subCls + '">' + (isJa ? "MYONGJI UNIVERSITY · 明知大学" : "MYONGJI UNIVERSITY") + "</div>";
         } else {
           frontHtml =
             '<div class="head-brand-ko" style="transform:scale(' + scale + ');transform-origin:left top;">' + titleKo + "</div>" +
-            '<div class="top-left-en">MYONGJI UNIVERSITY</div>';
+            '<div class="' + subCls + '">MYONGJI UNIVERSITY</div>';
           backHtml =
             '<div class="head-brand-ko" style="transform:scale(' + scale + ');transform-origin:left top;">' + (isJa ? "明知大学" : titleKo) + "</div>" +
-            '<div class="top-left-en">' + (isJa ? "MYONGJI UNIVERSITY · SEOUL" : "MYONGJI UNIVERSITY") + "</div>";
+            '<div class="' + subCls + '">' + (isJa ? "MYONGJI UNIVERSITY · SEOUL" : "MYONGJI UNIVERSITY") + "</div>";
         }
 
         if (byId("frontLogoWrap")) byId("frontLogoWrap").innerHTML = frontHtml;
@@ -2458,10 +2524,13 @@
       }
 
       function syncInputs() {
-        var ids = ["nameKo", "degreeKo", "nameEn", "degreeEn", "nameJa", "degreeJa", "positionKo", "specialtyKo", "positionEn", "specialtyJa", "labName", "labDisplayMode", "collegeKo", "deptKo", "affilEn", "affilJa", "addressKo", "addressEn", "addressJa", "tel", "mobile", "email", "logoScale", "qrUrlInput"];
+        var ids = ["nameKo", "degreeKo", "nameEn", "degreeEn", "nameJa", "degreeJa", "positionKo", "specialtyKo", "positionEn", "specialtyJa", "labName", "labDisplayMode", "collegeKo", "deptKo", "affilEn", "affilJa", "addressKo", "addressEn", "addressJa", "tel", "mobile", "email", "logoScale", "logoSubFontSelect", "logoSubColorSelect", "qrUrlInput"];
         for (var i = 0; i < ids.length; i++) {
           if (byId(ids[i])) {
-            byId(ids[i]).value = ids[i] === "qrUrlInput" ? state.qrUrl : state[ids[i]];
+            if (ids[i] === "qrUrlInput") byId(ids[i]).value = state.qrUrl;
+            else if (ids[i] === "logoSubFontSelect") byId(ids[i]).value = state.logoSubFont;
+            else if (ids[i] === "logoSubColorSelect") byId(ids[i]).value = state.logoSubColor;
+            else byId(ids[i]).value = state[ids[i]];
           }
         }
         if (byId("showQrFrontCheck")) byId("showQrFrontCheck").checked = state.showQrFront;
@@ -2492,6 +2561,16 @@
         byId("labDisplayMode").addEventListener("change", function (e) {
           state.labDisplayMode = e.target.value;
           renderTexts();
+        });
+
+        byId("logoSubFontSelect").addEventListener("change", function (e) {
+          state.logoSubFont = e.target.value;
+          renderLogos();
+        });
+
+        byId("logoSubColorSelect").addEventListener("change", function (e) {
+          state.logoSubColor = e.target.value;
+          renderLogos();
         });
 
         byId("qrUrlInput").addEventListener("input", function (e) {
@@ -2709,6 +2788,8 @@
           state.cardSpec = "86x54";
           state.customLogoUrl = "";
           state.logoScale = 105;
+          state.logoSubFont = "inherit";
+          state.logoSubColor = "auto";
           state.showQrFront = true;
           state.showQrBack = true;
           state.qrUrl = "https://www.mju.ac.kr";
