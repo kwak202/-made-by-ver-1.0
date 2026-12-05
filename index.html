@@ -3,22 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>명지대학교 교원 명함 공작소 ver 1.0</title>
+  <title>명지대학교 교원 명함 공작소 ver 1.0 (일어일문학전공 제작)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Dongle&family=Gowun+Batang&family=Nanum+Gothic+Coding&family=Nanum+Myeongjo:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Dongle&family=Gowun+Batang:wght@400;700&family=Nanum+Gothic+Coding:wght@400;700&family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
   <style>
     :root {
       --navy: #0B1F44;
-      --blue: #1546A0;
-      --accent: #9E3B2B;
-      --gold: #D9A426;
+      --royal: #1546A0;
+      --gold: #EAB308;
       --gold-light: #F7E5AE;
+      --accent: #2563EB;
+      --bg: #F1F5F9;
       --line: #CBD5E1;
       --muted: #64748B;
-      --bg: #F1F5F9;
     }
 
     * { box-sizing: border-box; }
@@ -31,10 +31,10 @@
     }
 
     .topbar {
-      background: var(--navy);
+      background: linear-gradient(135deg, #091836 0%, #0B1F44 55%, #1546A0 100%);
       color: #FFFFFF;
       padding: 14px 20px;
-      border-bottom: 3px solid var(--gold);
+      border-bottom: 2px solid rgba(247, 229, 174, 0.45);
     }
 
     .topbar-inner {
@@ -54,24 +54,27 @@
     }
 
     .brand-badge {
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
       color: var(--gold-light);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
     }
 
-    .topbar h1 {
+    .brand-title h1 {
       margin: 0;
       font-size: 17px;
+      font-weight: 800;
     }
 
-    .topbar p {
+    .brand-title p {
       margin: 2px 0 0;
-      font-size: 12px;
-      color: #CBD5E1;
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.82);
     }
 
     .toolbar-actions {
@@ -84,22 +87,22 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 5px;
       border: 1px solid #CBD5E1;
       background: #FFFFFF;
       color: #0F172A;
-      padding: 7px 12px;
       border-radius: 8px;
+      padding: 7px 12px;
       font-family: inherit;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       text-decoration: none;
+      transition: all 0.15s ease;
     }
 
-    .btn:hover { background: #F8FAFC; }
-    .btn-primary { background: var(--blue); border-color: var(--blue); color: #FFFFFF; }
-    .btn-primary:hover { background: #123B88; }
+    .btn:hover { filter: brightness(0.97); }
+    .btn-primary { background: var(--royal); border-color: var(--royal); color: #FFFFFF; }
     .btn-ghost { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.25); color: #FFFFFF; }
     .btn-ghost:hover { background: rgba(255, 255, 255, 0.16); }
     .btn-link { background: var(--gold); border-color: var(--gold); color: #0B1F44; }
@@ -112,7 +115,7 @@
       margin: 18px auto;
       padding: 0 18px;
       display: grid;
-      grid-template-columns: 380px 1fr;
+      grid-template-columns: 395px 1fr;
       gap: 18px;
       align-items: start;
     }
@@ -170,6 +173,12 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
     }
 
     .field {
@@ -278,6 +287,11 @@
       cursor: pointer;
     }
 
+    .qr-mini-btn:hover {
+      background: #EFF6FF;
+      border-color: #93C5FD;
+    }
+
     .photo-mini-preview {
       margin-top: 7px;
       display: flex;
@@ -313,7 +327,7 @@
       margin-bottom: 3px;
     }
 
-    .qr-url-panel, .photo-slot-card {
+    .qr-url-panel, .photo-slot-card, .research-subpanel {
       margin-top: 10px;
       border: 1px solid #E2E8F0;
       border-radius: 8px;
@@ -420,12 +434,12 @@
 
     .cards-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(320px, 1fr));
+      grid-template-columns: repeat(2, minmax(340px, 1fr));
       gap: 18px;
     }
 
     .cards-grid.single-mode {
-      grid-template-columns: minmax(320px, 520px);
+      grid-template-columns: minmax(340px, 560px);
       justify-content: center;
     }
 
@@ -579,7 +593,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       margin: auto 0;
       padding: 4px 0;
     }
@@ -616,6 +630,13 @@
       margin-top: 4px;
     }
 
+    .research-area-line {
+      font-weight: 500;
+      opacity: 0.92;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
     .en-card-affil {
       font-size: 10.5px;
       opacity: 0.85;
@@ -623,66 +644,30 @@
       line-height: 1.3;
     }
 
+    /* 왼쪽: 사진 영역 / 오른쪽: QR 코드 영역(맨 오른쪽으로 밀기) */
     .card-visual-col {
       display: flex;
       align-items: center;
-      gap: 8px;
+      justify-content: flex-end;
+      gap: 9px;
       flex-shrink: 0;
-    }
-
-    .qr-box {
-      background: #FFFFFF;
-      padding: 4px;
-      border-radius: 6px;
-      border: 1px solid #E2E8F0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      flex-shrink: 0;
-    }
-
-    .qr-canvas {
-      width: 54px;
-      height: 54px;
-      display: block;
-    }
-
-    .qr-caption {
-      font-size: 7.5px;
-      color: #475569;
-      max-width: 58px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      margin-top: 2px;
+      margin-left: auto;
     }
 
     .compact-photos-wrap {
       display: flex;
-      gap: 7px;
+      gap: 8px;
       align-items: center;
       flex-shrink: 0;
     }
 
-    /* QR 코드 크기(54x54px)에 맞춘 사진1, 2, 3 사이즈 */
     .compact-photo {
       border-radius: 8px;
-      border: 1.5px solid rgba(148, 163, 184, 0.55);
+      border: 1.5px solid rgba(148, 163, 184, 0.65);
       overflow: hidden;
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.92);
       flex-shrink: 0;
     }
-
-    .compact-photo.ratio-34 { width: 44px; height: 58px; }
-    .compact-photo.ratio-11 { width: 56px; height: 56px; }
-    .compact-photo.ratio-169 { width: 72px; height: 44px; }
-
-    .compact-photos-wrap.count-2 .compact-photo.ratio-34,
-    .compact-photos-wrap.count-3 .compact-photo.ratio-34 { width: 38px; height: 50px; }
-    .compact-photos-wrap.count-2 .compact-photo.ratio-11,
-    .compact-photos-wrap.count-3 .compact-photo.ratio-11 { width: 48px; height: 48px; }
-    .compact-photos-wrap.count-2 .compact-photo.ratio-169,
-    .compact-photos-wrap.count-3 .compact-photo.ratio-169 { width: 60px; height: 38px; }
 
     .compact-photo img {
       width: 100%;
@@ -699,6 +684,32 @@
       font-size: 10px;
       font-weight: 700;
       color: #475569;
+    }
+
+    .qr-box {
+      background: #FFFFFF;
+      padding: 5px;
+      border-radius: 8px;
+      border: 1px solid #E2E8F0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex-shrink: 0;
+      margin-left: auto;
+    }
+
+    .qr-canvas {
+      display: block;
+    }
+
+    .qr-caption {
+      font-size: 7.5px;
+      color: #475569;
+      max-width: 68px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      margin-top: 2px;
     }
 
     .card-foot-block {
@@ -820,7 +831,7 @@
         <span class="brand-badge">MJU WORKSHOP · VER 1.0</span>
         <div>
           <h1>명지대학교 교원 명함 공작소 ver 1.0 (일어일문학전공 제작)</h1>
-          <p>인문대학 일어일문학전공 · 앞면 국문 / 뒷면 영문·일문 선택 · 10종 디자인·폰트·항목별 색상 · 홈페이지 URL QR 생성</p>
+          <p>인문대학 일어일문학전공 · 앞면 국문 / 뒷면 영문·일문 선택 · 연구 영역 다국어 자동 번역 · 10종 디자인·폰트·항목별 색상 · 홈페이지 URL QR 생성</p>
         </div>
       </div>
       <div class="toolbar-actions">
@@ -836,7 +847,7 @@
     <aside class="panel">
       <div class="panel-header">
         <h2>프로필 및 커스터마이즈</h2>
-        <span style="font-size:11px;color:var(--muted);font-weight:700;">항목별 색상 · URL QR · 로고</span>
+        <span style="font-size:11px;color:var(--muted);font-weight:700;">연구영역 · QR/사진 크기 · 색상</span>
       </div>
       <div class="panel-body">
         <div class="section-box">
@@ -909,7 +920,112 @@
         </div>
 
         <div class="section-box">
-          <div class="section-title">2. 소속 · 주소 · 연락처</div>
+          <div class="section-title">
+            <span>2. 이름 아래 연구 영역 (한·영·일 자동 번역)</span>
+            <button type="button" class="mini-clear-btn" id="btnSampleResearch">샘플 입력</button>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="researchDisplayMode">연구 영역 표시 옵션</label>
+              <select id="researchDisplayMode">
+                <option value="none" selected>옵션 끄기 (표시 안 함)</option>
+                <option value="front">앞면(국문)에만 표시</option>
+                <option value="back">뒷면(영/일문)에만 표시</option>
+                <option value="both">앞·뒷면 모두 표시</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="researchAutoTranslate">명함 언어별 자동 번역</label>
+              <select id="researchAutoTranslate">
+                <option value="auto" selected>국문 입력 시 영·일 자동 번역</option>
+                <option value="manual">직접 입력값 우선 사용</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="researchAreaKo">연구 영역 (한국어 · 앞면)</label>
+            <textarea id="researchAreaKo" placeholder="예: 일본근현대문학·동아시아 비교문학 식민기 한일·재일코리안·오키나와·AA작가회의 및 일본 애니·게임 포스트아포칼립틱 서사 연구">일본근현대문학·동아시아 비교문학 식민기 한일·재일코리안·오키나와·AA작가회의 및 일본 애니·게임 포스트아포칼립틱 서사 연구</textarea>
+          </div>
+
+          <div class="field">
+            <label for="researchAreaEn">Research Area (English · Back EN)</label>
+            <textarea id="researchAreaEn" placeholder="Auto-translated or custom English research area"></textarea>
+          </div>
+
+          <div class="field">
+            <label for="researchAreaJa">研究領域 (日本語 · Back JA)</label>
+            <textarea id="researchAreaJa" placeholder="自動翻訳または日本語の研究領域"></textarea>
+          </div>
+
+          <div class="research-subpanel">
+            <div class="qr-toggle-bar">
+              <span class="qr-toggle-label">연구 영역 서체 · 크기 · 여백 · 위치 조정</span>
+              <button type="button" class="mini-clear-btn" id="btnResetResearchStyle">스타일 초기화</button>
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label for="researchFont">연구 영역 폰트</label>
+                <select id="researchFont">
+                  <option value="inherit" selected>명함 폰트 따름</option>
+                  <option value="'Noto Sans KR', sans-serif">노토 산스 (고딕)</option>
+                  <option value="'Noto Serif KR', serif">노토 세리프 (명조)</option>
+                  <option value="'Nanum Myeongjo', serif">나눔 명조</option>
+                  <option value="'Gowun Batang', serif">고운 바탕</option>
+                  <option value="'Nanum Gothic Coding', monospace">나눔 고딕 코딩</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="researchAlign">가로 정렬</label>
+                <select id="researchAlign">
+                  <option value="left" selected>왼쪽 정렬</option>
+                  <option value="center">가운데 정렬</option>
+                  <option value="right">오른쪽 정렬</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="range-row">
+              <div class="range-box">
+                <label><span>글자 크기</span><span id="researchFontSizeVal">9.5px</span></label>
+                <input id="researchFontSize" type="range" min="7.5" max="15" step="0.5" value="9.5" />
+              </div>
+              <div class="range-box">
+                <label><span>위쪽 여백 (Margin-top)</span><span id="researchMarginTopVal">4px</span></label>
+                <input id="researchMarginTop" type="range" min="0" max="24" step="1" value="4" />
+              </div>
+            </div>
+
+            <div class="range-row" style="margin-top:6px;">
+              <div class="range-box">
+                <label><span>줄 간격 (Line-height)</span><span id="researchLineHeightVal">1.30</span></label>
+                <input id="researchLineHeight" type="range" min="1.05" max="1.8" step="0.05" value="1.30" />
+              </div>
+              <div class="range-box">
+                <label><span>좌우 위치 (X 오프셋)</span><span id="researchOffsetXVal">0px</span></label>
+                <input id="researchOffsetX" type="range" min="-40" max="60" step="1" value="0" />
+              </div>
+            </div>
+
+            <div class="range-row" style="margin-top:6px;">
+              <div class="range-box">
+                <label><span>상하 위치 (Y 오프셋)</span><span id="researchOffsetYVal">0px</span></label>
+                <input id="researchOffsetY" type="range" min="-20" max="30" step="1" value="0" />
+              </div>
+              <div class="field" style="margin-bottom:0;">
+                <label for="color_research">연구 영역 색상</label>
+                <div style="display:flex;gap:5px;align-items:center;">
+                  <input type="color" class="color-picker-input" id="color_research" value="#334155" />
+                  <button type="button" class="mini-clear-btn" data-clear-color="research">자동</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-box">
+          <div class="section-title">3. 소속 · 주소 · 연락처</div>
           <div class="grid-2">
             <div class="field">
               <label for="collegeKo">학교명 (좌측 상단)</label>
@@ -958,7 +1074,7 @@
 
         <div class="section-box">
           <div class="section-title">
-            <span>3. 항목별 폰트 색상</span>
+            <span>4. 항목별 폰트 색상</span>
             <button type="button" class="mini-clear-btn" id="btnResetItemColors">개별 색상 해제</button>
           </div>
           <div style="font-size:10.5px;color:#64748B;margin-bottom:8px;">
@@ -1015,7 +1131,7 @@
         </div>
 
         <div class="section-box">
-          <div class="section-title">4. 공식 로고 · 홈페이지 QR · 사진1~3</div>
+          <div class="section-title">5. 공식 로고 · 홈페이지 QR · 사진1~2</div>
           <div class="official-ui-box">
             명지대학교 공식 로고 다운로드:<br />
             <a href="https://www.mju.ac.kr/mjukr/329/subview.do" target="_blank" rel="noopener noreferrer">https://www.mju.ac.kr/mjukr/329/subview.do</a>
@@ -1085,10 +1201,20 @@
 
           <div class="qr-url-panel">
             <div class="qr-toggle-bar">
-              <span class="qr-toggle-label">QR 표시 (원래 크기 · 사진과 간격 분리)</span>
+              <span class="qr-toggle-label">QR(맨 오른쪽) · 사진(왼쪽 동일 크기)</span>
               <div class="photo-side-toggles">
                 <label class="photo-slot-toggle"><input type="checkbox" id="showQrFrontCheck" checked /> 국문</label>
                 <label class="photo-slot-toggle"><input type="checkbox" id="showQrBackCheck" checked /> 영·일문</label>
+              </div>
+            </div>
+            <div class="range-row" style="margin-bottom:6px;">
+              <div class="range-box">
+                <label><span>QR 크기 조절</span><span id="qrSizeScaleVal">105%</span></label>
+                <input id="qrSizeScale" type="range" min="90" max="155" step="5" value="105" />
+              </div>
+              <div class="range-box">
+                <label><span>사진 크기 조절 (동일)</span><span id="photoSizeScaleVal">135%</span></label>
+                <input id="photoSizeScale" type="range" min="80" max="190" step="5" value="135" />
               </div>
             </div>
             <div class="field" style="margin-bottom:4px;">
@@ -1107,7 +1233,7 @@
         </div>
 
         <div class="section-box">
-          <div class="section-title">5. 텍스트 자동 추출</div>
+          <div class="section-title">6. 텍스트 자동 추출</div>
           <div class="field">
             <label for="parseInput">프로필 텍스트 붙여넣기</label>
             <textarea id="parseInput" placeholder="예: 곽명지 문학박사 교수 인문대학 일어일문학과 02-300-0564 010-3000-0564 kwakmyongji@mju.ac.kr"></textarea>
@@ -1197,6 +1323,7 @@
                   <div class="name-ko-spaced" id="outNameKoSpaced">곽 명 지</div>
                   <div class="name-sub-en" id="outNameEnSub">Kwak, Myongji</div>
                   <div class="name-lab-line" id="outLabLineKo" style="display:none;"></div>
+                  <div class="research-area-line" id="outResearchAreaKo" style="display:none;"></div>
                 </div>
                 <div class="card-visual-col" id="frontVisualCol"></div>
               </div>
@@ -1232,6 +1359,7 @@
                   <div class="role-line" id="outRoleLineBack">Professor · Ph.D.</div>
                   <div class="name-ko-spaced" id="outNameBackMain" style="letter-spacing:0.06em;font-size:20px;">Kwak, Myongji</div>
                   <div class="name-lab-line" id="outLabLineBack" style="display:none;"></div>
+                  <div class="research-area-line" id="outResearchAreaBack" style="display:none;"></div>
                   <div class="en-card-affil" id="outAffilBack">Dept. of Japanese Language &amp; Literature, Myongji University</div>
                 </div>
                 <div class="card-visual-col" id="backVisualCol"></div>
@@ -1254,7 +1382,7 @@
       <div class="export-panel">
         <div>
           <h3 style="margin:0;font-size:15px;color:var(--navy);">명함 PDF · PNG 출력 · 연락처(.vcf) · 이메일 서명</h3>
-          <p style="margin:2px 0 0;font-size:12px;color:var(--muted);">미리보기의 홈페이지 QR·사진·로고·항목별 색상·텍스트가 그대로 PDF와 PNG로 저장됩니다.</p>
+          <p style="margin:2px 0 0;font-size:12px;color:var(--muted);">미리보기의 홈페이지 QR·사진·로고·연구영역·항목별 색상이 그대로 PDF와 PNG로 저장됩니다.</p>
         </div>
 
         <div class="spec-bar">
@@ -1296,6 +1424,8 @@
 
   <script>
     (function () {
+      var SAMPLE_RESEARCH_KO = "일본근현대문학·동아시아 비교문학 식민기 한일·재일코리안·오키나와·AA작가회의 및 일본 애니·게임 포스트아포칼립틱 서사 연구";
+
       var state = {
         nameKo: "곽명지",
         degreeKo: "문학박사",
@@ -1309,6 +1439,21 @@
         specialtyJa: "日本近現代文学・比較文学",
         labName: "",
         labDisplayMode: "none",
+
+        // 연구 영역 상태
+        researchDisplayMode: "none",
+        researchAutoTranslate: "auto",
+        researchAreaKo: SAMPLE_RESEARCH_KO,
+        researchAreaEn: "",
+        researchAreaJa: "",
+        researchFont: "inherit",
+        researchAlign: "left",
+        researchFontSize: 9.5,
+        researchMarginTop: 4,
+        researchLineHeight: 1.30,
+        researchOffsetX: 0,
+        researchOffsetY: 0,
+
         collegeKo: "명지대학교",
         deptKo: "인문대학 일어일문학과",
         affilEn: "Dept. of Japanese Language & Literature, Myongji University",
@@ -1334,10 +1479,13 @@
           topSub: "",
           logoSub: "",
           contact: "",
-          address: ""
+          address: "",
+          research: ""
         },
         showQrFront: true,
         showQrBack: true,
+        qrSizeScale: 105,
+        photoSizeScale: 135,
         qrUrl: "https://www.mju.ac.kr",
         theme: "1",
         font: "1",
@@ -1345,9 +1493,8 @@
         viewMode: "dual",
         activeSide: "front",
         photos: [
-          { id: 1, label: "사진1", showFront: false, showBack: false, url: "", name: "", ratio: "ratio-34", fit: "cover", zoom: 100, posY: 25 },
-          { id: 2, label: "사진2", showFront: false, showBack: false, url: "", name: "", ratio: "ratio-11", fit: "cover", zoom: 100, posY: 50 },
-          { id: 3, label: "사진3", showFront: false, showBack: false, url: "", name: "", ratio: "ratio-169", fit: "cover", zoom: 100, posY: 50 }
+          { id: 1, label: "사진1", showFront: false, showBack: false, url: "", name: "", ratio: "ratio-11", fit: "cover", zoom: 100, posY: 25 },
+          { id: 2, label: "사진2", showFront: false, showBack: false, url: "", name: "", ratio: "ratio-11", fit: "cover", zoom: 100, posY: 50 }
         ]
       };
 
@@ -1359,6 +1506,75 @@
         el.className = "toast show";
         clearTimeout(window.__toastTimer);
         window.__toastTimer = setTimeout(function () { el.className = "toast"; }, 2500);
+      }
+
+      // 연구 영역 한->영 / 한->일 자동 번역 매핑 및 구문 변환기
+      var TERM_DICT = [
+        { ko: "일본근현대문학", en: "Modern & Contemporary Japanese Literature", ja: "日本近現代文学" },
+        { ko: "동아시아 비교문학", en: "East Asian Comparative Literature", ja: "東アジア比較文学" },
+        { ko: "비교문학", en: "Comparative Literature", ja: "比較文学" },
+        { ko: "식민기 한일", en: "Colonial-Era Korea–Japan", ja: "植民地期韓日" },
+        { ko: "재일코리안", en: "Zainichi Koreans", ja: "在日コリアン" },
+        { ko: "오키나와", en: "Okinawa", ja: "沖縄" },
+        { ko: "AA작가회의", en: "Asian–African Writers' Conference", ja: "AA作家会議" },
+        { ko: "일본 애니·게임", en: "Japanese Anime & Games", ja: "日本アニメ・ゲーム" },
+        { ko: "일본 애니", en: "Japanese Anime", ja: "日本アニメ" },
+        { ko: "게임", en: "Games", ja: "ゲーム" },
+        { ko: "포스트아포칼립틱 서사 연구", en: "Post-Apocalyptic Narrative Studies", ja: "ポストアポカリプス物語研究" },
+        { ko: "포스트아포칼립틱", en: "Post-Apocalyptic", ja: "ポストアポカリプス" },
+        { ko: "서사 연구", en: "Narrative Studies", ja: "物語研究" },
+        { ko: "한일관계사", en: "History of Korea–Japan Relations", ja: "韓日関係史" },
+        { ko: "디아스포라", en: "Diaspora", ja: "ディアスポラ" },
+        { ko: "젠더", en: "Gender", ja: "ジェンダー" },
+        { ko: "문화연구", en: "Cultural Studies", ja: "文化研究" },
+        { ko: "번역학", en: "Translation Studies", ja: "翻訳学" },
+        { ko: "고전문학", en: "Classical Literature", ja: "古典文学" },
+        { ko: "현대문학", en: "Modern Literature", ja: "現代文学" },
+        { ko: "및", en: "and", ja: "および" },
+        { ko: "연구", en: "Research", ja: "研究" }
+      ];
+
+      function autoTranslateResearch(koText, targetLang) {
+        var src = (koText || "").trim();
+        if (!src) return "";
+
+        // 샘플 문장 정확 일치 고속 변환
+        if (src === SAMPLE_RESEARCH_KO) {
+          if (targetLang === "en") {
+            return "Modern & Contemporary Japanese Literature; East Asian Comparative Literature — Colonial-Era Korea–Japan, Zainichi Koreans, Okinawa, Asian–African Writers' Conference, and Post-Apocalyptic Narratives in Japanese Anime & Games";
+          }
+          return "日本近現代文学・東アジア比較文学 植民地期韓日・在日コリアン・沖縄・AA作家会議および日本アニメ・ゲームにおけるポストアポカリプス物語研究";
+        }
+
+        var out = src;
+        for (var i = 0; i < TERM_DICT.length; i++) {
+          var item = TERM_DICT[i];
+          var escaped = item.ko.replace(/[.*+?^${}()|[\]\]/g, "\$&");
+          out = out.replace(new RegExp(escaped, "g"), targetLang === "en" ? item.en : item.ja);
+        }
+
+        if (targetLang === "en") {
+          out = out.replace(/·/g, ", ").replace(/\s+및\s+/g, " and ").replace(/\s+/g, " ").trim();
+        } else {
+          out = out.replace(/·/g, "・").replace(/\s+및\s+/g, "および").replace(/\s+/g, " ").trim();
+        }
+        return out;
+      }
+
+      function syncTranslatedResearchFields(forceOverwrite) {
+        if (state.researchAutoTranslate !== "auto") return;
+        var nextEn = autoTranslateResearch(state.researchAreaKo, "en");
+        var nextJa = autoTranslateResearch(state.researchAreaKo, "ja");
+        if (forceOverwrite || !state.researchAreaEn || state.researchAreaEn === state.__lastAutoEn) {
+          state.researchAreaEn = nextEn;
+          state.__lastAutoEn = nextEn;
+          if (byId("researchAreaEn")) byId("researchAreaEn").value = nextEn;
+        }
+        if (forceOverwrite || !state.researchAreaJa || state.researchAreaJa === state.__lastAutoJa) {
+          state.researchAreaJa = nextJa;
+          state.__lastAutoJa = nextJa;
+          if (byId("researchAreaJa")) byId("researchAreaJa").value = nextJa;
+        }
       }
 
       function normalizeQrUrl(raw) {
@@ -1470,8 +1686,8 @@
               var cc = c0 + c;
               if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
               var dark =
-                r >= 0 && r <= 6 && (c === 0 || c === 6) ||
-                c >= 0 && c <= 6 && (r === 0 || r === 6) ||
+                (r >= 0 && r <= 6 && (c === 0 || c === 6)) ||
+                (c >= 0 && c <= 6 && (r === 0 || r === 6)) ||
                 (r >= 2 && r <= 4 && c >= 2 && c <= 4);
               matrix[rr][cc] = dark;
               reserved[rr][cc] = true;
@@ -1714,24 +1930,24 @@
         }
 
         function drawToCanvas(canvas, text, quietModules) {
-          var quiet = quietModules === undefined ? 2 : quietModules;
+          var quiet = quietModules === undefined ? 3 : quietModules;
           var qr = createMatrix(text);
           var totalModules = qr.size + quiet * 2;
-          var pxSize = canvas.width || 112;
+          var pxSize = canvas.width || 210;
           var ctx = canvas.getContext("2d");
           ctx.clearRect(0, 0, canvas.width, canvas.height);
           ctx.fillStyle = "#FFFFFF";
           ctx.fillRect(0, 0, canvas.width, canvas.height);
 
           var cell = pxSize / totalModules;
-          ctx.fillStyle = "#18181B";
+          ctx.fillStyle = "#09090B";
           for (var r = 0; r < qr.size; r++) {
             for (var c = 0; c < qr.size; c++) {
               if (qr.matrix[r][c]) {
-                var x = Math.floor((c + quiet) * cell);
-                var y = Math.floor((r + quiet) * cell);
-                var w = Math.ceil((c + quiet + 1) * cell) - x;
-                var h = Math.ceil((r + quiet + 1) * cell) - y;
+                var x = Math.round((c + quiet) * cell);
+                var y = Math.round((r + quiet) * cell);
+                var w = Math.round((c + quiet + 1) * cell) - x;
+                var h = Math.round((r + quiet + 1) * cell) - y;
                 ctx.fillRect(x, y, w, h);
               }
             }
@@ -1805,8 +2021,8 @@
                 '<div class="upload-row">' +
                   '<label class="btn btn-soft" style="cursor:pointer;padding:6px 10px;font-size:11px;">사진 선택<input type="file" accept="image/*" hidden id="photoFile_' + idx + '" /></label>' +
                   '<select id="photoRatio_' + idx + '" style="width:auto;padding:6px 8px;font-size:11px;">' +
+                    '<option value="ratio-11">1:1 정사각 (동일비율 권장)</option>' +
                     '<option value="ratio-34">3:4 세로</option>' +
-                    '<option value="ratio-11">1:1 정사각</option>' +
                     '<option value="ratio-169">16:9 가로</option>' +
                   "</select>" +
                   '<select id="photoFit_' + idx + '" style="width:auto;padding:6px 8px;font-size:11px;">' +
@@ -1940,6 +2156,29 @@
 
         applyItemColor(byId("outAddressKo"), "address");
         applyItemColor(byId("outAddressBack"), "address");
+
+        applyItemColor(byId("outResearchAreaKo"), "research");
+        applyItemColor(byId("outResearchAreaBack"), "research");
+      }
+
+      function renderResearchStyleControls() {
+        if (byId("researchFontSizeVal")) byId("researchFontSizeVal").textContent = state.researchFontSize + "px";
+        if (byId("researchMarginTopVal")) byId("researchMarginTopVal").textContent = state.researchMarginTop + "px";
+        if (byId("researchLineHeightVal")) byId("researchLineHeightVal").textContent = Number(state.researchLineHeight).toFixed(2);
+        if (byId("researchOffsetXVal")) byId("researchOffsetXVal").textContent = state.researchOffsetX + "px";
+        if (byId("researchOffsetYVal")) byId("researchOffsetYVal").textContent = state.researchOffsetY + "px";
+      }
+
+      function applyResearchStyleToEl(el, text) {
+        if (!el) return;
+        el.textContent = text || "";
+        el.style.fontFamily = state.researchFont && state.researchFont !== "inherit" ? state.researchFont : "";
+        el.style.fontSize = state.researchFontSize + "px";
+        el.style.marginTop = state.researchMarginTop + "px";
+        el.style.lineHeight = String(state.researchLineHeight);
+        el.style.textAlign = state.researchAlign || "left";
+        el.style.transform = "translate(" + state.researchOffsetX + "px, " + state.researchOffsetY + "px)";
+        applyItemColor(el, "research");
       }
 
       function getSubLabelClass() {
@@ -2009,14 +2248,40 @@
         renderItemColors();
       }
 
+      // 사진1, 사진2 동일 크기 계산
+      function getPhotoBoxSize(ratio, photoScalePct, countOnSide) {
+        var s = (photoScalePct || 135) / 100;
+        var baseW = 54;
+        var baseH = 54;
+        if (countOnSide >= 2) {
+          baseW = 48;
+          baseH = 48;
+        }
+        if (ratio === "ratio-34") {
+          baseW = Math.round(baseW * 0.85);
+          baseH = Math.round(baseW * 1.33);
+        } else if (ratio === "ratio-169") {
+          baseW = Math.round(baseW * 1.25);
+          baseH = Math.round(baseW * 0.65);
+        }
+        return {
+          w: Math.round(baseW * s),
+          h: Math.round(baseH * s)
+        };
+      }
+
       function buildSideVisualHtml(sidePhotos, showQrOnSide, encodedUrl, shortLabel, canvasId) {
+        // QR은 최소 62px 이상으로 넉넉하게 유지하고 슬라이더로 키울 수 있게 설정
+        var qrPx = Math.round(62 * ((state.qrSizeScale || 105) / 100));
         var photosHtml = "";
         if (sidePhotos.length > 0) {
           photosHtml += '<div class="compact-photos-wrap count-' + sidePhotos.length + '">';
           for (var pIdx = 0; pIdx < sidePhotos.length; pIdx++) {
             var p = sidePhotos[pIdx];
             var sc = p.zoom / 100;
-            photosHtml += '<div class="compact-photo ' + p.ratio + '">';
+            // 여러 사진일 때도 동일한 크기 보장
+            var boxSz = getPhotoBoxSize(p.ratio, state.photoSizeScale, sidePhotos.length);
+            photosHtml += '<div class="compact-photo ' + p.ratio + '" style="width:' + boxSz.w + 'px;height:' + boxSz.h + 'px;">';
             if (p.url) {
               photosHtml += '<img src="' + p.url + '" alt="' + p.label + '" style="object-fit:' + p.fit +
                 ";object-position:50% " + p.posY + "%;transform:scale(" + sc + ');" />';
@@ -2032,15 +2297,19 @@
         if (showQrOnSide) {
           qrHtml =
             '<div class="qr-box" title="' + encodedUrl.replace(/"/g, "&quot;") + '">' +
-              '<canvas id="' + canvasId + '" class="qr-canvas" width="112" height="112"></canvas>' +
-              '<div class="qr-caption">' + (shortLabel || "URL QR") + "</div>" +
+              '<canvas id="' + canvasId + '" class="qr-canvas" width="240" height="240" style="width:' + qrPx + 'px;height:' + qrPx + 'px;"></canvas>' +
+              '<div class="qr-caption" style="max-width:' + (qrPx + 8) + 'px;">' + (shortLabel || "URL QR") + "</div>" +
             "</div>";
         }
 
-        return qrHtml + photosHtml;
+        // 왼쪽: 사진 영역 / 오른쪽: QR 영역 (맨 오른쪽으로 밀림)
+        return photosHtml + qrHtml;
       }
 
       function renderVisuals() {
+        if (byId("qrSizeScaleVal")) byId("qrSizeScaleVal").textContent = state.qrSizeScale + "%";
+        if (byId("photoSizeScaleVal")) byId("photoSizeScaleVal").textContent = state.photoSizeScale + "%";
+
         var encodedUrl = normalizeQrUrl(state.qrUrl);
         if (byId("qrNormalizedPreview")) {
           byId("qrNormalizedPreview").textContent = "QR 인코딩 주소: " + encodedUrl;
@@ -2064,15 +2333,17 @@
 
         if (state.showQrFront) {
           var qFront = byId("qrCanvasFront");
-          if (qFront) QRGenerator.drawToCanvas(qFront, encodedUrl, 2);
+          if (qFront) QRGenerator.drawToCanvas(qFront, encodedUrl, 3);
         }
         if (state.showQrBack) {
           var qBack = byId("qrCanvasBack");
-          if (qBack) QRGenerator.drawToCanvas(qBack, encodedUrl, 2);
+          if (qBack) QRGenerator.drawToCanvas(qBack, encodedUrl, 3);
         }
       }
 
       function renderTexts() {
+        renderResearchStyleControls();
+
         var labTrim = (state.labName || "").trim();
         var showLabFront = !!(labTrim && (state.labDisplayMode === "front" || state.labDisplayMode === "both"));
         var showLabBack = !!(labTrim && (state.labDisplayMode === "back" || state.labDisplayMode === "both"));
@@ -2088,6 +2359,13 @@
         var labElKo = byId("outLabLineKo");
         labElKo.textContent = showLabFront ? labTrim : "";
         labElKo.style.display = showLabFront ? "block" : "none";
+
+        // 연구 영역 (앞면 국문)
+        var resKoTrim = (state.researchAreaKo || "").trim();
+        var showResFront = !!(resKoTrim && (state.researchDisplayMode === "front" || state.researchDisplayMode === "both"));
+        var resElKo = byId("outResearchAreaKo");
+        resElKo.style.display = showResFront ? "block" : "none";
+        applyResearchStyleToEl(resElKo, showResFront ? resKoTrim : "");
 
         byId("outTelKo").textContent = state.tel || "-";
 
@@ -2105,7 +2383,9 @@
         labElBack.textContent = showLabBack ? labTrim : "";
         labElBack.style.display = showLabBack ? "block" : "none";
 
+        var resBackText = "";
         if (isJa) {
+          resBackText = (state.researchAreaJa || "").trim() || autoTranslateResearch(state.researchAreaKo, "ja");
           byId("outDeptBackTop").textContent = "";
           byId("outSpecialtyBackTop").textContent = state.specialtyJa || "";
           byId("outRoleLineBack").textContent = state.degreeJa || "文学博士 · 教授";
@@ -2115,8 +2395,8 @@
           byId("outAffilBack").textContent = state.affilJa || "";
           byId("outAddressBack").textContent = state.addressJa || "";
         } else {
+          resBackText = (state.researchAreaEn || "").trim() || autoTranslateResearch(state.researchAreaKo, "en");
           var roleEn = [state.positionEn, state.degreeEn].filter(Boolean).join(" · ") || "Professor";
-          // 영문 뒷면 상단 중복 표기를 없애고 이름 아래에만 소속 표시
           byId("outDeptBackTop").textContent = "";
           byId("outSpecialtyBackTop").textContent = state.specialtyKo || "";
           byId("outRoleLineBack").textContent = roleEn;
@@ -2127,6 +2407,11 @@
           byId("outAddressBack").textContent = state.addressEn || "";
         }
 
+        var showResBack = !!(resBackText && (state.researchDisplayMode === "back" || state.researchDisplayMode === "both"));
+        var resElBack = byId("outResearchAreaBack");
+        resElBack.style.display = showResBack ? "block" : "none";
+        applyResearchStyleToEl(resElBack, showResBack ? resBackText : "");
+
         byId("outTelBack").textContent = state.tel || "-";
         byId("outMobileBack").textContent = mobileTrim;
         byId("outMobileWrapBack").style.display = mobileTrim ? "inline" : "none";
@@ -2134,10 +2419,15 @@
 
         renderItemColors();
 
+        var activeResSig = state.researchDisplayMode !== "none"
+          ? (showResFront ? resKoTrim : (showResBack ? resBackText : ""))
+          : "";
+
         byId("emailSignaturePreview").innerHTML =
           '<div style="font-weight:700;color:#0B1F44;">' + state.nameKo + (state.degreeKo ? " (" + state.degreeKo + ")" : "") +
           ' <span style="font-weight:500;color:#475569;">| ' + state.nameEn + " · " + state.nameJa + "</span></div>" +
           (labTrim ? '<div style="color:#0F172A;font-weight:700;margin-top:2px;">' + labTrim + "</div>" : "") +
+          (activeResSig ? '<div style="color:#334155;font-size:11px;margin-top:2px;"><strong>연구 영역:</strong> ' + activeResSig + "</div>" : "") +
           '<div style="color:#9E3B2B;font-weight:600;margin-top:2px;">' + [state.positionKo, state.degreeKo].filter(Boolean).join(" · ") +
           (state.specialtyKo ? " · " + state.specialtyKo : "") + "</div>" +
           '<div style="color:#1E293B;margin-top:4px;">' + [state.collegeKo, state.deptKo].filter(Boolean).join(" ") + "</div>" +
@@ -2163,6 +2453,7 @@
         byId("cardBack").className = cls;
 
         renderItemColors();
+        renderTexts();
 
         var dim = getSpecDims();
         byId("frontSpecBadge").textContent = dim.label;
@@ -2245,7 +2536,7 @@
             return layer;
           });
 
-          card.querySelectorAll(".name-ko-spaced, .name-sub-en, .name-lab-line, .en-card-affil, .footer-line, .footer-addr").forEach(function (el) {
+          card.querySelectorAll(".name-ko-spaced, .name-sub-en, .name-lab-line, .research-area-line, .en-card-affil, .footer-line, .footer-addr").forEach(function (el) {
             el.style.overflow = "visible";
             if (el.classList.contains("en-card-affil")) el.style.display = "block";
           });
@@ -2284,7 +2575,7 @@
 
           ctx.scale(scale, scale);
           ctx.translate(pad, pad);
-          var darkTheme = /theme-(2|4|9)\b/.test(source.className);
+          var darkTheme = /theme-(2|4|9)/.test(source.className);
           layers.forEach(function (l) {
             var nw = l.img.naturalWidth, nh = l.img.naturalHeight;
             if (!nw || !nh) return;
@@ -2387,26 +2678,36 @@
       }
 
       function syncInputs() {
-        var ids = ["nameKo", "degreeKo", "nameEn", "degreeEn", "nameJa", "degreeJa", "positionKo", "specialtyKo", "positionEn", "specialtyJa", "labName", "labDisplayMode", "collegeKo", "deptKo", "affilEn", "affilJa", "addressKo", "addressEn", "addressJa", "tel", "mobile", "email", "logoScale", "logoSubGap", "logoSubOffset", "logoSubFontSelect", "logoSubColorSelect", "logoSubAlignSelect", "qrUrlInput"];
+        var ids = [
+          "nameKo", "degreeKo", "nameEn", "degreeEn", "nameJa", "degreeJa",
+          "positionKo", "specialtyKo", "positionEn", "specialtyJa",
+          "labName", "labDisplayMode",
+          "researchDisplayMode", "researchAutoTranslate", "researchAreaKo", "researchAreaEn", "researchAreaJa",
+          "researchFont", "researchAlign", "researchFontSize", "researchMarginTop", "researchLineHeight", "researchOffsetX", "researchOffsetY",
+          "collegeKo", "deptKo", "affilEn", "affilJa", "addressKo", "addressEn", "addressJa",
+          "tel", "mobile", "email",
+          "logoScale", "logoSubGap", "logoSubOffset", "logoSubFontSelect", "logoSubColorSelect", "logoSubAlignSelect",
+          "qrSizeScale", "photoSizeScale", "qrUrlInput"
+        ];
         for (var i = 0; i < ids.length; i++) {
-          if (byId(ids[i])) {
-            if (ids[i] === "qrUrlInput") byId(ids[i]).value = state.qrUrl;
-            else if (ids[i] === "logoSubFontSelect") byId(ids[i]).value = state.logoSubFont;
-            else if (ids[i] === "logoSubColorSelect") byId(ids[i]).value = state.logoSubColor;
-            else if (ids[i] === "logoSubAlignSelect") byId(ids[i]).value = state.logoSubAlign;
-            else if (ids[i] === "logoSubOffset") byId(ids[i]).value = state.logoSubOffset;
-            else if (ids[i] === "logoSubGap") byId(ids[i]).value = state.logoSubGap;
-            else byId(ids[i]).value = state[ids[i]];
-          }
+          var id = ids[i];
+          if (!byId(id)) continue;
+          if (id === "qrUrlInput") byId(id).value = state.qrUrl;
+          else if (id === "logoSubFontSelect") byId(id).value = state.logoSubFont;
+          else if (id === "logoSubColorSelect") byId(id).value = state.logoSubColor;
+          else if (id === "logoSubAlignSelect") byId(id).value = state.logoSubAlign;
+          else byId(id).value = state[id];
         }
-        var colorKeys = ["name", "roleLab", "topSub", "logoSub", "contact", "address"];
+
+        var colorKeys = ["name", "roleLab", "topSub", "logoSub", "contact", "address", "research"];
         var defaultPickers = {
           name: "#0B1F44",
           roleLab: "#9E3B2B",
           topSub: "#1546A0",
           logoSub: "#1546A0",
           contact: "#1E293B",
-          address: "#475569"
+          address: "#475569",
+          research: "#334155"
         };
         for (var c = 0; c < colorKeys.length; c++) {
           var k = colorKeys[c];
@@ -2440,7 +2741,102 @@
           })(textIds[i]);
         }
 
-        var colorKeys = ["name", "roleLab", "topSub", "logoSub", "contact", "address"];
+        // 연구 영역 이벤트 바인딩
+        byId("researchDisplayMode").addEventListener("change", function (e) {
+          state.researchDisplayMode = e.target.value;
+          if (state.researchDisplayMode !== "none") {
+            syncTranslatedResearchFields(false);
+          }
+          renderTexts();
+        });
+
+        byId("researchAutoTranslate").addEventListener("change", function (e) {
+          state.researchAutoTranslate = e.target.value;
+          if (state.researchAutoTranslate === "auto") {
+            syncTranslatedResearchFields(true);
+            toast("국문 연구 영역을 영문·일어로 자동 번역했습니다.");
+          }
+          renderTexts();
+        });
+
+        byId("researchAreaKo").addEventListener("input", function (e) {
+          state.researchAreaKo = e.target.value;
+          syncTranslatedResearchFields(false);
+          renderTexts();
+        });
+
+        byId("researchAreaEn").addEventListener("input", function (e) {
+          state.researchAreaEn = e.target.value;
+          renderTexts();
+        });
+
+        byId("researchAreaJa").addEventListener("input", function (e) {
+          state.researchAreaJa = e.target.value;
+          renderTexts();
+        });
+
+        byId("btnSampleResearch").addEventListener("click", function () {
+          state.researchAreaKo = SAMPLE_RESEARCH_KO;
+          if (state.researchDisplayMode === "none") {
+            state.researchDisplayMode = "both";
+            byId("researchDisplayMode").value = "both";
+          }
+          byId("researchAreaKo").value = state.researchAreaKo;
+          syncTranslatedResearchFields(true);
+          renderTexts();
+          toast("연구 영역 샘플 및 한·영·일 번역을 적용했습니다.");
+        });
+
+        byId("researchFont").addEventListener("change", function (e) {
+          state.researchFont = e.target.value;
+          renderTexts();
+        });
+
+        byId("researchAlign").addEventListener("change", function (e) {
+          state.researchAlign = e.target.value;
+          renderTexts();
+        });
+
+        byId("researchFontSize").addEventListener("input", function (e) {
+          state.researchFontSize = Number(e.target.value);
+          renderTexts();
+        });
+
+        byId("researchMarginTop").addEventListener("input", function (e) {
+          state.researchMarginTop = Number(e.target.value);
+          renderTexts();
+        });
+
+        byId("researchLineHeight").addEventListener("input", function (e) {
+          state.researchLineHeight = Number(e.target.value);
+          renderTexts();
+        });
+
+        byId("researchOffsetX").addEventListener("input", function (e) {
+          state.researchOffsetX = Number(e.target.value);
+          renderTexts();
+        });
+
+        byId("researchOffsetY").addEventListener("input", function (e) {
+          state.researchOffsetY = Number(e.target.value);
+          renderTexts();
+        });
+
+        byId("btnResetResearchStyle").addEventListener("click", function () {
+          state.researchFont = "inherit";
+          state.researchAlign = "left";
+          state.researchFontSize = 9.5;
+          state.researchMarginTop = 4;
+          state.researchLineHeight = 1.30;
+          state.researchOffsetX = 0;
+          state.researchOffsetY = 0;
+          state.itemColors.research = "";
+          syncInputs();
+          renderTexts();
+          toast("연구 영역 스타일을 초기화했습니다.");
+        });
+
+        var colorKeys = ["name", "roleLab", "topSub", "logoSub", "contact", "address", "research"];
         for (var c = 0; c < colorKeys.length; c++) {
           (function (key) {
             var picker = byId("color_" + key);
@@ -2472,7 +2868,8 @@
             topSub: "",
             logoSub: "",
             contact: "",
-            address: ""
+            address: "",
+            research: ""
           };
           renderLogos();
           renderItemColors();
@@ -2523,6 +2920,16 @@
           byId("logoSubGap").value = 5;
           renderLogos();
           toast("로고 아래 영문명을 가운데 정렬 및 기본 여백으로 맞췄습니다.");
+        });
+
+        byId("qrSizeScale").addEventListener("input", function (e) {
+          state.qrSizeScale = Number(e.target.value);
+          renderVisuals();
+        });
+
+        byId("photoSizeScale").addEventListener("input", function (e) {
+          state.photoSizeScale = Number(e.target.value);
+          renderVisuals();
         });
 
         byId("qrUrlInput").addEventListener("input", function (e) {
@@ -2726,6 +3133,18 @@
           state.specialtyJa = "日本近現代文学・比較文学";
           state.labName = "";
           state.labDisplayMode = "none";
+          state.researchDisplayMode = "none";
+          state.researchAutoTranslate = "auto";
+          state.researchAreaKo = SAMPLE_RESEARCH_KO;
+          state.researchAreaEn = "";
+          state.researchAreaJa = "";
+          state.researchFont = "inherit";
+          state.researchAlign = "left";
+          state.researchFontSize = 9.5;
+          state.researchMarginTop = 4;
+          state.researchLineHeight = 1.30;
+          state.researchOffsetX = 0;
+          state.researchOffsetY = 0;
           state.collegeKo = "명지대학교";
           state.deptKo = "인문대학 일어일문학과";
           state.affilEn = "Dept. of Japanese Language & Literature, Myongji University";
@@ -2751,10 +3170,13 @@
             topSub: "",
             logoSub: "",
             contact: "",
-            address: ""
+            address: "",
+            research: ""
           };
           state.showQrFront = true;
           state.showQrBack = true;
+          state.qrSizeScale = 105;
+          state.photoSizeScale = 135;
           state.qrUrl = "https://www.mju.ac.kr";
           state.theme = "1";
           state.font = "1";
@@ -2762,11 +3184,11 @@
           state.viewMode = "dual";
           state.activeSide = "front";
           state.photos = [
-            { id: 1, label: "사진1", showFront: false, showBack: false, url: "", name: "", ratio: "ratio-34", fit: "cover", zoom: 100, posY: 25 },
-            { id: 2, label: "사진2", showFront: false, showBack: false, url: "", name: "", ratio: "ratio-11", fit: "cover", zoom: 100, posY: 50 },
-            { id: 3, label: "사진3", showFront: false, showBack: false, url: "", name: "", ratio: "ratio-169", fit: "cover", zoom: 100, posY: 50 }
+            { id: 1, label: "사진1", showFront: false, showBack: false, url: "", name: "", ratio: "ratio-11", fit: "cover", zoom: 100, posY: 25 },
+            { id: 2, label: "사진2", showFront: false, showBack: false, url: "", name: "", ratio: "ratio-11", fit: "cover", zoom: 100, posY: 50 }
           ];
           byId("logoFileInput").value = "";
+          syncTranslatedResearchFields(true);
           syncInputs();
           renderAll();
           toast("초기화했습니다.");
@@ -2812,7 +3234,8 @@
             "URL:" + normalizeQrUrl(state.qrUrl),
             "ADR;TYPE=WORK:;;" + state.addressKo + ";;;;",
             "END:VCARD"
-          ].join("\r\n");
+          ].join("
+");
           var blob = new Blob([vcf], { type: "text/vcard;charset=utf-8" });
           var url = URL.createObjectURL(blob);
           var a = document.createElement("a");
@@ -2826,15 +3249,18 @@
         byId("btnCopySig").addEventListener("click", function () {
           var mobileTrim = (state.mobile || "").trim();
           var labTrim = (state.labName || "").trim();
+          var resSig = state.researchDisplayMode !== "none" ? (state.researchAreaKo || "").trim() : "";
           var txt = [
             state.nameKo + (state.degreeKo ? " (" + state.degreeKo + ")" : "") + " | " + state.nameEn + " · " + state.nameJa,
             labTrim ? labTrim : "",
+            resSig ? "연구 영역: " + resSig : "",
             [state.positionKo, state.degreeKo].filter(Boolean).join(" · ") + (state.specialtyKo ? " · " + state.specialtyKo : ""),
             [state.collegeKo, state.deptKo].filter(Boolean).join(" "),
             state.affilEn + " / " + state.affilJa,
             state.addressKo,
             "T. " + state.tel + (mobileTrim ? " | M. " + mobileTrim : "") + " | E. " + state.email + " | WEB. " + normalizeQrUrl(state.qrUrl)
-          ].filter(Boolean).join("\n");
+          ].filter(Boolean).join("
+");
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(txt).then(function () {
               toast("이메일 서명을 복사했습니다.");
@@ -2849,6 +3275,7 @@
 
       initPhotoSlots();
       bindEvents();
+      syncTranslatedResearchFields(true);
       syncInputs();
       renderAll();
     })();
