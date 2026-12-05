@@ -272,6 +272,23 @@
       margin-top: 8px;
     }
 
+    .qr-toggle-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 7px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed #DCE5F2;
+      flex-wrap: wrap;
+    }
+
+    .qr-toggle-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
     .qr-preset-row {
       display: flex;
       flex-wrap: wrap;
@@ -834,18 +851,19 @@
       display: flex;
       align-items: center;
       justify-content: flex-end;
-      gap: 6px;
+      gap: 5px;
       flex-shrink: 0;
       max-height: 112px;
     }
 
+    /* 2/3 scaled QR box (66x76 -> 44x51) & canvas (56 -> 37) */
     .qr-box {
-      width: 66px;
-      height: 76px;
-      border-radius: 6px;
+      width: 44px;
+      height: 51px;
+      border-radius: 4px;
       background: #FFFFFF;
       border: 1px solid #E2E8F0;
-      padding: 4px 4px 3px;
+      padding: 3px 3px 2px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -855,16 +873,16 @@
     }
 
     .qr-canvas {
-      width: 56px;
-      height: 56px;
+      width: 37px;
+      height: 37px;
       display: block;
       image-rendering: pixelated;
     }
 
     .qr-caption {
-      font-size: 5.5px;
+      font-size: 4px;
       font-weight: 800;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.02em;
       color: #57534E;
       line-height: 1;
       text-align: center;
@@ -1203,9 +1221,6 @@
               <input id="logoFileInput" type="file" accept="image/*" hidden />
             </label>
             <button type="button" class="btn" id="btnClearCustomLogo">텍스트 로고</button>
-            <label class="photo-slot-toggle" style="margin-left:auto;">
-              <input type="checkbox" id="showQrCheck" checked /> QR 표시
-            </label>
           </div>
           <div id="logoMiniPreview" class="photo-mini-preview" style="display:none;"></div>
           <div class="range-box" style="margin-top:7px;">
@@ -1214,6 +1229,13 @@
           </div>
 
           <div class="qr-url-panel">
+            <div class="qr-toggle-bar">
+              <span class="qr-toggle-label">QR 표시 (2/3 크기)</span>
+              <div class="photo-side-toggles">
+                <label class="photo-slot-toggle"><input type="checkbox" id="showQrFrontCheck" checked /> 국문</label>
+                <label class="photo-slot-toggle"><input type="checkbox" id="showQrBackCheck" checked /> 영·일문</label>
+              </div>
+            </div>
             <div class="field" style="margin-bottom:4px;">
               <label for="qrUrlInput">QR 연결 홈페이지 URL (연구소 · 교수 개인 홈페이지)</label>
               <input id="qrUrlInput" type="url" placeholder="https://lab.mju.ac.kr 또는 https://professor.mju.ac.kr" value="https://www.mju.ac.kr" />
@@ -1448,7 +1470,8 @@
         cardSpec: "86x54",
         customLogoUrl: "",
         logoScale: 105,
-        showQr: true,
+        showQrFront: true,
+        showQrBack: true,
         qrUrl: "https://www.mju.ac.kr",
         theme: "1",
         font: "1",
@@ -2062,7 +2085,7 @@
         if (byId("backLogoWrap")) byId("backLogoWrap").innerHTML = backHtml;
       }
 
-      function buildSideVisualHtml(sidePhotos, encodedUrl, shortLabel, canvasId) {
+      function buildSideVisualHtml(sidePhotos, showQrOnSide, encodedUrl, shortLabel, canvasId) {
         var photosHtml = "";
         if (sidePhotos.length > 0) {
           photosHtml += '<div class="compact-photos-wrap count-' + sidePhotos.length + '">';
@@ -2082,10 +2105,10 @@
         }
 
         var qrHtml = "";
-        if (state.showQr) {
+        if (showQrOnSide) {
           qrHtml =
             '<div class="qr-box" title="' + encodedUrl.replace(/"/g, "&quot;") + '">' +
-              '<canvas id="' + canvasId + '" class="qr-canvas" width="168" height="168"></canvas>' +
+              '<canvas id="' + canvasId + '" class="qr-canvas" width="112" height="112"></canvas>' +
               '<div class="qr-caption">' + (shortLabel || "URL QR") + "</div>" +
             "</div>";
         }
@@ -2109,16 +2132,18 @@
         var shortLabel = encodedUrl.replace(/^https?:\/\//i, "").replace(/\/$/, "");
 
         if (byId("frontVisualCol")) {
-          byId("frontVisualCol").innerHTML = buildSideVisualHtml(frontPhotos, encodedUrl, shortLabel, "qrCanvasFront");
+          byId("frontVisualCol").innerHTML = buildSideVisualHtml(frontPhotos, state.showQrFront, encodedUrl, shortLabel, "qrCanvasFront");
         }
         if (byId("backVisualCol")) {
-          byId("backVisualCol").innerHTML = buildSideVisualHtml(backPhotos, encodedUrl, shortLabel, "qrCanvasBack");
+          byId("backVisualCol").innerHTML = buildSideVisualHtml(backPhotos, state.showQrBack, encodedUrl, shortLabel, "qrCanvasBack");
         }
 
-        if (state.showQr) {
+        if (state.showQrFront) {
           var qFront = byId("qrCanvasFront");
-          var qBack = byId("qrCanvasBack");
           if (qFront) QRGenerator.drawToCanvas(qFront, encodedUrl, 2);
+        }
+        if (state.showQrBack) {
+          var qBack = byId("qrCanvasBack");
           if (qBack) QRGenerator.drawToCanvas(qBack, encodedUrl, 2);
         }
       }
@@ -2439,7 +2464,8 @@
             byId(ids[i]).value = ids[i] === "qrUrlInput" ? state.qrUrl : state[ids[i]];
           }
         }
-        if (byId("showQrCheck")) byId("showQrCheck").checked = state.showQr;
+        if (byId("showQrFrontCheck")) byId("showQrFrontCheck").checked = state.showQrFront;
+        if (byId("showQrBackCheck")) byId("showQrBackCheck").checked = state.showQrBack;
         if (byId("cardSpecSelect")) byId("cardSpecSelect").value = state.cardSpec;
         syncPhotoInputsFromState();
       }
@@ -2526,8 +2552,13 @@
         byId("btnPdf").addEventListener("click", function () { exportPdf(false); });
         byId("btnPdfBleed").addEventListener("click", function () { exportPdf(true); });
 
-        byId("showQrCheck").addEventListener("change", function (e) {
-          state.showQr = e.target.checked;
+        byId("showQrFrontCheck").addEventListener("change", function (e) {
+          state.showQrFront = e.target.checked;
+          renderVisuals();
+        });
+
+        byId("showQrBackCheck").addEventListener("change", function (e) {
+          state.showQrBack = e.target.checked;
           renderVisuals();
         });
 
@@ -2678,7 +2709,8 @@
           state.cardSpec = "86x54";
           state.customLogoUrl = "";
           state.logoScale = 105;
-          state.showQr = true;
+          state.showQrFront = true;
+          state.showQrBack = true;
           state.qrUrl = "https://www.mju.ac.kr";
           state.theme = "1";
           state.font = "1";
