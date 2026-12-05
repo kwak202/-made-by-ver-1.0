@@ -455,7 +455,7 @@
       border: 1px solid #CBD5E1;
       background: #FFFFFF;
       color: #1C1917;
-      padding: 16px 20px;
+      padding: 15px 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -509,37 +509,41 @@
       justify-content: space-between;
       align-items: flex-start;
       gap: 10px;
+      flex-shrink: 0;
     }
 
+    /* 실제 높이/글자 크기 확대로 로고 아래 영문명이 겹치거나 사라지지 않도록 보장 */
     .head-logo-wrap {
       display: inline-flex;
       flex-direction: column;
       align-items: flex-start;
-      max-width: 62%;
+      max-width: 65%;
+      flex-shrink: 0;
     }
 
     .head-logo-wrap img {
-      max-height: 26px;
-      max-width: 190px;
       width: auto;
-      height: auto;
+      max-width: 240px;
       display: block;
+      object-fit: contain;
     }
 
     .head-brand-ko {
-      font-size: 15px;
       font-weight: 800;
-      line-height: 1.2;
+      line-height: 1.15;
       display: inline-block;
+      white-space: nowrap;
     }
 
     .top-left-en {
       font-size: 9px;
       font-weight: 700;
       letter-spacing: 0.08em;
-      margin-top: 3px;
       white-space: nowrap;
-      line-height: 1.2;
+      line-height: 1.25;
+      display: block;
+      position: relative;
+      z-index: 2;
     }
 
     .top-left-en.subalign-center {
@@ -578,6 +582,7 @@
       align-items: center;
       gap: 12px;
       margin: auto 0;
+      padding: 4px 0;
     }
 
     .card-person-col {
@@ -689,6 +694,7 @@
       display: flex;
       flex-direction: column;
       gap: 4px;
+      flex-shrink: 0;
     }
 
     .card-rule {
@@ -945,7 +951,7 @@
             <button type="button" class="mini-clear-btn" id="btnResetItemColors">개별 색상 해제</button>
           </div>
           <div style="font-size:10.5px;color:#64748B;margin-bottom:8px;">
-            원하는 항목만 개별 색상을 지정할 수 있습니다. 지정하지 않은 항목은 상단의 테마·글자색을 따릅니다.
+            원하는 항목만 개별 색상을 지정할 수 있습니다. 지정하지 않은 항목은 상단의 테마·전체색을 따릅니다.
           </div>
 
           <div class="item-color-row">
@@ -1014,12 +1020,27 @@
 
           <div class="range-row" style="margin-top:7px;">
             <div class="range-box">
-              <label><span>로고 크기</span><span id="logoScaleVal">105%</span></label>
-              <input id="logoScale" type="range" min="80" max="140" step="5" value="105" />
+              <label><span>로고 크기</span><span id="logoScaleVal">140%</span></label>
+              <input id="logoScale" type="range" min="80" max="200" step="5" value="140" />
             </div>
+            <div class="range-box">
+              <label><span>로고-영문 상하 여백</span><span id="logoSubGapVal">5px</span></label>
+              <input id="logoSubGap" type="range" min="0" max="20" step="1" value="5" />
+            </div>
+          </div>
+
+          <div class="range-row" style="margin-top:7px;">
             <div class="range-box">
               <label><span>영문 좌측 여백</span><span id="logoSubOffsetVal">42px</span></label>
               <input id="logoSubOffset" type="range" min="0" max="110" step="1" value="42" />
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="logoSubAlignSelect">로고 하단 영문 정렬</label>
+              <select id="logoSubAlignSelect">
+                <option value="center" selected>로고 영역 가운데 정렬</option>
+                <option value="offset">좌측 여백 기준 (오른쪽 이동)</option>
+                <option value="left">완전 왼쪽 정렬 (0px)</option>
+              </select>
             </div>
           </div>
 
@@ -1047,18 +1068,8 @@
             </div>
           </div>
 
-          <div class="grid-2" style="margin-top:7px;align-items:end;">
-            <div class="field" style="margin-bottom:0;">
-              <label for="logoSubAlignSelect">로고 하단 영문 정렬</label>
-              <select id="logoSubAlignSelect">
-                <option value="center" selected>로고 영역 가운데 정렬</option>
-                <option value="offset">좌측 여백 기준 (오른쪽 이동 조절)</option>
-                <option value="left">완전 왼쪽 정렬 (0px)</option>
-              </select>
-            </div>
-            <div class="field" style="margin-bottom:0;">
-              <button type="button" class="btn btn-soft" id="btnCenterLogoSub" style="width:100%;">로고 아래 가운데 맞춤</button>
-            </div>
+          <div style="margin-top:7px;">
+            <button type="button" class="btn btn-soft" id="btnCenterLogoSub" style="width:100%;">로고 아래 가운데 · 기본 여백 맞춤</button>
           </div>
 
           <div class="qr-url-panel">
@@ -1300,7 +1311,8 @@
         backLang: "en",
         cardSpec: "86x54",
         customLogoUrl: "",
-        logoScale: 105,
+        logoScale: 140,
+        logoSubGap: 5,
         logoSubOffset: 42,
         logoSubFont: "inherit",
         logoSubColor: "auto",
@@ -1928,6 +1940,8 @@
 
       function getSubLabelStyle() {
         var styles = [];
+        var gapPx = Number(state.logoSubGap !== undefined ? state.logoSubGap : 5);
+        styles.push("margin-top:" + gapPx + "px;");
         if (state.logoSubAlign !== "center" && state.logoSubAlign !== "left") {
           styles.push("margin-left:" + Number(state.logoSubOffset || 0) + "px;");
         }
@@ -1939,6 +1953,7 @@
 
       function renderLogos() {
         if (byId("logoScaleVal")) byId("logoScaleVal").textContent = state.logoScale + "%";
+        if (byId("logoSubGapVal")) byId("logoSubGapVal").textContent = state.logoSubGap + "px";
         if (byId("logoSubOffsetVal")) byId("logoSubOffsetVal").textContent = state.logoSubOffset + "px";
         var miniLogo = byId("logoMiniPreview");
         if (miniLogo) {
@@ -1952,6 +1967,8 @@
         }
 
         var scale = state.logoScale / 100;
+        var imgHeightPx = Math.round(24 * scale);
+        var brandFontPx = Math.round(14 * scale);
         var titleKo = state.collegeKo || "명지대학교";
         var isJa = state.backLang === "ja";
         var subCls = getSubLabelClass();
@@ -1962,17 +1979,17 @@
 
         if (state.customLogoUrl) {
           frontHtml =
-            '<img src="' + state.customLogoUrl + '" alt="명지대학교 로고" style="transform:scale(' + scale + ');transform-origin:left top;" />' +
+            '<img src="' + state.customLogoUrl + '" alt="명지대학교 로고" style="height:' + imgHeightPx + 'px;" />' +
             '<div class="' + subCls + '"' + subStyle + '>MYONGJI UNIVERSITY</div>';
           backHtml =
-            '<img src="' + state.customLogoUrl + '" alt="명지대학교 로고" style="transform:scale(' + scale + ');transform-origin:left top;" />' +
+            '<img src="' + state.customLogoUrl + '" alt="명지대학교 로고" style="height:' + imgHeightPx + 'px;" />' +
             '<div class="' + subCls + '"' + subStyle + '>' + (isJa ? "MYONGJI UNIVERSITY · 明知大学" : "MYONGJI UNIVERSITY") + "</div>";
         } else {
           frontHtml =
-            '<div class="head-brand-ko" style="transform:scale(' + scale + ');transform-origin:left top;">' + titleKo + "</div>" +
+            '<div class="head-brand-ko" style="font-size:' + brandFontPx + 'px;">' + titleKo + "</div>" +
             '<div class="' + subCls + '"' + subStyle + '>MYONGJI UNIVERSITY</div>';
           backHtml =
-            '<div class="head-brand-ko" style="transform:scale(' + scale + ');transform-origin:left top;">' + (isJa ? "明知大学" : titleKo) + "</div>" +
+            '<div class="head-brand-ko" style="font-size:' + brandFontPx + 'px;">' + (isJa ? "明知大学" : titleKo) + "</div>" +
             '<div class="' + subCls + '"' + subStyle + '>' + (isJa ? "MYONGJI UNIVERSITY · SEOUL" : "MYONGJI UNIVERSITY") + "</div>";
         }
 
@@ -2358,7 +2375,7 @@
       }
 
       function syncInputs() {
-        var ids = ["nameKo", "degreeKo", "nameEn", "degreeEn", "nameJa", "degreeJa", "positionKo", "specialtyKo", "positionEn", "specialtyJa", "labName", "labDisplayMode", "collegeKo", "deptKo", "affilEn", "affilJa", "addressKo", "addressEn", "addressJa", "tel", "mobile", "email", "logoScale", "logoSubOffset", "logoSubFontSelect", "logoSubColorSelect", "logoSubAlignSelect", "qrUrlInput"];
+        var ids = ["nameKo", "degreeKo", "nameEn", "degreeEn", "nameJa", "degreeJa", "positionKo", "specialtyKo", "positionEn", "specialtyJa", "labName", "labDisplayMode", "collegeKo", "deptKo", "affilEn", "affilJa", "addressKo", "addressEn", "addressJa", "tel", "mobile", "email", "logoScale", "logoSubGap", "logoSubOffset", "logoSubFontSelect", "logoSubColorSelect", "logoSubAlignSelect", "qrUrlInput"];
         for (var i = 0; i < ids.length; i++) {
           if (byId(ids[i])) {
             if (ids[i] === "qrUrlInput") byId(ids[i]).value = state.qrUrl;
@@ -2366,6 +2383,7 @@
             else if (ids[i] === "logoSubColorSelect") byId(ids[i]).value = state.logoSubColor;
             else if (ids[i] === "logoSubAlignSelect") byId(ids[i]).value = state.logoSubAlign;
             else if (ids[i] === "logoSubOffset") byId(ids[i]).value = state.logoSubOffset;
+            else if (ids[i] === "logoSubGap") byId(ids[i]).value = state.logoSubGap;
             else byId(ids[i]).value = state[ids[i]];
           }
         }
@@ -2454,6 +2472,11 @@
           renderTexts();
         });
 
+        byId("logoSubGap").addEventListener("input", function (e) {
+          state.logoSubGap = Number(e.target.value);
+          renderLogos();
+        });
+
         byId("logoSubOffset").addEventListener("input", function (e) {
           state.logoSubOffset = Number(e.target.value);
           if (state.logoSubAlign !== "offset") {
@@ -2482,10 +2505,12 @@
         byId("btnCenterLogoSub").addEventListener("click", function () {
           state.logoSubAlign = "center";
           state.logoSubOffset = 42;
+          state.logoSubGap = 5;
           byId("logoSubAlignSelect").value = "center";
           byId("logoSubOffset").value = 42;
+          byId("logoSubGap").value = 5;
           renderLogos();
-          toast("로고 아래 영문명을 가운데 정렬했습니다.");
+          toast("로고 아래 영문명을 가운데 정렬 및 기본 여백으로 맞췄습니다.");
         });
 
         byId("qrUrlInput").addEventListener("input", function (e) {
@@ -2702,7 +2727,8 @@
           state.backLang = "en";
           state.cardSpec = "86x54";
           state.customLogoUrl = "";
-          state.logoScale = 105;
+          state.logoScale = 140;
+          state.logoSubGap = 5;
           state.logoSubOffset = 42;
           state.logoSubFont = "inherit";
           state.logoSubColor = "auto";
