@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Dongle:wght@400;700&family=Gowun+Batang:wght@400;700&family=Nanum+Gothic+Coding&family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+JP:wght@400;600;700;800&family=Noto+Sans+KR:wght@400;600;700;800&family=Noto+Serif+JP:wght@400;600;700&family=Noto+Serif+KR:wght@400;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <style>
@@ -494,6 +495,32 @@
       gap: 8px;
     }
 
+    .layout-warn {
+      display: none;
+      margin-left: 6px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: #FEE2E2;
+      color: #B91C1C;
+      font-size: 10.5px;
+      font-weight: 800;
+      cursor: help;
+    }
+    .layout-warn.show { display: inline-block; }
+
+    .cards-viewport.show-guides .biz-card::after {
+      content: "";
+      position: absolute;
+      top: var(--safe-y, 5.5%);
+      bottom: var(--safe-y, 5.5%);
+      left: var(--safe-x, 3.5%);
+      right: var(--safe-x, 3.5%);
+      border: 1px dashed rgba(220, 38, 38, 0.75);
+      border-radius: 3px;
+      pointer-events: none;
+      z-index: 5;
+    }
+
     .card-slot-caption {
       font-size: 11px;
       font-weight: 700;
@@ -805,6 +832,123 @@
       text-overflow: ellipsis;
     }
 
+    /* 연구 영역 스타일 패널 */
+    .rs-panel {
+      margin-top: 4px;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 12px 12px 14px;
+      background: #FFFFFF;
+    }
+    .rs-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #0F172A;
+    }
+    .rs-btn {
+      appearance: none;
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: #0F172A;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 7px;
+      cursor: pointer;
+      line-height: 1.2;
+    }
+    .rs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 14px;
+    }
+    .rs-item label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 5px;
+    }
+    .rs-item select {
+      width: 100%;
+      border: 1px solid #CBD5E1;
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 12.5px;
+      color: #0F172A;
+      background: #FFFFFF;
+    }
+    .rs-item input[type="range"] {
+      width: 100%;
+      margin: 2px 0 0;
+      accent-color: #1A73E8;
+    }
+    .rs-color {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .rs-color input[type="color"] {
+      flex: 1;
+      min-width: 0;
+      height: 26px;
+      padding: 2px 4px;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      background: #FFFFFF;
+      cursor: pointer;
+    }
+    .rs-color .rs-auto {
+      width: 24px;
+      padding: 3px 5px;
+      font-size: 11px;
+      line-height: 1.15;
+      white-space: normal;
+      word-break: break-all;
+    }
+    .rs-color.is-auto input[type="color"] { opacity: 0.45; }
+    .rs-hidden { display: none; }
+
+    .item-color-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border: 1px solid #E2E8F0;
+      border-radius: 10px;
+      padding: 7px 10px;
+      margin-top: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #0F172A;
+    }
+    .item-color-ctrl { display: inline-flex; align-items: center; gap: 6px; }
+    .item-color-ctrl input[type="color"] {
+      width: 34px; height: 24px; padding: 1px;
+      border: 1px solid #CBD5E1; border-radius: 6px; background: #FFFFFF; cursor: pointer;
+    }
+    .item-color-row.is-auto input[type="color"] { opacity: 0.35; }
+
+    .research-line {
+      font-size: 9.5px;
+      font-weight: 600;
+      line-height: 1.3;
+      margin-top: 4px;
+      color: var(--card-sub);
+      white-space: normal;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
     .name-lab-line {
       font-size: 9.5px;
       font-weight: 700;
@@ -1108,6 +1252,8 @@
         <a class="btn btn-link" href="https://www.mju.ac.kr/mjukr/329/subview.do" target="_blank" rel="noopener noreferrer">명지대 공식 로고 다운</a>
         <button type="button" class="btn btn-ghost" id="btnSampleHum">인문대 샘플</button>
         <button type="button" class="btn btn-ghost" id="btnSampleNat">자연대 샘플</button>
+        <button type="button" class="btn btn-ghost" id="btnSaveSettings" title="모든 입력·디자인·사진·로고를 파일 하나로 저장">설정 파일 저장</button>
+        <label class="btn btn-ghost" style="cursor:pointer;" title="저장해 둔 설정 파일(.json)을 불러오기">설정 불러오기<input id="loadSettingsInput" type="file" accept=".json,application/json" hidden /></label>
         <button type="button" class="btn btn-ghost" id="btnResetAll">초기화</button>
       </div>
     </div>
@@ -1190,7 +1336,106 @@
         </div>
 
         <div class="section-box">
-          <div class="section-title">2. 소속 · 주소 · 연락처</div>
+          <div class="section-title">2. 이름 아래 연구 영역 (한·영·일 자동 번역)
+            <button type="button" class="btn btn-soft" id="btnResearchSample" style="padding:4px 9px;font-size:11px;">샘플 입력</button>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="researchDisplay">연구 영역 표시 옵션</label>
+              <select id="researchDisplay">
+                <option value="none">표시 안 함</option>
+                <option value="front">앞면(국문)만 표시</option>
+                <option value="back">뒷면(영·일문)만 표시</option>
+                <option value="both" selected>앞·뒷면 모두 표시</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="researchAuto">명함 언어별 자동 번역</label>
+              <select id="researchAuto">
+                <option value="auto" selected>국문 입력 시 영·일 자동</option>
+                <option value="manual">직접 입력 (자동 번역 끔)</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="researchKo">연구 영역 (한국어 · 앞면)</label>
+            <textarea id="researchKo" style="min-height:56px;"></textarea>
+          </div>
+          <div class="field">
+            <label for="researchEn">Research Area (English · Back EN)</label>
+            <textarea id="researchEn" style="min-height:56px;"></textarea>
+          </div>
+          <div class="field">
+            <label for="researchJa">研究領域 (日本語 · Back JA)</label>
+            <textarea id="researchJa" style="min-height:56px;"></textarea>
+          </div>
+          <div class="qr-url-caption" id="researchHint" style="margin:-2px 0 8px;"></div>
+
+          <div class="rs-panel">
+            <div class="rs-head">
+              <span>연구 영역 서체 · 크기 · 여백 · 위치 조정</span>
+              <button type="button" class="rs-btn" id="btnResearchStyleReset">스타일 초기화</button>
+            </div>
+            <div class="rs-grid">
+              <div class="rs-item">
+                <label for="researchFont"><span>연구 영역 폰트</span></label>
+                <select id="researchFont">
+                  <option value="inherit">명함 폰트 따라가기</option>
+                  <option value="1">모던 고딕</option>
+                  <option value="2">나눔 명조</option>
+                  <option value="3">노토 산스 (고딕)</option>
+                  <option value="4" selected>노토 세리프 (명조)</option>
+                  <option value="5">고운 바탕</option>
+                  <option value="6">클래식 산스</option>
+                  <option value="7">블랙한산스</option>
+                  <option value="8">동글 감성</option>
+                  <option value="9">도현 레트로</option>
+                  <option value="10">모노 코딩</option>
+                  <option value="jsans">Noto Sans JP</option>
+                  <option value="jserif">Noto Serif JP</option>
+                </select>
+              </div>
+              <div class="rs-item">
+                <label for="researchAlign"><span>가로 정렬</span></label>
+                <select id="researchAlign">
+                  <option value="left" selected>왼쪽 정렬</option>
+                  <option value="center">가운데 정렬</option>
+                  <option value="right">오른쪽 정렬</option>
+                </select>
+              </div>
+              <div class="rs-item">
+                <label for="researchSize"><span>글자 크기</span><span id="researchSizeVal">9.5px</span></label>
+                <input type="range" id="researchSize" min="6" max="14" step="0.5" value="9.5" />
+              </div>
+              <div class="rs-item">
+                <label for="researchMargin"><span>위쪽 여백 (Margin-top)</span><span id="researchMarginVal">4px</span></label>
+                <input type="range" id="researchMargin" min="0" max="16" step="1" value="4" />
+              </div>
+              <div class="rs-item">
+                <label for="researchLine"><span>줄 간격 (Line-height)</span><span id="researchLineVal">1.30</span></label>
+                <input type="range" id="researchLine" min="1" max="2" step="0.05" value="1.3" />
+              </div>
+              <div class="rs-item">
+                <label for="researchX"><span>좌우 위치 (X 오프셋)</span><span id="researchXVal">0px</span></label>
+                <input type="range" id="researchX" min="-30" max="30" step="1" value="0" />
+              </div>
+              <div class="rs-item">
+                <label for="researchY"><span>상하 위치 (Y 오프셋)</span><span id="researchYVal">0px</span></label>
+                <input type="range" id="researchY" min="-20" max="20" step="1" value="0" />
+              </div>
+              <div class="rs-item">
+                <label for="researchColor"><span>연구 영역 색상</span><span id="researchColorVal" class="rs-hidden"></span></label>
+                <div class="rs-color">
+                  <input type="color" id="researchColor" value="#475569" />
+                  <button type="button" class="rs-btn rs-auto" id="btnResearchColorAuto">자동</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-box">
+          <div class="section-title">3. 소속 · 주소 · 연락처</div>
           <div class="grid-2">
             <div class="field">
               <label for="collegeKo">학교명 (좌측 상단)</label>
@@ -1198,7 +1443,7 @@
             </div>
             <div class="field">
               <label for="deptKo">단과대·학과 (우측 상단)</label>
-              <input id="deptKo" type="text" value="인문대학 일어일문학과" />
+              <input id="deptKo" type="text" value="인문대학 일어일문학전공" />
             </div>
           </div>
           <div class="field">
@@ -1211,7 +1456,7 @@
           </div>
           <div class="field">
             <label for="addressKo">주소 (국문)</label>
-            <input id="addressKo" type="text" value="서울특별시 서대문구 거북골로 34 명지대학교 인문캠퍼스" />
+            <input id="addressKo" type="text" value="㉾ 03674 서울특별시 서대문구 거북골로 34 명지대학교 인문캠퍼스 종합관 1831연구실" />
           </div>
           <div class="field">
             <label for="addressEn">Address (English)</label>
@@ -1238,7 +1483,56 @@
         </div>
 
         <div class="section-box">
-          <div class="section-title">3. 우측 상단 문구 (자유 입력 · 국/영/일 · 폰트 · 크기)</div>
+          <div class="section-title">4. 항목별 폰트 색상
+            <button type="button" class="btn" id="btnItemColorClear" style="padding:4px 9px;font-size:11px;">개별 색상 해제</button>
+          </div>
+          <div style="font-size:11.5px;color:#64748B;margin:-4px 0 8px;line-height:1.45;">원하는 항목만 개별 색상을 지정할 수 있습니다. 지정하지 않은 항목은 상단의 테마·전체색을 따릅니다.</div>
+          <div class="item-color-row">
+            <span>성명 (국문/영·일문)</span>
+            <span class="item-color-ctrl">
+              <input type="color" id="ic_name" value="#F2E600" />
+              <button type="button" class="btn" data-ic-auto="name" style="padding:4px 9px;font-size:11px;">자동</button>
+            </span>
+          </div>
+          <div class="item-color-row">
+            <span>직위 · 학위 · 연구소</span>
+            <span class="item-color-ctrl">
+              <input type="color" id="ic_role" value="#E6F21A" />
+              <button type="button" class="btn" data-ic-auto="role" style="padding:4px 9px;font-size:11px;">자동</button>
+            </span>
+          </div>
+          <div class="item-color-row">
+            <span>상단 소속 · 전공</span>
+            <span class="item-color-ctrl">
+              <input type="color" id="ic_top" value="#164E9B" />
+              <button type="button" class="btn" data-ic-auto="top" style="padding:4px 9px;font-size:11px;">자동</button>
+            </span>
+          </div>
+          <div class="item-color-row">
+            <span>로고 하단 영문 (MYONGJI UNIVERSITY)</span>
+            <span class="item-color-ctrl">
+              <input type="color" id="ic_logoEn" value="#164E9B" />
+              <button type="button" class="btn" data-ic-auto="logoEn" style="padding:4px 9px;font-size:11px;">자동</button>
+            </span>
+          </div>
+          <div class="item-color-row">
+            <span>연락처 (T. / M. / E.)</span>
+            <span class="item-color-ctrl">
+              <input type="color" id="ic_contact" value="#1E293B" />
+              <button type="button" class="btn" data-ic-auto="contact" style="padding:4px 9px;font-size:11px;">자동</button>
+            </span>
+          </div>
+          <div class="item-color-row">
+            <span>주소 (국문/영문/일문)</span>
+            <span class="item-color-ctrl">
+              <input type="color" id="ic_addr" value="#475569" />
+              <button type="button" class="btn" data-ic-auto="addr" style="padding:4px 9px;font-size:11px;">자동</button>
+            </span>
+          </div>
+        </div>
+
+        <div class="section-box">
+          <div class="section-title">5. 우측 상단 문구 (자유 입력 · 국/영/일 · 폰트 · 크기)</div>
           <div class="grid-2">
             <div class="field">
               <label for="topRightMode">문구 방식</label>
@@ -1259,7 +1553,7 @@
           <div id="topRightCustomBox" style="display:none;">
             <div class="field">
               <label for="topRightKo">국문 문구 (Enter로 줄바꿈)</label>
-              <textarea id="topRightKo" style="min-height:52px;" placeholder="예: 인문대학 일어일문학과&#10;한일비교문화연구소장"></textarea>
+              <textarea id="topRightKo" style="min-height:52px;" placeholder="예: 인문대학 일어일문학전공&#10;한일비교문화연구소장"></textarea>
             </div>
             <div class="field">
               <label for="topRightEn">English text</label>
@@ -1317,7 +1611,7 @@
         </div>
 
         <div class="section-box">
-          <div class="section-title">4. 공식 로고 · 홈페이지 QR · 사진1~2 (국문/외국어 개별 표시)</div>
+          <div class="section-title">6. 공식 로고 · 홈페이지 QR · 사진1~2 (국문/외국어 개별 표시)</div>
           <div class="official-ui-box">
             명지대학교 공식 로고 다운로드:<br />
             <a href="https://www.mju.ac.kr/mjukr/329/subview.do" target="_blank" rel="noopener noreferrer">https://www.mju.ac.kr/mjukr/329/subview.do</a>
@@ -1419,10 +1713,10 @@
         </div>
 
         <div class="section-box">
-          <div class="section-title">5. 텍스트 자동 추출</div>
+          <div class="section-title">7. 텍스트 자동 추출</div>
           <div class="field">
             <label for="parseInput">프로필 텍스트 붙여넣기</label>
-            <textarea id="parseInput" placeholder="예: 곽명지 문학박사 교수 인문대학 일어일문학과 02-300-0564 010-3000-0564 kwakmyongji@mju.ac.kr"></textarea>
+            <textarea id="parseInput" placeholder="예: 곽명지 문학박사 교수 인문대학 일어일문학전공 02-300-0564 010-3000-0564 kwakmyongji@mju.ac.kr"></textarea>
           </div>
           <button type="button" class="btn btn-primary" id="btnParseText">정보 추출 적용</button>
         </div>
@@ -1501,6 +1795,7 @@
           <button type="button" class="chip-btn active" id="viewDualBtn">양면 보기</button>
           <button type="button" class="chip-btn" id="viewFlipBtn">단면 전환</button>
           <button type="button" class="btn btn-soft" id="btnSwapSide" style="display:none;">뒷면 보기</button>
+          <button type="button" class="chip-btn" id="btnGuides" title="재단선 안쪽 3mm 안전선을 점선으로 표시합니다 (출력 파일에는 들어가지 않습니다)">안전선 보기</button>
         </div>
       </div>
 
@@ -1509,14 +1804,14 @@
           <!-- FRONT (Korean Fixed) -->
           <div class="card-slot" id="frontSlot">
             <div class="card-slot-caption">
-              <span>FRONT · 국문</span>
+              <span>FRONT · 국문 <span class="layout-warn" id="frontWarn"></span></span>
               <span id="frontSpecBadge">86×54mm</span>
             </div>
             <div class="biz-card theme-1 font-1 ink-1 spec-86x54" id="cardFront">
               <div class="card-head-row">
                 <div class="head-logo-wrap" id="frontLogoWrap"></div>
                 <div class="top-right-sub">
-                  <div id="outDeptKo">인문대학 일어일문학과</div>
+                  <div id="outDeptKo">인문대학 일어일문학전공</div>
                   <div id="outSpecialtyKo">일본근현대문학 · 비교문학</div>
                 </div>
               </div>
@@ -1527,6 +1822,7 @@
                   <div class="name-ko-spaced" id="outNameKoSpaced">곽 명 지</div>
                   <div class="name-sub-en" id="outNameEnSub">Kwak, Myongji</div>
                   <div class="name-lab-line" id="outLabLineKo" style="display:none;"></div>
+                  <div class="research-line" id="outResearchKo" style="display:none;"></div>
                 </div>
                 <div class="card-visual-col" id="frontVisualCol"></div>
               </div>
@@ -1538,7 +1834,7 @@
                   <span class="footer-contact-item" id="outMobileWrapKo">M. <span id="outMobileKo">010-3000-0564</span></span>
                   <span class="footer-contact-item">E. <span id="outEmailKo">kwakmyongji@mju.ac.kr</span></span>
                 </div>
-                <div class="footer-addr" id="outAddressKo">서울특별시 서대문구 거북골로 34 명지대학교 인문캠퍼스</div>
+                <div class="footer-addr" id="outAddressKo">㉾ 03674 서울특별시 서대문구 거북골로 34 명지대학교 인문캠퍼스 종합관 1831연구실</div>
               </div>
             </div>
           </div>
@@ -1546,7 +1842,7 @@
           <!-- BACK (English or Japanese) -->
           <div class="card-slot" id="backSlot">
             <div class="card-slot-caption">
-              <span id="backCaptionLabel">BACK · ENGLISH</span>
+              <span><span id="backCaptionLabel">BACK · ENGLISH</span> <span class="layout-warn" id="backWarn"></span></span>
               <span id="backSpecBadge">86×54mm</span>
             </div>
             <div class="biz-card theme-1 font-1 ink-1 spec-86x54" id="cardBack">
@@ -1563,6 +1859,7 @@
                   <div class="role-line" id="outRoleLineBack">Professor · Ph.D.</div>
                   <div class="name-ko-spaced" id="outNameBackMain" style="letter-spacing:0.06em;font-size:20px;">Kwak, Myongji</div>
                   <div class="name-lab-line" id="outLabLineBack" style="display:none;"></div>
+                  <div class="research-line" id="outResearchBack" style="display:none;"></div>
                   <div class="en-card-affil" id="outAffilBack">Dept. of Japanese Language &amp; Literature, Myongji University</div>
                 </div>
                 <div class="card-visual-col" id="backVisualCol"></div>
@@ -1612,7 +1909,7 @@
         <div class="export-buttons">
           <button type="button" class="btn btn-primary" id="btnPdf">표준 PDF 다운로드</button>
           <button type="button" class="btn btn-emerald" id="btnPdfBleed">인쇄소용 작업 PDF</button>
-          <button type="button" class="btn btn-emerald" id="btnWorkPng">인쇄소용 작업 PNG (앞·뒤)</button>
+          <button type="button" class="btn btn-emerald" id="btnWorkPng">인쇄소용 작업 PNG 앞·뒤 (ZIP)</button>
           <button type="button" class="btn" id="btnExportFrontPng">앞면 이미지 PNG (600 DPI)</button>
           <button type="button" class="btn" id="btnExportBackPng">뒷면 이미지 PNG (600 DPI)</button>
           <button type="button" class="btn btn-primary" id="btnExportBothPng">앞+뒷면 합본 PNG</button>
@@ -1651,10 +1948,10 @@
         labName: "",
         labDisplayMode: "none",
         collegeKo: "명지대학교",
-        deptKo: "인문대학 일어일문학과",
+        deptKo: "인문대학 일어일문학전공",
         affilEn: "Dept. of Japanese Language & Literature, Myongji University",
         affilJa: "明知大学 人文大学 日本語日本文学科",
-        addressKo: "서울특별시 서대문구 거북골로 34 명지대학교 인문캠퍼스",
+        addressKo: "㉾ 03674 서울특별시 서대문구 거북골로 34 명지대학교 인문캠퍼스 종합관 1831연구실",
         addressEn: "34 Geobukgol-ro, Seodaemun-gu, Seoul 03674, Republic of Korea",
         addressJa: "大韓民国ソウル特別市西大門区巨亀谷路34 明知大学 人文キャンパス",
         tel: "02-300-0564",
@@ -1680,6 +1977,21 @@
         ink: "1",
         viewMode: "dual",
         activeSide: "front",
+        itemColors: { name: "", role: "", top: "", logoEn: "", contact: "", addr: "" },
+        showGuides: false,
+        researchDisplay: "both",
+        researchAuto: "auto",
+        researchKo: "일본근현대문학·재일조선인문학·오키나와문학·기지문학 김사량-김시종-마타요시에이키-메도루마슌-아베 고보 etc.",
+        researchEn: "",
+        researchJa: "",
+        researchFont: "4",
+        researchAlign: "left",
+        researchSize: 9.5,
+        researchMargin: 4,
+        researchLine: 1.3,
+        researchX: 0,
+        researchY: 0,
+        researchColor: "",
         topRightMode: "auto",
         topRightKo: "",
         topRightEn: "",
@@ -2230,7 +2542,7 @@
         if (prev) {
           if (anySide && p.url) {
             prev.style.display = "flex";
-            prev.innerHTML = '<img src="' + p.url + '" alt="' + p.label + '" /><span>선택됨: ' + (p.name || p.label) + "</span>";
+            prev.innerHTML = '<img src="' + p.url + '" alt="' + p.label + '" /><span>선택됨: ' + escapeHtml(p.name || p.label) + "</span>";
           } else {
             prev.style.display = "none";
             prev.innerHTML = "";
@@ -2516,6 +2828,7 @@
       }
 
       function renderLogos() {
+        afterRender();
         if (byId("logoScaleVal")) byId("logoScaleVal").textContent = state.logoScale + "%";
         var miniLogo = byId("logoMiniPreview");
         if (miniLogo) {
@@ -2621,6 +2934,7 @@
       }
 
       function renderVisuals() {
+        afterRender();
         var encodedUrl = normalizeQrUrl(state.qrUrl);
         if (byId("qrNormalizedPreview")) {
           byId("qrNormalizedPreview").textContent = "QR 인코딩 주소: " + encodedUrl;
@@ -2699,7 +3013,260 @@
         });
       }
 
+
+      /* ── 연구 영역 용어집 (국문 → 영문 / 일문) ── */
+      var RESEARCH_GLOSSARY = [
+        ["일본근현대문학", "Modern & Contemporary Japanese Literature", "日本近現代文学"],
+        ["재일조선인문학", "Zainichi Korean Literature", "在日朝鮮人文学"],
+        ["재일한국인문학", "Zainichi Korean Literature", "在日韓国人文学"],
+        ["재일문학", "Zainichi Literature", "在日文学"],
+        ["오키나와문학", "Okinawan Literature", "沖縄文学"],
+        ["기지문학", "Camptown Borderland Literature", "基地文学"],
+        ["김사량", "Kim Saryang", "金史良"],
+        ["김시종", "Kim Sijong", "金時鐘"],
+        ["김석범", "Kim Sok-pom", "金石範"],
+        ["이회성", "Lee Hoesung", "李恢成"],
+        ["이양지", "Lee Yang-ji", "李良枝"],
+        ["유미리", "Yu Miri", "柳美里"],
+        ["양석일", "Yang Sok-il", "梁石日"],
+        ["마타요시에이키", "Matayoshi Eiki", "又吉栄喜"],
+        ["메도루마슌", "Medoruma Shun", "目取真俊"],
+        ["오시로다쓰히로", "Oshiro Tatsuhiro", "大城立裕"],
+        ["아베고보", "Abe Kōbō", "安部公房"],
+        ["나쓰메소세키", "Natsume Sōseki", "夏目漱石"],
+        ["모리오가이", "Mori Ōgai", "森鷗外"],
+        ["아쿠타가와류노스케", "Akutagawa Ryūnosuke", "芥川龍之介"],
+        ["다자이오사무", "Dazai Osamu", "太宰治"],
+        ["가와바타야스나리", "Kawabata Yasunari", "川端康成"],
+        ["미시마유키오", "Mishima Yukio", "三島由紀夫"],
+        ["오에겐자부로", "Ōe Kenzaburō", "大江健三郎"],
+        ["무라카미하루키", "Murakami Haruki", "村上春樹"],
+        ["나카가미겐지", "Nakagami Kenji", "中上健次"],
+        ["일본고전문학", "Classical Japanese Literature", "日本古典文学"],
+        ["일본근대문학", "Modern Japanese Literature", "日本近代文学"],
+        ["일본현대문학", "Contemporary Japanese Literature", "日本現代文学"],
+        ["일본문학", "Japanese Literature", "日本文学"],
+        ["일본어학", "Japanese Linguistics", "日本語学"],
+        ["일본어교육", "Japanese Language Education", "日本語教育"],
+        ["일본문화", "Japanese Culture", "日本文化"],
+        ["일본사", "Japanese History", "日本史"],
+        ["일본학", "Japanese Studies", "日本学"],
+        ["한일비교문화", "Korea–Japan Comparative Culture", "日韓比較文化"],
+        ["한일비교문학", "Korea–Japan Comparative Literature", "日韓比較文学"],
+        ["비교문학", "Comparative Literature", "比較文学"],
+        ["비교문화", "Comparative Culture", "比較文化"],
+        ["동아시아문학", "East Asian Literature", "東アジア文学"],
+        ["식민지문학", "Colonial Literature", "植民地文学"],
+        ["탈식민주의", "Postcolonialism", "ポストコロニアリズム"],
+        ["디아스포라문학", "Diaspora Literature", "ディアスポラ文学"],
+        ["디아스포라", "Diaspora", "ディアスポラ"],
+        ["전쟁문학", "War Literature", "戦争文学"],
+        ["여성문학", "Women's Literature", "女性文学"],
+        ["번역학", "Translation Studies", "翻訳学"],
+        ["문화연구", "Cultural Studies", "カルチュラル・スタディーズ"],
+        ["사회언어학", "Sociolinguistics", "社会言語学"],
+        ["음운론", "Phonology", "音韻論"],
+        ["문법론", "Grammar", "文法論"],
+        ["국문학", "Korean Literature", "韓国文学"],
+        ["국어학", "Korean Linguistics", "韓国語学"],
+        ["영문학", "English Literature", "英文学"],
+        ["중문학", "Chinese Literature", "中国文学"],
+        ["철학", "Philosophy", "哲学"],
+        ["사학", "History", "史学"],
+        ["물리화학", "Physical Chemistry", "物理化学"],
+        ["유기화학", "Organic Chemistry", "有機化学"],
+        ["무기화학", "Inorganic Chemistry", "無機化学"],
+        ["분석화학", "Analytical Chemistry", "分析化学"],
+        ["생화학", "Biochemistry", "生化学"],
+        ["나노소재", "Nanomaterials", "ナノ材料"],
+        ["표면분석", "Surface Analysis", "表面分析"],
+        ["분광학", "Spectroscopy", "分光学"],
+        ["촉매", "Catalysis", "触媒"],
+        ["인공지능", "Artificial Intelligence", "人工知能"],
+        ["데이터과학", "Data Science", "データサイエンス"]
+      ];
+      var RESEARCH_SORTED = RESEARCH_GLOSSARY.slice().sort(function (a, b) { return b[0].length - a[0].length; });
+
+      function translateResearch(ko) {
+        var text = ko || "";
+        var unknown = [];
+        RESEARCH_SORTED.forEach(function (row, idx) {
+          var pattern = row[0].split("").map(function (ch) { return ch.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }).join("\\s*");
+          text = text.replace(new RegExp(pattern, "g"), "\u0001" + idx + "\u0002");
+        });
+        text = text.replace(/\u0002\s+\u0001/g, "\u0002·\u0001");
+        var hangul = text.replace(/\u0001\d+\u0002/g, " ").match(/[가-힣]+(?:\s[가-힣]+)*/g);
+        if (hangul) unknown = hangul;
+
+        function build(col, sep, nameSep, etc) {
+          var t = text.replace(/\u0002\s*-\s*\u0001/g, "\u0002" + nameSep + "\u0001");
+          t = t.replace(/\s*[·・;]\s*/g, sep);
+          t = t.replace(/\s*\betc\.?\s*$/i, etc);
+          return t.replace(/\u0001(\d+)\u0002/g, function (_, i) { return RESEARCH_SORTED[+i][col]; }).trim();
+        }
+        return {
+          en: build(1, "; ", ", ", " etc."),
+          ja: build(2, "・", "、", " など"),
+          unknown: unknown
+        };
+      }
+
+      function applyResearchTranslation() {
+        if (state.researchAuto !== "auto") return;
+        var r = translateResearch(state.researchKo);
+        state.researchEn = r.en;
+        state.researchJa = r.ja;
+        if (byId("researchEn")) byId("researchEn").value = r.en;
+        if (byId("researchJa")) byId("researchJa").value = r.ja;
+        state._researchUnknown = r.unknown;
+      }
+
+      function renderResearch() {
+        var mode = state.researchDisplay;
+        var isJa = state.backLang === "ja";
+        var hint = byId("researchHint");
+        if (hint) {
+          var unk = state._researchUnknown || [];
+          hint.textContent = state.researchAuto !== "auto" ? "자동 번역이 꺼져 있습니다. 영문·일문을 직접 입력하세요." :
+            (unk.length ? "용어집에 없어 번역되지 않은 말: " + unk.join(", ") + " → 영문·일문 칸에서 직접 고쳐 주세요."
+                        : "국문을 고치면 영문·일문이 자동으로 바뀝니다. 영문·일문 칸에서 직접 다듬을 수도 있습니다.");
+        }
+        var items = [
+          ["outResearchKo", state.researchKo, mode === "front" || mode === "both"],
+          ["outResearchBack", isJa ? state.researchJa : state.researchEn, mode === "back" || mode === "both"]
+        ];
+        items.forEach(function (it) {
+          var el = byId(it[0]);
+          if (!el) return;
+          var txt = (it[1] || "").trim();
+          var show = it[2] && !!txt;
+          el.style.display = show ? "block" : "none";
+          el.textContent = show ? txt : "";
+          el.style.fontFamily = TR_FONTS[state.researchFont] || "";
+          el.style.fontSize = state.researchSize + "px";
+          el.style.lineHeight = String(state.researchLine);
+          el.style.marginTop = state.researchMargin + "px";
+          el.style.textAlign = state.researchAlign;
+          el.style.transform = (state.researchX || state.researchY) ? "translate(" + state.researchX + "px," + state.researchY + "px)" : "";
+          el.style.color = state.researchColor || "";
+        });
+        var setv = function (id, v) { if (byId(id)) byId(id).textContent = v; };
+        setv("researchSizeVal", state.researchSize + "px");
+        setv("researchMarginVal", state.researchMargin + "px");
+        setv("researchLineVal", Number(state.researchLine).toFixed(2));
+        setv("researchXVal", state.researchX + "px");
+        setv("researchYVal", state.researchY + "px");
+        setv("researchColorVal", state.researchColor ? state.researchColor.toUpperCase() : "자동");
+        var rc = byId("researchColor");
+        if (rc && rc.parentNode) rc.parentNode.classList.toggle("is-auto", !state.researchColor);
+      }
+
+      function resetResearchStyle() {
+        state.researchFont = "4";
+        state.researchAlign = "left";
+        state.researchSize = 9.5;
+        state.researchMargin = 4;
+        state.researchLine = 1.3;
+        state.researchX = 0;
+        state.researchY = 0;
+        state.researchColor = "";
+      }
+
+      function setResearchSample(ko) {
+        state.researchKo = ko;
+        state.researchDisplay = "both";
+        state.researchAuto = "auto";
+        applyResearchTranslation();
+      }
+
+      var ITEM_COLOR_SELECTORS = {
+        name: [".biz-card .name-ko-spaced", ".biz-card .name-sub-en"],
+        role: [".biz-card .role-line", ".biz-card .name-lab-line"],
+        top: [".biz-card .top-right-sub", ".biz-card .top-right-sub > div"],
+        logoEn: [".biz-card .top-left-en"],
+        contact: [".biz-card .footer-line", ".biz-card .footer-line span"],
+        addr: [".biz-card .footer-addr"]
+      };
+
+      function renderItemColors() {
+        var tag = byId("itemColorStyle");
+        if (!tag) {
+          tag = document.createElement("style");
+          tag.id = "itemColorStyle";
+          document.head.appendChild(tag);
+        }
+        var css = "";
+        Object.keys(ITEM_COLOR_SELECTORS).forEach(function (k) {
+          var c = state.itemColors[k];
+          var input = byId("ic_" + k);
+          if (input) {
+            if (c) input.value = c;
+            input.closest(".item-color-row").classList.toggle("is-auto", !c);
+          }
+          if (c) css += ITEM_COLOR_SELECTORS[k].join(", ") + " { color: " + c + " !important; }\n";
+        });
+        tag.textContent = css;
+      }
+
+      var layoutTimer = null;
+      function scheduleLayoutCheck() {
+        clearTimeout(layoutTimer);
+        layoutTimer = setTimeout(checkLayout, 120);
+      }
+
+      function checkLayout() {
+        [["cardFront", "frontWarn"], ["cardBack", "backWarn"]].forEach(function (pair) {
+          var card = byId(pair[0]), badge = byId(pair[1]);
+          if (!card || !badge || !card.offsetWidth) return;
+          var issues = [];
+          var foot = card.querySelector(".card-foot-block").getBoundingClientRect();
+          var head = card.querySelector(".card-head-row");
+          var cardR = card.getBoundingClientRect();
+          var bottomMost = 0;
+          card.querySelectorAll(".card-person-col > *, .card-visual-col > *").forEach(function (el) {
+            if (el.offsetParent === null) return;
+            bottomMost = Math.max(bottomMost, el.getBoundingClientRect().bottom);
+          });
+          if (bottomMost > foot.top + 2) issues.push("이름·연구 영역 칸이 아래 연락처와 겹칩니다 (글자 크기나 줄 간격을 줄여 주세요)");
+          if (head.scrollWidth > head.clientWidth + 1) issues.push("상단 로고·소속 문구가 명함 폭을 넘습니다");
+          var tr = card.querySelector(".top-right-sub").getBoundingClientRect();
+          var lg = card.querySelector(".head-logo-wrap").getBoundingClientRect();
+          if (tr.left < lg.right - 1) issues.push("상단 소속 문구가 로고와 겹칩니다");
+          if (foot.bottom > cardR.bottom + 1) issues.push("주소 줄이 명함 아래로 넘칩니다");
+          var names = { "name-ko-spaced": "이름", "role-line": "직위", "name-sub-en": "영문 이름", "name-lab-line": "연구소", "footer-addr": "주소" };
+          Object.keys(names).forEach(function (cls) {
+            card.querySelectorAll("." + cls).forEach(function (el) {
+              if (el.offsetParent !== null && el.scrollWidth > el.clientWidth + 1) issues.push(names[cls] + " 글자가 잘립니다 (…)");
+            });
+          });
+          badge.className = "layout-warn" + (issues.length ? " show" : "");
+          badge.textContent = issues.length ? "⚠ 넘침 " + issues.length : "";
+          badge.title = issues.join("\n");
+        });
+      }
+
+      function afterRender() {
+        scheduleSave();
+        scheduleLayoutCheck();
+      }
+
+      function signatureLines() {
+        var mobileTrim = (state.mobile || "").trim();
+        var labTrim = (state.labName || "").trim();
+        return [
+          state.nameKo + (state.degreeKo ? " (" + state.degreeKo + ")" : "") + " | " + [state.nameEn, state.nameJa].filter(Boolean).join(" · "),
+          labTrim,
+          [state.positionKo, state.degreeKo].filter(Boolean).join(" · ") + (state.specialtyKo ? " · " + state.specialtyKo : ""),
+          (state.researchDisplay !== "none" && state.researchKo) ? "연구 영역: " + state.researchKo.trim() : "",
+          [state.collegeKo, state.deptKo].filter(Boolean).join(" "),
+          [state.affilEn, state.affilJa].filter(Boolean).join(" / "),
+          state.addressKo,
+          "T. " + state.tel + (mobileTrim ? " | M. " + mobileTrim : "") + " | E. " + state.email + " | WEB. " + normalizeQrUrl(state.qrUrl)
+        ];
+      }
+
       function renderTexts() {
+        afterRender();
         var labTrim = (state.labName || "").trim();
         var showLabFront = !!(labTrim && (state.labDisplayMode === "front" || state.labDisplayMode === "both"));
         var showLabBack = !!(labTrim && (state.labDisplayMode === "back" || state.labDisplayMode === "both"));
@@ -2748,25 +3315,24 @@
         }
 
         renderTopRight();
+        renderResearch();
+        renderItemColors();
 
         byId("outTelBack").textContent = state.tel || "-";
         byId("outMobileBack").textContent = mobileTrim;
         byId("outMobileWrapBack").style.display = mobileTrim ? "inline" : "none";
         byId("outEmailBack").textContent = state.email || "-";
 
-        byId("emailSignaturePreview").innerHTML =
-          '<div style="font-weight:700;color:#0B1F44;">' + state.nameKo + (state.degreeKo ? " (" + state.degreeKo + ")" : "") +
-          ' <span style="font-weight:500;color:#475569;">| ' + state.nameEn + " · " + state.nameJa + "</span></div>" +
-          (labTrim ? '<div style="color:#0F172A;font-weight:700;margin-top:2px;">' + labTrim + "</div>" : "") +
-          '<div style="color:#9E3B2B;font-weight:600;margin-top:2px;">' + [state.positionKo, state.degreeKo].filter(Boolean).join(" · ") +
-          (state.specialtyKo ? " · " + state.specialtyKo : "") + "</div>" +
-          '<div style="color:#1E293B;margin-top:4px;">' + [state.collegeKo, state.deptKo].filter(Boolean).join(" ") + "</div>" +
-          '<div style="color:#475569;font-size:11px;">' + state.affilEn + " / " + state.affilJa + "</div>" +
-          '<div style="color:#334155;font-size:11px;margin-top:4px;">' + state.addressKo + "</div>" +
-          '<div style="color:#0F172A;font-size:11px;margin-top:4px;"><strong>T.</strong> ' + state.tel +
-          (mobileTrim ? " | <strong>M.</strong> " + mobileTrim : "") +
-          " | <strong>E.</strong> " + state.email +
-          " | <strong>WEB.</strong> " + normalizeQrUrl(state.qrUrl) + "</div>";
+        var sig = signatureLines();
+        var sigStyles = [
+          "font-weight:700;color:#0B1F44;", "color:#0F172A;font-weight:700;margin-top:2px;",
+          "color:#9E3B2B;font-weight:600;margin-top:2px;", "color:#475569;font-size:11px;margin-top:2px;",
+          "color:#1E293B;margin-top:4px;", "color:#475569;font-size:11px;",
+          "color:#334155;font-size:11px;margin-top:4px;", "color:#0F172A;font-size:11px;margin-top:4px;"
+        ];
+        byId("emailSignaturePreview").innerHTML = sig.map(function (line, i) {
+          return line ? '<div style="' + sigStyles[i] + '">' + escapeHtml(line) + "</div>" : "";
+        }).join("");
       }
 
       function syncChipActive(selector, attrName, activeVal) {
@@ -2777,12 +3343,19 @@
       }
 
       function renderView() {
+        afterRender();
         var specClass = "spec-" + state.cardSpec;
         var cls = "biz-card theme-" + state.theme + " font-" + state.font + " ink-" + state.ink + " " + specClass;
         byId("cardFront").className = cls;
         byId("cardBack").className = cls;
 
         var sp = getSpec();
+        ["cardFront", "cardBack"].forEach(function (id) {
+          byId(id).style.setProperty("--safe-x", (3 / sp.trim[0] * 100).toFixed(3) + "%");
+          byId(id).style.setProperty("--safe-y", (3 / sp.trim[1] * 100).toFixed(3) + "%");
+        });
+        document.querySelector(".cards-viewport").classList.toggle("show-guides", !!state.showGuides);
+        byId("btnGuides").className = "chip-btn" + (state.showGuides ? " active" : "");
         byId("cardFront").style.aspectRatio = sp.trim[0] + " / " + sp.trim[1];
         byId("cardBack").style.aspectRatio = sp.trim[0] + " / " + sp.trim[1];
         var ww = sp.trim[0] + sp.bleed * 2, wh = sp.trim[1] + sp.bleed * 2;
@@ -2791,7 +3364,7 @@
             ww + " × " + wh + "mm</strong> (사방 " + sp.bleed + "mm 여유) — 표준 PDF·PNG는 재단 크기, 인쇄소용 작업 PDF·PNG는 작업 파일 크기로 저장됩니다.";
         }
         if (byId("btnPdfBleed")) byId("btnPdfBleed").textContent = "인쇄소용 작업 PDF (" + ww + "×" + wh + "mm)";
-        if (byId("btnWorkPng")) byId("btnWorkPng").textContent = "인쇄소용 작업 PNG 앞·뒤 (" + ww + "×" + wh + "mm)";
+        if (byId("btnWorkPng")) byId("btnWorkPng").textContent = "인쇄소용 작업 PNG 앞·뒤 ZIP (" + ww + "×" + wh + "mm)";
         var dim = getSpecDims();
         byId("frontSpecBadge").textContent = dim.label;
         byId("backSpecBadge").textContent = dim.label;
@@ -2990,14 +3563,74 @@
       }
 
       function saveBlob(blob, filename) {
-        var a = document.createElement("a");
-        a.href = URL.createObjectURL(blob);
-        a.download = filename;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(function () { URL.revokeObjectURL(a.href); }, 10000);
+        /* 미리보기로 열리지 않고 바로 파일로 저장되도록 octet-stream으로 내려받기 */
+        var data = blob.type === "application/octet-stream" ? blob : new Blob([blob], { type: "application/octet-stream" });
+        if (window.navigator && window.navigator.msSaveOrOpenBlob) {
+          window.navigator.msSaveOrOpenBlob(data, filename);
+        } else {
+          var a = document.createElement("a");
+          a.href = URL.createObjectURL(data);
+          a.download = filename;
+          a.rel = "noopener";
+          a.style.display = "none";
+          document.body.appendChild(a);
+          a.click();
+          setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 15000);
+        }
         toast(filename + " 파일을 저장했습니다.");
+      }
+
+      function canvasToBlob(canvas) {
+        return new Promise(function (resolve, reject) {
+          canvas.toBlob(function (b) { b ? resolve(b) : reject(new Error("이미지를 만들지 못했습니다.")); }, "image/png");
+        });
+      }
+
+      /* 여러 파일을 ZIP 하나로 묶기 (무압축 · 한글 파일명 지원) — 다운로드 허용 확인창이 뜨지 않게 */
+      var CRC_TABLE = (function () {
+        var t = new Uint32Array(256);
+        for (var n = 0; n < 256; n++) {
+          var c = n;
+          for (var k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1;
+          t[n] = c >>> 0;
+        }
+        return t;
+      })();
+      function crc32(u8) {
+        var c = 0xFFFFFFFF;
+        for (var i = 0; i < u8.length; i++) c = CRC_TABLE[(c ^ u8[i]) & 0xFF] ^ (c >>> 8);
+        return (c ^ 0xFFFFFFFF) >>> 0;
+      }
+      async function makeZip(files) {
+        var enc = new TextEncoder();
+        var parts = [], central = [], offset = 0;
+        var now = new Date();
+        var dosTime = (now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() >> 1);
+        var dosDate = ((now.getFullYear() - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate();
+        for (var i = 0; i < files.length; i++) {
+          var name = enc.encode(files[i].name);
+          var data = new Uint8Array(await files[i].blob.arrayBuffer());
+          var crc = crc32(data);
+          var lh = new DataView(new ArrayBuffer(30));
+          lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true);
+          lh.setUint16(8, 0, true); lh.setUint16(10, dosTime, true); lh.setUint16(12, dosDate, true);
+          lh.setUint32(14, crc, true); lh.setUint32(18, data.length, true); lh.setUint32(22, data.length, true);
+          lh.setUint16(26, name.length, true); lh.setUint16(28, 0, true);
+          parts.push(lh.buffer, name, data);
+          var ch = new DataView(new ArrayBuffer(46));
+          ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true);
+          ch.setUint16(8, 0x0800, true); ch.setUint16(10, 0, true); ch.setUint16(12, dosTime, true);
+          ch.setUint16(14, dosDate, true); ch.setUint32(16, crc, true); ch.setUint32(20, data.length, true);
+          ch.setUint32(24, data.length, true); ch.setUint16(28, name.length, true);
+          ch.setUint32(42, offset, true);
+          central.push(ch.buffer, name);
+          offset += 30 + name.length + data.length;
+        }
+        var cdSize = central.reduce(function (n, p) { return n + (p.byteLength || p.length); }, 0);
+        var end = new DataView(new ArrayBuffer(22));
+        end.setUint32(0, 0x06054b50, true); end.setUint16(8, files.length, true); end.setUint16(10, files.length, true);
+        end.setUint32(12, cdSize, true); end.setUint32(16, offset, true);
+        return new Blob(parts.concat(central, [end.buffer]), { type: "application/octet-stream" });
       }
 
       function saveCanvas(canvas, filename) {
@@ -3013,10 +3646,13 @@
         runExport(async function () {
           var sp = getSpec();
           var tag = "_인쇄소용_작업" + (sp.trim[0] + sp.bleed * 2) + "x" + (sp.trim[1] + sp.bleed * 2) + "mm";
-          var f = await renderCard("front", true);
-          saveCanvas(f, fileBase() + tag + "_앞면.png");
-          var b = await renderCard("back", true);
-          setTimeout(function () { saveCanvas(b, fileBase() + tag + "_뒷면.png"); }, 400);
+          var f = await canvasToBlob(await renderCard("front", true));
+          var b = await canvasToBlob(await renderCard("back", true));
+          var zip = await makeZip([
+            { name: fileBase() + tag + "_앞면.png", blob: f },
+            { name: fileBase() + tag + "_뒷면.png", blob: b }
+          ]);
+          saveBlob(zip, fileBase() + tag + "_앞뒷면.zip");
         });
       }
 
@@ -3064,7 +3700,7 @@
       }
 
       function syncInputs() {
-        var ids = ["nameKo", "degreeKo", "nameEn", "degreeEn", "nameJa", "degreeJa", "positionKo", "specialtyKo", "positionEn", "specialtyJa", "labName", "labDisplayMode", "collegeKo", "deptKo", "affilEn", "affilJa", "addressKo", "addressEn", "addressJa", "tel", "mobile", "email", "logoScale", "qrUrlInput", "topRightMode", "topRightKo", "topRightEn", "topRightJa", "topRightFrontLang", "topRightBackLang", "topRightFont", "topRightSize", "topRightWeight", "blendStrength", "logoStyle", "logoOpacity", "logoEnText", "logoEnFont", "logoEnSize", "logoEnColor", "logoEnCustomColor"];
+        var ids = ["nameKo", "degreeKo", "nameEn", "degreeEn", "nameJa", "degreeJa", "positionKo", "specialtyKo", "positionEn", "specialtyJa", "labName", "labDisplayMode", "collegeKo", "deptKo", "affilEn", "affilJa", "addressKo", "addressEn", "addressJa", "tel", "mobile", "email", "logoScale", "qrUrlInput", "topRightMode", "topRightKo", "topRightEn", "topRightJa", "topRightFrontLang", "topRightBackLang", "topRightFont", "topRightSize", "topRightWeight", "blendStrength", "researchDisplay", "researchAuto", "researchKo", "researchEn", "researchJa", "researchFont", "researchAlign", "researchSize", "researchMargin", "researchLine", "researchX", "researchY", "logoStyle", "logoOpacity", "logoEnText", "logoEnFont", "logoEnSize", "logoEnColor", "logoEnCustomColor"];
         for (var i = 0; i < ids.length; i++) {
           if (byId(ids[i])) {
             byId(ids[i]).value = ids[i] === "qrUrlInput" ? state.qrUrl : state[ids[i]];
@@ -3072,9 +3708,107 @@
         }
         if (byId("showQrCheck")) byId("showQrCheck").checked = state.showQr;
         if (byId("logoEnShow")) byId("logoEnShow").checked = state.logoEnShow;
+        if (byId("researchColor") && state.researchColor) byId("researchColor").value = state.researchColor;
         if (byId("logoEnUpper")) byId("logoEnUpper").checked = state.logoEnUpper;
         if (byId("cardSpecSelect")) byId("cardSpecSelect").value = state.cardSpec;
         syncPhotoInputsFromState();
+      }
+
+
+      /* ── 자동 저장 · 설정 파일 ── */
+      var STORE_KEY = "mju-bizcard-workshop-v1";
+      var saveTimer = null;
+      var storageWarned = false;
+      var booting = true;
+
+      function snapshotState() {
+        var copy = JSON.parse(JSON.stringify(state));
+        delete copy._researchUnknown;
+        return copy;
+      }
+
+      function applySnapshot(obj) {
+        if (!obj || typeof obj !== "object") return false;
+        Object.keys(obj).forEach(function (k) {
+          if (typeof obj[k] === "string") obj[k] = obj[k].replace(/일어일문학과/g, "일어일문학전공");
+        });
+        if (obj.addressKo === "서울특별시 서대문구 거북골로 34 명지대학교 인문캠퍼스") obj.addressKo = "㉾ 03674 서울특별시 서대문구 거북골로 34 명지대학교 인문캠퍼스 종합관 1831연구실";
+        Object.keys(obj).forEach(function (k) {
+          if (k === "photos" || k === "itemColors" || k.charAt(0) === "_") return;
+          if (Object.prototype.hasOwnProperty.call(state, k)) state[k] = obj[k];
+        });
+        if (obj.itemColors && typeof obj.itemColors === "object") {
+          Object.keys(state.itemColors).forEach(function (k) {
+            if (typeof obj.itemColors[k] === "string") state.itemColors[k] = obj.itemColors[k];
+          });
+        }
+        if (Array.isArray(obj.photos)) {
+          state.photos.forEach(function (p, i) {
+            var src = obj.photos[i];
+            if (!src) return;
+            Object.keys(p).forEach(function (k) {
+              if (k !== "id" && k !== "label" && Object.prototype.hasOwnProperty.call(src, k)) p[k] = src[k];
+            });
+          });
+        }
+        if (!SPEC_TABLE[state.cardSpec]) state.cardSpec = "86x54";
+        return true;
+      }
+
+      function scheduleSave() {
+        if (booting) return;
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(saveNow, 700);
+      }
+
+      function saveNow() {
+        var data = snapshotState();
+        try {
+          localStorage.setItem(STORE_KEY, JSON.stringify(data));
+        } catch (e) {
+          try {
+            data.customLogoUrl = "";
+            data.photos.forEach(function (p) { p.url = ""; });
+            localStorage.setItem(STORE_KEY, JSON.stringify(data));
+            if (!storageWarned) {
+              storageWarned = true;
+              toast("사진·로고가 커서 브라우저 자동 저장에서는 빠졌습니다. '설정 파일 저장'으로 보관해 주세요.");
+            }
+          } catch (e2) {}
+        }
+      }
+
+      function loadSaved() {
+        try {
+          var raw = localStorage.getItem(STORE_KEY);
+          if (!raw) return false;
+          return applySnapshot(JSON.parse(raw));
+        } catch (e) { return false; }
+      }
+
+      function downloadSettings() {
+        var data = snapshotState();
+        data._app = "mju-bizcard-workshop";
+        data._savedAt = new Date().toISOString();
+        saveBlob(new Blob([JSON.stringify(data, null, 1)], { type: "application/json" }),
+          (state.nameKo || "명함") + "_명함설정.json");
+      }
+
+      function loadSettingsFile(file) {
+        var reader = new FileReader();
+        reader.onload = function () {
+          try {
+            var obj = JSON.parse(reader.result);
+            if (!applySnapshot(obj)) throw new Error("bad");
+            syncInputs();
+            renderAll();
+            saveNow();
+            toast("설정 파일을 불러왔습니다.");
+          } catch (e) {
+            toast("이 파일은 명함 설정 파일이 아닙니다.");
+          }
+        };
+        reader.readAsText(file);
       }
 
       function renderAll() {
@@ -3090,7 +3824,7 @@
           (function (key) {
             byId(key).addEventListener("input", function (e) {
               state[key] = e.target.value;
-              renderLogos();
+              if (key === "collegeKo") renderLogos();
               renderTexts();
             });
           })(textIds[i]);
@@ -3145,6 +3879,69 @@
           state.blendStrength = Number(e.target.value);
           renderVisuals();
           renderView();
+        });
+
+        byId("researchKo").addEventListener("input", function (e) {
+          state.researchKo = e.target.value;
+          applyResearchTranslation();
+          renderTexts();
+        });
+        ["researchEn", "researchJa"].forEach(function (key) {
+          byId(key).addEventListener("input", function (e) {
+            state[key] = e.target.value;
+            renderTexts();
+          });
+        });
+        ["researchDisplay", "researchAuto", "researchFont", "researchAlign"].forEach(function (key) {
+          byId(key).addEventListener("change", function (e) {
+            state[key] = e.target.value;
+            if (key === "researchAuto") applyResearchTranslation();
+            renderTexts();
+          });
+        });
+        ["researchSize", "researchMargin", "researchLine", "researchX", "researchY"].forEach(function (key) {
+          byId(key).addEventListener("input", function (e) {
+            state[key] = Number(e.target.value);
+            renderTexts();
+          });
+        });
+        byId("researchColor").addEventListener("input", function (e) {
+          state.researchColor = e.target.value;
+          renderTexts();
+        });
+        byId("btnResearchColorAuto").addEventListener("click", function () {
+          state.researchColor = "";
+          renderTexts();
+        });
+        byId("btnResearchStyleReset").addEventListener("click", function () {
+          resetResearchStyle();
+          syncInputs();
+          renderTexts();
+          toast("연구 영역 스타일을 초기화했습니다.");
+        });
+        byId("btnResearchSample").addEventListener("click", function () {
+          setResearchSample("일본근현대문학·재일조선인문학·오키나와문학·기지문학 김사량-김시종-마타요시에이키-메도루마슌-아베 고보 etc.");
+          syncInputs();
+          renderTexts();
+          toast("연구 영역 샘플을 넣었습니다.");
+        });
+
+        Object.keys(ITEM_COLOR_SELECTORS).forEach(function (k) {
+          byId("ic_" + k).addEventListener("input", function (e) {
+            state.itemColors[k] = e.target.value;
+            renderItemColors();
+          });
+        });
+        document.querySelectorAll("[data-ic-auto]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            state.itemColors[this.getAttribute("data-ic-auto")] = "";
+            renderItemColors();
+          });
+        });
+        byId("btnItemColorClear").addEventListener("click", function () {
+          Object.keys(state.itemColors).forEach(function (k) { state.itemColors[k] = ""; });
+          renderItemColors();
+          toast("개별 색상을 모두 해제했습니다.");
         });
 
         byId("labDisplayMode").addEventListener("change", function (e) {
@@ -3319,6 +4116,14 @@
           renderView();
         });
 
+        byId("btnGuides").addEventListener("click", function () {
+          state.showGuides = !state.showGuides;
+          renderView();
+        });
+
+        window.addEventListener("resize", scheduleLayoutCheck);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(scheduleLayoutCheck);
+
         byId("btnSwapSide").addEventListener("click", function () {
           state.activeSide = state.activeSide === "front" ? "back" : "front";
           renderView();
@@ -3338,10 +4143,10 @@
           state.labName = "";
           state.labDisplayMode = "none";
           state.collegeKo = "명지대학교";
-          state.deptKo = "인문대학 일어일문학과";
+          state.deptKo = "인문대학 일어일문학전공";
           state.affilEn = "Dept. of Japanese Language & Literature, Myongji University";
           state.affilJa = "明知大学 人文大学 日本語日本文学科";
-          state.addressKo = "서울특별시 서대문구 거북골로 34 명지대학교 인문캠퍼스";
+          state.addressKo = "㉾ 03674 서울특별시 서대문구 거북골로 34 명지대학교 인문캠퍼스 종합관 1831연구실";
           state.addressEn = "34 Geobukgol-ro, Seodaemun-gu, Seoul 03674, Republic of Korea";
           state.addressJa = "大韓民国ソウル特別市西大門区巨亀谷路34 明知大学 人文キャンパス";
           state.tel = "02-300-0564";
@@ -3352,6 +4157,7 @@
           state.topRightKo = "";
           state.topRightEn = "";
           state.topRightJa = "";
+          setResearchSample("일본근현대문학·재일조선인문학·오키나와문학·기지문학 김사량-김시종-마타요시에이키-메도루마슌-아베 고보 etc.");
           syncInputs();
           renderAll();
           toast("인문대학 샘플을 적용했습니다.");
@@ -3385,6 +4191,7 @@
           state.topRightKo = "";
           state.topRightEn = "";
           state.topRightJa = "";
+          setResearchSample("물리화학·나노소재·표면분석·분광학 etc.");
           syncInputs();
           renderAll();
           toast("자연과학대학 샘플을 적용했습니다.");
@@ -3404,10 +4211,10 @@
           state.labName = "";
           state.labDisplayMode = "none";
           state.collegeKo = "명지대학교";
-          state.deptKo = "인문대학 일어일문학과";
+          state.deptKo = "인문대학 일어일문학전공";
           state.affilEn = "Dept. of Japanese Language & Literature, Myongji University";
           state.affilJa = "明知大学 人文大学 日本語日本文学科";
-          state.addressKo = "서울특별시 서대문구 거북골로 34 명지대학교 인문캠퍼스";
+          state.addressKo = "㉾ 03674 서울특별시 서대문구 거북골로 34 명지대학교 인문캠퍼스 종합관 1831연구실";
           state.addressEn = "34 Geobukgol-ro, Seodaemun-gu, Seoul 03674, Republic of Korea";
           state.addressJa = "大韓民国ソウル特別市西大門区巨亀谷路34 明知大学 人文キャンパス";
           state.tel = "02-300-0564";
@@ -3419,6 +4226,7 @@
           state.logoScale = 105;
           state.logoStyle = "auto";
           state.logoOpacity = 100;
+          state.itemColors = { name: "", role: "", top: "", logoEn: "", contact: "", addr: "" };
           state.logoEnShow = true;
           state.logoEnUpper = true;
           state.logoEnText = "";
@@ -3450,6 +4258,8 @@
             { id: 2, label: "사진2", showFront: false, showBack: false, url: "", name: "", ratio: "ratio-11", fit: "cover", zoom: 100, posY: 50 }
           ];
           byId("logoFileInput").value = "";
+          setResearchSample("일본근현대문학·재일조선인문학·오키나와문학·기지문학 김사량-김시종-마타요시에이키-메도루마슌-아베 고보 etc.");
+          resetResearchStyle();
           syncInputs();
           renderAll();
           toast("초기화했습니다.");
@@ -3482,58 +4292,67 @@
         });
 
         byId("btnVcard").addEventListener("click", function () {
-          var vcf = [
+          function esc(v) { return String(v || "").replace(/\\/g, "\\\\").replace(/\n/g, "\\n").replace(/([,;])/g, "\\$1"); }
+          var nameKo = (state.nameKo || "").replace(/\s+/g, "");
+          var family = nameKo.length >= 2 && nameKo.length <= 4 ? nameKo.slice(0, 1) : nameKo;
+          var given = nameKo.length >= 2 && nameKo.length <= 4 ? nameKo.slice(1) : "";
+          var mobileTrim = (state.mobile || "").trim();
+          var note = [state.researchKo, state.researchEn].filter(Boolean).join(" / ");
+          var lines = [
             "BEGIN:VCARD",
             "VERSION:3.0",
-            "N:" + state.nameKo + ";;;;",
-            "FN:" + state.nameKo + " (" + state.nameEn + ")",
-            "ORG:" + [state.collegeKo, state.deptKo, state.labName].filter(Boolean).join(" ") + ";" + state.affilEn,
-            "TITLE:" + state.positionKo + " / " + state.positionEn,
-            "TEL;TYPE=WORK,VOICE:" + state.tel,
-            "TEL;TYPE=CELL,VOICE:" + state.mobile,
-            "EMAIL;TYPE=PREF,INTERNET:" + state.email,
+            "N:" + esc(family) + ";" + esc(given) + ";;;",
+            "FN:" + esc(state.nameKo + (state.nameEn ? " (" + state.nameEn + ")" : "")),
+            "ORG:" + esc([state.collegeKo, state.deptKo].filter(Boolean).join(" ")) + (state.labName ? ";" + esc(state.labName) : ""),
+            "TITLE:" + esc([state.positionKo, state.positionEn].filter(Boolean).join(" / ")),
+            state.tel ? "TEL;TYPE=WORK,VOICE:" + state.tel : "",
+            mobileTrim ? "TEL;TYPE=CELL,VOICE:" + mobileTrim : "",
+            state.email ? "EMAIL;TYPE=PREF,INTERNET:" + state.email : "",
             "URL:" + normalizeQrUrl(state.qrUrl),
-            "ADR;TYPE=WORK:;;" + state.addressKo + ";;;;",
+            state.addressKo ? "ADR;TYPE=WORK:;;" + esc(state.addressKo) + ";;;;" : "",
+            note ? "NOTE:" + esc("연구 영역: " + note) : "",
             "END:VCARD"
-          ].join("\r\n");
-          var blob = new Blob([vcf], { type: "text/vcard;charset=utf-8" });
-          var url = URL.createObjectURL(blob);
-          var a = document.createElement("a");
-          a.href = url;
-          a.download = state.nameKo + "_명지대학교_교원_명함_공작소_ver1.0.vcf";
-          a.click();
-          URL.revokeObjectURL(url);
-          toast("연락처(.vcf)를 저장했습니다.");
+          ].filter(Boolean).join("\r\n");
+          saveBlob(new Blob([lines], { type: "text/vcard;charset=utf-8" }), (state.nameKo || "명함") + "_연락처.vcf");
+        });
+
+        byId("btnSaveSettings").addEventListener("click", downloadSettings);
+        byId("loadSettingsInput").addEventListener("change", function (e) {
+          var f = e.target.files && e.target.files[0];
+          if (f) loadSettingsFile(f);
+          e.target.value = "";
         });
 
         byId("btnCopySig").addEventListener("click", function () {
-          var mobileTrim = (state.mobile || "").trim();
-          var labTrim = (state.labName || "").trim();
-          var txt = [
-            state.nameKo + (state.degreeKo ? " (" + state.degreeKo + ")" : "") + " | " + state.nameEn + " · " + state.nameJa,
-            labTrim ? labTrim : "",
-            [state.positionKo, state.degreeKo].filter(Boolean).join(" · ") + (state.specialtyKo ? " · " + state.specialtyKo : ""),
-            [state.collegeKo, state.deptKo].filter(Boolean).join(" "),
-            state.affilEn + " / " + state.affilJa,
-            state.addressKo,
-            "T. " + state.tel + (mobileTrim ? " | M. " + mobileTrim : "") + " | E. " + state.email + " | WEB. " + normalizeQrUrl(state.qrUrl)
-          ].filter(Boolean).join("\n");
+          var txt = signatureLines().filter(Boolean).join("\n");
+          function fallback() {
+            var ta = document.createElement("textarea");
+            ta.value = txt;
+            ta.style.cssText = "position:fixed;left:-9999px;top:0;";
+            document.body.appendChild(ta);
+            ta.select();
+            var ok = false;
+            try { ok = document.execCommand("copy"); } catch (e) {}
+            ta.remove();
+            toast(ok ? "이메일 서명을 복사했습니다." : "복사하지 못했습니다. 미리보기를 직접 선택해 복사해 주세요.");
+          }
           if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(txt).then(function () {
-              toast("이메일 서명을 복사했습니다.");
-            }).catch(function () {
-              toast("복사 권한을 확인해 주세요.");
-            });
+            navigator.clipboard.writeText(txt).then(function () { toast("이메일 서명을 복사했습니다."); }).catch(fallback);
           } else {
-            toast("브라우저에서 직접 복사해 주세요.");
+            fallback();
           }
         });
       }
 
+      var restored = loadSaved();
       initPhotoSlots();
+      if (!state.researchEn && !state.researchJa) applyResearchTranslation();
+      else state._researchUnknown = translateResearch(state.researchKo).unknown;
       bindEvents();
       syncInputs();
       renderAll();
+      booting = false;
+      if (restored) toast("지난번 작업을 불러왔습니다. 처음부터 하려면 '초기화'를 누르세요.");
     })();
   </script>
 </body>
