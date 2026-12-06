@@ -228,6 +228,33 @@
     .to-top-btn.show { display: inline-flex; }
 
     /* 좁은 화면: 미리보기를 화면 위쪽에 붙여 두기 */
+    .workspace > * { min-width: 0; }
+
+    /* 좁은 화면: 명함을 실제 출력과 같은 폭(405px)으로 배치한 뒤 화면에 맞게 축소 → 줄바꿈·넘침 판정이 출력물과 같음 */
+    .cards-grid.fit-mode {
+      display: flex !important;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .cards-grid.fit-mode.fit-row {
+      flex-direction: row;
+      justify-content: center;
+      align-items: flex-start;
+      gap: calc(24px * var(--card-fit, 1));
+    }
+    .cards-grid.fit-mode .card-slot {
+      width: 405px;
+      zoom: var(--card-fit, 1);
+      transform: none !important;
+      margin: 0 !important;
+    }
+    @media (max-width: 640px) {
+      .brand-title { flex-wrap: wrap; }
+      .brand-title > div:last-child { flex: 1 1 100%; }
+      .brand-title h1 { font-size: 16px; }
+      .preview-stage > .cards-viewport { position: static !important; }
+    }
     @media (max-width: 1060px) {
       .workspace { grid-template-columns: 1fr; }
       .preview-stage { order: -1; }
@@ -298,6 +325,10 @@
 
     @media (max-width: 540px) {
       .grid-2 { grid-template-columns: 1fr; }
+      .rs-grid, .dot-targets { grid-template-columns: 1fr; }
+      .workspace { padding: 0 10px; }
+      .panel-body { padding: 12px; }
+      .cards-grid, .cards-grid.single-mode { grid-template-columns: minmax(0, 1fr) !important; }
     }
 
     .field {
@@ -1315,6 +1346,7 @@
       font-size: 12px;
     }
 
+    .spec-bar select { max-width: 100%; }
     .spec-bar select {
       border: 1px solid #CBD5E1;
       border-radius: 8px;
@@ -2079,9 +2111,9 @@
               <div class="card-foot-block">
                 <div class="card-rule"></div>
                 <div class="footer-line" id="outContactLineKo">
-                  <span class="footer-contact-item">T. <span id="outTelKo">02-300-0564</span></span>
+                  <span class="footer-contact-item" id="outTelWrapKo">T. <span id="outTelKo">02-300-0564</span></span>
                   <span class="footer-contact-item" id="outMobileWrapKo">M. <span id="outMobileKo">010-3000-0564</span></span>
-                  <span class="footer-contact-item">E. <span id="outEmailKo">kwakmyongji@mju.ac.kr</span></span>
+                  <span class="footer-contact-item" id="outEmailWrapKo">E. <span id="outEmailKo">kwakmyongji@mju.ac.kr</span></span>
                 </div>
                 <div class="footer-addr" id="outAddressKo">㉾ 03674 서울특별시 서대문구 거북골로 34 명지대학교 인문캠퍼스 종합관 1831연구실</div>
               </div>
@@ -2117,9 +2149,9 @@
               <div class="card-foot-block">
                 <div class="card-rule"></div>
                 <div class="footer-line" id="outContactLineBack">
-                  <span class="footer-contact-item">T. <span id="outTelBack">02-300-0564</span></span>
+                  <span class="footer-contact-item" id="outTelWrapBack">T. <span id="outTelBack">02-300-0564</span></span>
                   <span class="footer-contact-item" id="outMobileWrapBack">M. <span id="outMobileBack">010-3000-0564</span></span>
-                  <span class="footer-contact-item">E. <span id="outEmailBack">kwakmyongji@mju.ac.kr</span></span>
+                  <span class="footer-contact-item" id="outEmailWrapBack">E. <span id="outEmailBack">kwakmyongji@mju.ac.kr</span></span>
                 </div>
                 <div class="footer-addr" id="outAddressBack">34 Geobukgol-ro, Seodaemun-gu, Seoul 03674, Republic of Korea</div>
               </div>
@@ -3382,6 +3414,8 @@
         }
 
         var shortLabel = encodedUrl.replace(/^https?:\/\//i, "").replace(/\/$/, "");
+        if (shortLabel.length > 22) shortLabel = shortLabel.split("/")[0];
+        if (shortLabel.length > 24) shortLabel = shortLabel.slice(0, 22) + "…";
 
         if (byId("frontVisualCol")) {
           byId("frontVisualCol").innerHTML = buildSideVisualHtml(frontPhotos, encodedUrl, shortLabel, "qrCanvasFront", state.qrFront);
@@ -3648,6 +3682,24 @@
         tag.textContent = css;
       }
 
+      function fitCards() {
+        var grid = byId("cardsGrid"), vp = document.querySelector(".cards-viewport");
+        if (!grid || !vp) return;
+        var cs = getComputedStyle(vp);
+        var avail = vp.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+        var dual = state.viewMode === "dual";
+        var gap = 24;
+        var rowNeed = dual ? 405 * 2 + gap : 405;
+        var fit = avail < rowNeed;
+        var rowScale = avail / rowNeed;
+        /* 양면 보기: 노트북 화면에서는 나란히 둔 채 축소, 아주 좁을 때(휴대폰)만 위아래로 */
+        var stack = dual && rowScale < 0.62;
+        var scale = !fit ? 1 : (stack ? Math.min(1, avail / 405) : rowScale);
+        grid.classList.toggle("fit-mode", fit);
+        grid.classList.toggle("fit-row", fit && dual && !stack);
+        grid.style.setProperty("--card-fit", scale.toFixed(4));
+      }
+
       var layoutTimer = null;
       function scheduleLayoutCheck() {
         clearTimeout(layoutTimer);
@@ -3858,7 +3910,7 @@
           if (!state.dotTargets[k]) return;
           DOT_SELECTORS[k].forEach(function (sel) {
             document.querySelectorAll(".biz-card " + sel).forEach(function (el) {
-              if (el.querySelector("canvas.dot-text") || el.offsetParent === null) return;
+              if (el.querySelector("canvas.dot-text")) return;
               dotifyElement(el);
             });
           });
@@ -3913,20 +3965,22 @@
         var roleKo = [state.positionKo, state.degreeKo].filter(Boolean).join(" · ") || "교수";
 
         byId("outRoleLineKo").textContent = roleKo;
-        byId("outNameKoSpaced").textContent = formatSpacedName(state.nameKo || "곽명지");
+        byId("outNameKoSpaced").textContent = formatSpacedName(state.nameKo || "");
         byId("outNameEnSub").textContent = state.nameEn || "";
 
         var labElKo = byId("outLabLineKo");
         labElKo.textContent = showLabFront ? labTrim : "";
         labElKo.style.display = showLabFront ? "block" : "none";
 
-        byId("outTelKo").textContent = state.tel || "-";
+        byId("outTelKo").textContent = (state.tel || "").trim();
+        byId("outTelWrapKo").style.display = (state.tel || "").trim() ? "inline" : "none";
 
         var mobileTrim = (state.mobile || "").trim();
         byId("outMobileKo").textContent = mobileTrim;
         byId("outMobileWrapKo").style.display = mobileTrim ? "inline" : "none";
 
-        byId("outEmailKo").textContent = state.email || "-";
+        byId("outEmailKo").textContent = (state.email || "").trim();
+        byId("outEmailWrapKo").style.display = (state.email || "").trim() ? "inline" : "none";
         byId("outAddressKo").textContent = state.addressKo || "";
 
         var isJa = state.backLang === "ja";
@@ -3937,8 +3991,8 @@
         labElBack.style.display = showLabBack ? "block" : "none";
 
         if (isJa) {
-          byId("outRoleLineBack").textContent = state.degreeJa || "文学博士 · 教授";
-          byId("outNameBackMain").textContent = formatSpacedName(state.nameJa || "郭明智");
+          byId("outRoleLineBack").textContent = state.degreeJa || "";
+          byId("outNameBackMain").textContent = formatSpacedName(state.nameJa || "");
           byId("outNameBackMain").style.letterSpacing = "0.14em";
           byId("outNameBackMain").style.fontSize = "22px";
           byId("outAffilBack").textContent = state.affilJa || "";
@@ -3946,7 +4000,7 @@
         } else {
           var roleEn = [state.positionEn, state.degreeEn].filter(Boolean).join(" · ") || "Professor";
           byId("outRoleLineBack").textContent = roleEn;
-          byId("outNameBackMain").textContent = state.nameEn || "Name";
+          byId("outNameBackMain").textContent = state.nameEn || "";
           byId("outNameBackMain").style.letterSpacing = "0.06em";
           byId("outNameBackMain").style.fontSize = "20px";
           byId("outAffilBack").textContent = state.affilEn || "";
@@ -3959,10 +4013,12 @@
         affilBody.style.display = (state.backAffilPos === "top" || !affilBody.textContent.trim()) ? "none" : "";
         renderItemColors();
 
-        byId("outTelBack").textContent = state.tel || "-";
+        byId("outTelBack").textContent = (state.tel || "").trim();
+        byId("outTelWrapBack").style.display = (state.tel || "").trim() ? "inline" : "none";
         byId("outMobileBack").textContent = mobileTrim;
         byId("outMobileWrapBack").style.display = mobileTrim ? "inline" : "none";
-        byId("outEmailBack").textContent = state.email || "-";
+        byId("outEmailBack").textContent = (state.email || "").trim();
+        byId("outEmailWrapBack").style.display = (state.email || "").trim() ? "inline" : "none";
 
         var sig = signatureLines();
         var sigStyles = [
@@ -4027,6 +4083,7 @@
         byId("backSlot").style.display = dual || state.activeSide === "back" ? "flex" : "none";
         byId("btnSwapSide").textContent = state.activeSide === "front" ? "뒷면 보기" : "앞면 보기";
         applyCardBgMatch();
+        fitCards();
         if (state.dotOn && !booting) {
           document.querySelectorAll(".biz-card [data-dotted]").forEach(function (el) { el.removeAttribute("data-dotted"); });
           clearTimeout(window.__dotRefresh);
@@ -4123,7 +4180,7 @@
 
           card.querySelectorAll(".name-ko-spaced, .name-sub-en, .name-lab-line, .en-card-affil, .footer-line, .footer-addr").forEach(function (el) {
             el.style.overflow = "visible";
-            if (el.classList.contains("en-card-affil")) el.style.display = "block";
+            if (el.classList.contains("en-card-affil") && el.style.display !== "none") el.style.display = "block";
           });
           card.querySelectorAll("div, span").forEach(function (el) {
             if (getComputedStyle(el).letterSpacing === "normal") el.style.letterSpacing = "0.01px";
@@ -4334,6 +4391,17 @@
         });
       }
 
+      function flattenForPdf(canvas) {
+        var c = document.createElement("canvas");
+        c.width = canvas.width;
+        c.height = canvas.height;
+        var x = c.getContext("2d");
+        x.fillStyle = "#FFFFFF";
+        x.fillRect(0, 0, c.width, c.height);
+        x.drawImage(canvas, 0, 0);
+        return c.toDataURL("image/jpeg", 0.96);
+      }
+
       function exportPdf(bleed) {
         runExport(async function () {
           if (!window.jspdf) throw new Error("PDF 도구를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.");
@@ -4341,9 +4409,10 @@
           var w = mm[0] + add, h = mm[1] + add;
           var pdf = new window.jspdf.jsPDF({ orientation: "landscape", unit: "mm", format: [w, h] });
           var front = await renderCard("front", bleed), back = await renderCard("back", bleed);
-          pdf.addImage(front.toDataURL("image/png"), "PNG", 0, 0, w, h, undefined, "FAST");
+          /* 투명 채널(SMask) 없이 불투명 이미지로 넣기 — PDF 뷰어·인쇄소에서 흰 실선(타일 이음매)이 생기지 않게 */
+          pdf.addImage(flattenForPdf(front), "JPEG", 0, 0, w, h, undefined, "NONE");
           pdf.addPage([w, h], "landscape");
-          pdf.addImage(back.toDataURL("image/png"), "PNG", 0, 0, w, h, undefined, "FAST");
+          pdf.addImage(flattenForPdf(back), "JPEG", 0, 0, w, h, undefined, "NONE");
           saveBlob(pdf.output("blob"), fileBase() + (bleed ? "_인쇄소용_작업" + w + "x" + h + "mm" : "_재단" + mm[0] + "x" + mm[1] + "mm") + ".pdf");
         });
       }
@@ -4888,7 +4957,7 @@
           renderView();
         });
 
-        window.addEventListener("resize", scheduleLayoutCheck);
+        window.addEventListener("resize", function () { fitCards(); scheduleLayoutCheck(); });
         if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () {
           scheduleLayoutCheck();
           if (state.dotOn) { renderLogos(); renderTexts(); }
@@ -5055,26 +5124,48 @@
           var raw = byId("parseInput").value.trim();
           if (!raw) { toast("텍스트를 먼저 입력하세요."); return; }
           var plain = raw.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+          var found = [];
           var em = plain.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/);
-          var ph = plain.match(/(?:02|0\d{2})-\d{3,4}-\d{4}/g) || [];
-          var nm = plain.match(/([가-힣]{2,4})\s*(?:교수|문학박사|이학박사|박사)/);
-          var urlMatch = plain.match(/https?:\/\/[^\s]+/i);
-          var labMatch = plain.match(/([가-힣A-Za-z0-9·\s]{2,25}연구소)/);
-          if (nm) state.nameKo = nm[1];
-          if (em) state.email = em[0];
-          if (ph[0]) state.tel = ph[0];
-          if (ph[1]) state.mobile = ph[1];
-          if (urlMatch) state.qrUrl = urlMatch[0];
+          var urlMatch = plain.match(/https?:\/\/[^\s,;]+|www\.[^\s,;]+/i);
+          /* 주소·메일을 지운 글에서 나머지를 찾음 (주소 조각이 이름·연구소에 섞이지 않게) */
+          var rest = plain.replace(/https?:\/\/[^\s,;]+|www\.[^\s,;]+/gi, " ")
+                          .replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, " ");
+          /* 전화: 02-300-0564, 02)300-0564, 010.1234.5678, 01012345678 등 */
+          var phones = [];
+          rest.replace(/(?:\+82[-\s]?)?\(?(0\d{1,2})\)?[-.\s)]?(\d{3,4})[-.\s]?(\d{4})(?!\d)/g, function (m0, p1, p2, p3) {
+            phones.push(p1 + "-" + p2 + "-" + p3); return m0;
+          });
+          var mobiles = phones.filter(function (p) { return /^01[016789]-/.test(p); });
+          var lands = phones.filter(function (p) { return !/^01[016789]-/.test(p); });
+          var titleRe = /(명예교수|석좌교수|특임교수|연구교수|겸임교수|초빙교수|부교수|조교수|교수|강사)/;
+          var degRe = /(문학박사|이학박사|공학박사|법학박사|경영학박사|경제학박사|교육학박사|철학박사|Ph\.?D\.?|박사)/;
+          var nameCands = [];
+          rest.replace(/([가-힣]{2,4})\s*(?=명예교수|석좌교수|특임교수|연구교수|겸임교수|초빙교수|부교수|조교수|교수|강사|문학박사|이학박사|공학박사|법학박사|박사)/g, function (m0, n) {
+            if (!/(대학|학과|학교|전공|학부|연구소|캠퍼스|센터)$/.test(n)) nameCands.push(n); return m0;
+          });
+          var dept = rest.match(/([가-힣]+대학)\s+([가-힣]+(?:학과|전공|학부))/);
+          var labMatch = rest.match(/([가-힣][가-힣A-Za-z0-9·]*(?:\s[가-힣A-Za-z0-9·]+){0,3}연구소)/);
+          var tm = rest.match(titleRe), dm = rest.match(degRe);
+
+          if (nameCands[0]) { state.nameKo = nameCands[0]; found.push("성명"); }
+          if (em) { state.email = em[0]; found.push("메일"); }
+          if (lands[0]) { state.tel = lands[0]; found.push("전화"); }
+          if (mobiles[0]) { state.mobile = mobiles[0]; found.push("휴대폰"); }
+          else if (!lands[0] && phones[0]) { state.tel = phones[0]; found.push("전화"); }
+          if (urlMatch) { state.qrUrl = urlMatch[0]; found.push("홈페이지"); }
+          if (tm) { state.positionKo = tm[1]; found.push("직위"); }
+          if (dm && /[가-힣]/.test(dm[1])) { state.degreeKo = dm[1]; found.push("학위"); }
+          if (dept) { state.deptKo = dept[1] + " " + dept[2]; found.push("학과"); }
           if (labMatch) {
             state.labName = labMatch[1].trim();
             if (state.labDisplayMode === "none") state.labDisplayMode = "both";
+            found.push("연구소");
           }
-          if (plain.indexOf("문학박사") > -1) state.degreeKo = "문학박사";
-          if (plain.indexOf("이학박사") > -1) state.degreeKo = "이학박사";
           syncInputs();
+          renderLogos();
           renderTexts();
           renderVisuals();
-          toast("정보를 추출했습니다.");
+          toast(found.length ? "추출해서 넣었습니다: " + found.join(", ") : "알아볼 수 있는 정보를 찾지 못했습니다.");
         });
 
         byId("btnVcard").addEventListener("click", function () {
