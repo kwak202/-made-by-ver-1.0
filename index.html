@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>명지대학교 교원 명함 공작소 ver 1.0 (일어일문학전공 제작)</title>
+  <title>명지대학교 교원 명함 공작소 ver 1.5 (일어일문학전공 Professor KHD 제작)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Dongle:wght@400;700&family=Gowun+Batang:wght@400;700&family=Nanum+Gothic+Coding&family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+JP:wght@400;600;700;800&family=Noto+Sans+KR:wght@400;600;700;800&family=Noto+Serif+JP:wght@400;600;700&family=Noto+Serif+KR:wght@400;600;700;900&display=swap" rel="stylesheet" />
@@ -66,6 +66,25 @@
       display: flex;
       align-items: center;
       gap: 12px;
+    }
+
+    .smith-wrap {
+      flex-shrink: 0;
+      width: 90px;
+      height: 72px;
+      padding: 0;
+      border-radius: 10px;
+      background: radial-gradient(circle at 78% 70%, rgba(255, 138, 31, 0.28), transparent 55%);
+      filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.25));
+    }
+    .smith-svg { display: block; image-rendering: pixelated; }
+    .smith-svg .smith-a { animation: smithA 1.1s steps(1, end) infinite; }
+    .smith-svg .smith-b { animation: smithB 1.1s steps(1, end) infinite; }
+    @keyframes smithA { 0%, 62% { opacity: 1; } 63%, 100% { opacity: 0; } }
+    @keyframes smithB { 0%, 62% { opacity: 0; } 63%, 100% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) {
+      .smith-svg .smith-a { animation: none; opacity: 0; }
+      .smith-svg .smith-b { animation: none; opacity: 1; }
     }
 
     .brand-badge {
@@ -168,8 +187,40 @@
       flex: 1;
     }
 
+    /* 넓은 화면: 왼쪽 입력과 오른쪽 미리보기를 따로 스크롤 → 무엇을 고치든 명함이 늘 옆에 보임 */
+    @media (min-width: 1061px) {
+      .workspace > .panel,
+      .workspace > .preview-stage {
+        position: sticky;
+        top: 12px;
+        max-height: calc(100vh - 24px);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scrollbar-width: thin;
+      }
+      .workspace > .preview-stage { border-radius: var(--radius-xl); }
+      .preview-stage > .cards-viewport {
+        order: -1;
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        padding: 16px 16px 14px;
+        box-shadow: 0 10px 22px rgba(15, 23, 42, 0.12);
+      }
+      .panel-header { position: sticky; top: 0; z-index: 5; }
+    }
+
+    /* 좁은 화면: 미리보기를 화면 위쪽에 붙여 두기 */
     @media (max-width: 1060px) {
       .workspace { grid-template-columns: 1fr; }
+      .preview-stage { order: -1; }
+      .preview-stage > .cards-viewport {
+        order: -1;
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        padding: 10px;
+      }
     }
 
     .panel, .studio-controls, .cards-viewport, .export-panel {
@@ -481,8 +532,21 @@
       gap: 24px;
     }
 
+    .cards-grid {
+      grid-template-columns: repeat(2, minmax(300px, 405px));
+    }
+
     .cards-grid.single-mode {
-      grid-template-columns: minmax(320px, 600px);
+      grid-template-columns: 405px;
+    }
+    .cards-grid.single-mode .card-slot {
+      transform: scale(1.35);
+      transform-origin: top center;
+      margin: 0 0 100px;
+    }
+    @media (max-width: 700px) {
+      .cards-grid.single-mode { grid-template-columns: minmax(290px, 405px); }
+      .cards-grid.single-mode .card-slot { transform: none; margin: 0; }
     }
 
     @media (max-width: 920px) {
@@ -494,6 +558,9 @@
       flex-direction: column;
       gap: 8px;
     }
+
+    .biz-card.just-updated { outline: 2px solid rgba(26, 115, 232, 0.55); outline-offset: 3px; }
+    .biz-card { transition: outline-color 0.4s ease; }
 
     .layout-warn {
       display: none;
@@ -1242,9 +1309,10 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand-title">
-        <span class="brand-badge">MJU WORKSHOP · VER 1.0</span>
+        <div class="smith-wrap"><svg class="smith-svg" viewBox="0 0 30 24" width="90" height="72" shape-rendering="crispEdges" role="img" aria-label="KWAKHD 공작소 대장장이"><title>KWAKHD 공작소 — 망치질하는 중세 대장장이</title><g class="smith-a"><rect x="6" y="1" width="5" height="1" fill="#1A1209"/><rect x="16" y="1" width="6" height="1" fill="#1A1209"/><rect x="5" y="2" width="1" height="1" fill="#1A1209"/><rect x="6" y="2" width="5" height="1" fill="#A3262F"/><rect x="11" y="2" width="1" height="1" fill="#1A1209"/><rect x="16" y="2" width="1" height="1" fill="#1A1209"/><rect x="17" y="2" width="3" height="1" fill="#B8C2CC"/><rect x="20" y="2" width="1" height="1" fill="#7D8894"/><rect x="21" y="2" width="1" height="1" fill="#1A1209"/><rect x="4" y="3" width="1" height="1" fill="#1A1209"/><rect x="5" y="3" width="4" height="1" fill="#A3262F"/><rect x="9" y="3" width="2" height="1" fill="#7A1A22"/><rect x="11" y="3" width="1" height="1" fill="#A3262F"/><rect x="12" y="3" width="1" height="1" fill="#1A1209"/><rect x="16" y="3" width="1" height="1" fill="#1A1209"/><rect x="17" y="3" width="3" height="1" fill="#B8C2CC"/><rect x="20" y="3" width="1" height="1" fill="#7D8894"/><rect x="21" y="3" width="1" height="1" fill="#1A1209"/><rect x="3" y="4" width="11" height="1" fill="#1A1209"/><rect x="16" y="4" width="3" height="1" fill="#1A1209"/><rect x="19" y="4" width="1" height="1" fill="#9A6532"/><rect x="20" y="4" width="2" height="1" fill="#1A1209"/><rect x="4" y="5" width="1" height="1" fill="#1A1209"/><rect x="5" y="5" width="1" height="1" fill="#6B4423"/><rect x="6" y="5" width="6" height="1" fill="#F2C28B"/><rect x="12" y="5" width="1" height="1" fill="#1A1209"/><rect x="18" y="5" width="1" height="1" fill="#1A1209"/><rect x="19" y="5" width="1" height="1" fill="#9A6532"/><rect x="20" y="5" width="1" height="1" fill="#1A1209"/><rect x="4" y="6" width="1" height="1" fill="#1A1209"/><rect x="5" y="6" width="1" height="1" fill="#6B4423"/><rect x="6" y="6" width="3" height="1" fill="#F2C28B"/><rect x="9" y="6" width="1" height="1" fill="#1A1209"/><rect x="10" y="6" width="2" height="1" fill="#F2C28B"/><rect x="12" y="6" width="1" height="1" fill="#1A1209"/><rect x="18" y="6" width="1" height="1" fill="#1A1209"/><rect x="19" y="6" width="1" height="1" fill="#9A6532"/><rect x="20" y="6" width="1" height="1" fill="#1A1209"/><rect x="4" y="7" width="1" height="1" fill="#1A1209"/><rect x="5" y="7" width="1" height="1" fill="#6B4423"/><rect x="6" y="7" width="5" height="1" fill="#F2C28B"/><rect x="11" y="7" width="1" height="1" fill="#C98E5A"/><rect x="12" y="7" width="1" height="1" fill="#F2C28B"/><rect x="13" y="7" width="1" height="1" fill="#1A1209"/><rect x="17" y="7" width="1" height="1" fill="#1A1209"/><rect x="18" y="7" width="2" height="1" fill="#F2C28B"/><rect x="20" y="7" width="1" height="1" fill="#1A1209"/><rect x="4" y="8" width="1" height="1" fill="#1A1209"/><rect x="5" y="8" width="2" height="1" fill="#6B4423"/><rect x="7" y="8" width="5" height="1" fill="#F2C28B"/><rect x="12" y="8" width="1" height="1" fill="#1A1209"/><rect x="16" y="8" width="1" height="1" fill="#1A1209"/><rect x="17" y="8" width="2" height="1" fill="#F2C28B"/><rect x="19" y="8" width="2" height="1" fill="#1A1209"/><rect x="4" y="9" width="1" height="1" fill="#1A1209"/><rect x="5" y="9" width="7" height="1" fill="#6B4423"/><rect x="12" y="9" width="1" height="1" fill="#1A1209"/><rect x="15" y="9" width="1" height="1" fill="#1A1209"/><rect x="16" y="9" width="2" height="1" fill="#2F5D8A"/><rect x="18" y="9" width="1" height="1" fill="#1A1209"/><rect x="5" y="10" width="1" height="1" fill="#1A1209"/><rect x="6" y="10" width="5" height="1" fill="#6B4423"/><rect x="11" y="10" width="1" height="1" fill="#1A1209"/><rect x="14" y="10" width="1" height="1" fill="#1A1209"/><rect x="15" y="10" width="2" height="1" fill="#2F5D8A"/><rect x="17" y="10" width="1" height="1" fill="#1A1209"/><rect x="3" y="11" width="2" height="1" fill="#1A1209"/><rect x="5" y="11" width="7" height="1" fill="#2F5D8A"/><rect x="12" y="11" width="2" height="1" fill="#1A1209"/><rect x="14" y="11" width="2" height="1" fill="#2F5D8A"/><rect x="16" y="11" width="1" height="1" fill="#1A1209"/><rect x="2" y="12" width="1" height="1" fill="#1A1209"/><rect x="3" y="12" width="2" height="1" fill="#2F5D8A"/><rect x="5" y="12" width="1" height="1" fill="#22466B"/><rect x="6" y="12" width="5" height="1" fill="#8B5A2B"/><rect x="11" y="12" width="1" height="1" fill="#22466B"/><rect x="12" y="12" width="1" height="1" fill="#1A1209"/><rect x="13" y="12" width="2" height="1" fill="#2F5D8A"/><rect x="15" y="12" width="1" height="1" fill="#1A1209"/><rect x="2" y="13" width="1" height="1" fill="#1A1209"/><rect x="3" y="13" width="1" height="1" fill="#2F5D8A"/><rect x="4" y="13" width="1" height="1" fill="#22466B"/><rect x="5" y="13" width="1" height="1" fill="#1A1209"/><rect x="6" y="13" width="5" height="1" fill="#8B5A2B"/><rect x="11" y="13" width="1" height="1" fill="#1A1209"/><rect x="12" y="13" width="1" height="1" fill="#22466B"/><rect x="13" y="13" width="1" height="1" fill="#2F5D8A"/><rect x="14" y="13" width="1" height="1" fill="#1A1209"/><rect x="2" y="14" width="1" height="1" fill="#1A1209"/><rect x="3" y="14" width="1" height="1" fill="#2F5D8A"/><rect x="4" y="14" width="1" height="1" fill="#22466B"/><rect x="5" y="14" width="1" height="1" fill="#1A1209"/><rect x="6" y="14" width="2" height="1" fill="#8B5A2B"/><rect x="8" y="14" width="1" height="1" fill="#6A4220"/><rect x="9" y="14" width="2" height="1" fill="#8B5A2B"/><rect x="11" y="14" width="1" height="1" fill="#1A1209"/><rect x="13" y="14" width="2" height="1" fill="#1A1209"/><rect x="2" y="15" width="1" height="1" fill="#1A1209"/><rect x="3" y="15" width="2" height="1" fill="#F2C28B"/><rect x="5" y="15" width="1" height="1" fill="#1A1209"/><rect x="6" y="15" width="2" height="1" fill="#8B5A2B"/><rect x="8" y="15" width="1" height="1" fill="#6A4220"/><rect x="9" y="15" width="2" height="1" fill="#8B5A2B"/><rect x="11" y="15" width="1" height="1" fill="#1A1209"/><rect x="22" y="15" width="1" height="1" fill="#1A1209"/><rect x="23" y="15" width="3" height="1" fill="#FF8A1F"/><rect x="26" y="15" width="1" height="1" fill="#1A1209"/><rect x="3" y="16" width="3" height="1" fill="#1A1209"/><rect x="6" y="16" width="2" height="1" fill="#8B5A2B"/><rect x="8" y="16" width="1" height="1" fill="#6A4220"/><rect x="9" y="16" width="2" height="1" fill="#8B5A2B"/><rect x="11" y="16" width="1" height="1" fill="#1A1209"/><rect x="19" y="16" width="10" height="1" fill="#1A1209"/><rect x="5" y="17" width="1" height="1" fill="#1A1209"/><rect x="6" y="17" width="2" height="1" fill="#8B5A2B"/><rect x="8" y="17" width="1" height="1" fill="#6A4220"/><rect x="9" y="17" width="2" height="1" fill="#8B5A2B"/><rect x="11" y="17" width="1" height="1" fill="#1A1209"/><rect x="19" y="17" width="1" height="1" fill="#1A1209"/><rect x="20" y="17" width="8" height="1" fill="#6F7C8B"/><rect x="28" y="17" width="1" height="1" fill="#1A1209"/><rect x="5" y="18" width="1" height="1" fill="#1A1209"/><rect x="6" y="18" width="1" height="1" fill="#22466B"/><rect x="7" y="18" width="3" height="1" fill="#1A1209"/><rect x="10" y="18" width="1" height="1" fill="#22466B"/><rect x="11" y="18" width="1" height="1" fill="#1A1209"/><rect x="19" y="18" width="1" height="1" fill="#1A1209"/><rect x="20" y="18" width="8" height="1" fill="#4A5562"/><rect x="28" y="18" width="1" height="1" fill="#1A1209"/><rect x="5" y="19" width="1" height="1" fill="#1A1209"/><rect x="6" y="19" width="1" height="1" fill="#22466B"/><rect x="7" y="19" width="1" height="1" fill="#1A1209"/><rect x="9" y="19" width="1" height="1" fill="#1A1209"/><rect x="10" y="19" width="1" height="1" fill="#22466B"/><rect x="11" y="19" width="1" height="1" fill="#1A1209"/><rect x="21" y="19" width="1" height="1" fill="#1A1209"/><rect x="22" y="19" width="4" height="1" fill="#4A5562"/><rect x="26" y="19" width="1" height="1" fill="#1A1209"/><rect x="5" y="20" width="1" height="1" fill="#1A1209"/><rect x="6" y="20" width="1" height="1" fill="#22466B"/><rect x="7" y="20" width="1" height="1" fill="#1A1209"/><rect x="9" y="20" width="1" height="1" fill="#1A1209"/><rect x="10" y="20" width="1" height="1" fill="#22466B"/><rect x="11" y="20" width="1" height="1" fill="#1A1209"/><rect x="21" y="20" width="1" height="1" fill="#1A1209"/><rect x="22" y="20" width="4" height="1" fill="#4A5562"/><rect x="26" y="20" width="1" height="1" fill="#1A1209"/><rect x="4" y="21" width="1" height="1" fill="#1A1209"/><rect x="5" y="21" width="2" height="1" fill="#3B2A1A"/><rect x="7" y="21" width="1" height="1" fill="#1A1209"/><rect x="9" y="21" width="1" height="1" fill="#1A1209"/><rect x="10" y="21" width="2" height="1" fill="#3B2A1A"/><rect x="12" y="21" width="1" height="1" fill="#1A1209"/><rect x="20" y="21" width="1" height="1" fill="#1A1209"/><rect x="21" y="21" width="6" height="1" fill="#4A5562"/><rect x="27" y="21" width="1" height="1" fill="#1A1209"/><rect x="4" y="22" width="1" height="1" fill="#1A1209"/><rect x="5" y="22" width="3" height="1" fill="#3B2A1A"/><rect x="8" y="22" width="2" height="1" fill="#1A1209"/><rect x="10" y="22" width="3" height="1" fill="#3B2A1A"/><rect x="13" y="22" width="1" height="1" fill="#1A1209"/><rect x="19" y="22" width="10" height="1" fill="#1A1209"/></g><g class="smith-b"><rect x="6" y="1" width="5" height="1" fill="#1A1209"/><rect x="5" y="2" width="1" height="1" fill="#1A1209"/><rect x="6" y="2" width="5" height="1" fill="#A3262F"/><rect x="11" y="2" width="1" height="1" fill="#1A1209"/><rect x="4" y="3" width="1" height="1" fill="#1A1209"/><rect x="5" y="3" width="4" height="1" fill="#A3262F"/><rect x="9" y="3" width="2" height="1" fill="#7A1A22"/><rect x="11" y="3" width="1" height="1" fill="#A3262F"/><rect x="12" y="3" width="1" height="1" fill="#1A1209"/><rect x="3" y="4" width="11" height="1" fill="#1A1209"/><rect x="4" y="5" width="1" height="1" fill="#1A1209"/><rect x="5" y="5" width="1" height="1" fill="#6B4423"/><rect x="6" y="5" width="6" height="1" fill="#F2C28B"/><rect x="12" y="5" width="1" height="1" fill="#1A1209"/><rect x="4" y="6" width="1" height="1" fill="#1A1209"/><rect x="5" y="6" width="1" height="1" fill="#6B4423"/><rect x="6" y="6" width="3" height="1" fill="#F2C28B"/><rect x="9" y="6" width="1" height="1" fill="#1A1209"/><rect x="10" y="6" width="2" height="1" fill="#F2C28B"/><rect x="12" y="6" width="1" height="1" fill="#1A1209"/><rect x="4" y="7" width="1" height="1" fill="#1A1209"/><rect x="5" y="7" width="1" height="1" fill="#6B4423"/><rect x="6" y="7" width="5" height="1" fill="#F2C28B"/><rect x="11" y="7" width="1" height="1" fill="#C98E5A"/><rect x="12" y="7" width="1" height="1" fill="#F2C28B"/><rect x="13" y="7" width="1" height="1" fill="#1A1209"/><rect x="4" y="8" width="1" height="1" fill="#1A1209"/><rect x="5" y="8" width="2" height="1" fill="#6B4423"/><rect x="7" y="8" width="5" height="1" fill="#F2C28B"/><rect x="12" y="8" width="1" height="1" fill="#1A1209"/><rect x="4" y="9" width="1" height="1" fill="#1A1209"/><rect x="5" y="9" width="7" height="1" fill="#6B4423"/><rect x="12" y="9" width="1" height="1" fill="#1A1209"/><rect x="21" y="9" width="1" height="1" fill="#FF8A1F"/><rect x="26" y="9" width="1" height="1" fill="#FF8A1F"/><rect x="5" y="10" width="1" height="1" fill="#1A1209"/><rect x="6" y="10" width="5" height="1" fill="#6B4423"/><rect x="11" y="10" width="1" height="1" fill="#1A1209"/><rect x="20" y="10" width="1" height="1" fill="#FFE066"/><rect x="28" y="10" width="1" height="1" fill="#FFE066"/><rect x="3" y="11" width="2" height="1" fill="#1A1209"/><rect x="5" y="11" width="7" height="1" fill="#2F5D8A"/><rect x="12" y="11" width="7" height="1" fill="#1A1209"/><rect x="22" y="11" width="4" height="1" fill="#1A1209"/><rect x="2" y="12" width="1" height="1" fill="#1A1209"/><rect x="3" y="12" width="2" height="1" fill="#2F5D8A"/><rect x="5" y="12" width="1" height="1" fill="#22466B"/><rect x="6" y="12" width="5" height="1" fill="#8B5A2B"/><rect x="11" y="12" width="1" height="1" fill="#22466B"/><rect x="12" y="12" width="1" height="1" fill="#2F5D8A"/><rect x="13" y="12" width="1" height="1" fill="#1A1209"/><rect x="14" y="12" width="2" height="1" fill="#2F5D8A"/><rect x="16" y="12" width="2" height="1" fill="#F2C28B"/><rect x="18" y="12" width="1" height="1" fill="#1A1209"/><rect x="19" y="12" width="3" height="1" fill="#9A6532"/><rect x="22" y="12" width="2" height="1" fill="#B8C2CC"/><rect x="24" y="12" width="1" height="1" fill="#7D8894"/><rect x="25" y="12" width="1" height="1" fill="#1A1209"/><rect x="27" y="12" width="1" height="1" fill="#FFE066"/><rect x="2" y="13" width="1" height="1" fill="#1A1209"/><rect x="3" y="13" width="1" height="1" fill="#2F5D8A"/><rect x="4" y="13" width="1" height="1" fill="#22466B"/><rect x="5" y="13" width="1" height="1" fill="#1A1209"/><rect x="6" y="13" width="5" height="1" fill="#8B5A2B"/><rect x="11" y="13" width="1" height="1" fill="#1A1209"/><rect x="12" y="13" width="1" height="1" fill="#22466B"/><rect x="13" y="13" width="5" height="1" fill="#1A1209"/><rect x="21" y="13" width="1" height="1" fill="#1A1209"/><rect x="22" y="13" width="2" height="1" fill="#B8C2CC"/><rect x="24" y="13" width="1" height="1" fill="#7D8894"/><rect x="25" y="13" width="1" height="1" fill="#1A1209"/><rect x="2" y="14" width="1" height="1" fill="#1A1209"/><rect x="3" y="14" width="1" height="1" fill="#2F5D8A"/><rect x="4" y="14" width="1" height="1" fill="#22466B"/><rect x="5" y="14" width="1" height="1" fill="#1A1209"/><rect x="6" y="14" width="2" height="1" fill="#8B5A2B"/><rect x="8" y="14" width="1" height="1" fill="#6A4220"/><rect x="9" y="14" width="2" height="1" fill="#8B5A2B"/><rect x="11" y="14" width="1" height="1" fill="#1A1209"/><rect x="13" y="14" width="2" height="1" fill="#1A1209"/><rect x="22" y="14" width="4" height="1" fill="#1A1209"/><rect x="28" y="14" width="1" height="1" fill="#FF8A1F"/><rect x="2" y="15" width="1" height="1" fill="#1A1209"/><rect x="3" y="15" width="2" height="1" fill="#F2C28B"/><rect x="5" y="15" width="1" height="1" fill="#1A1209"/><rect x="6" y="15" width="2" height="1" fill="#8B5A2B"/><rect x="8" y="15" width="1" height="1" fill="#6A4220"/><rect x="9" y="15" width="2" height="1" fill="#8B5A2B"/><rect x="11" y="15" width="1" height="1" fill="#1A1209"/><rect x="22" y="15" width="2" height="1" fill="#FF8A1F"/><rect x="24" y="15" width="1" height="1" fill="#FFE066"/><rect x="25" y="15" width="2" height="1" fill="#FF8A1F"/><rect x="3" y="16" width="3" height="1" fill="#1A1209"/><rect x="6" y="16" width="2" height="1" fill="#8B5A2B"/><rect x="8" y="16" width="1" height="1" fill="#6A4220"/><rect x="9" y="16" width="2" height="1" fill="#8B5A2B"/><rect x="11" y="16" width="1" height="1" fill="#1A1209"/><rect x="19" y="16" width="10" height="1" fill="#1A1209"/><rect x="5" y="17" width="1" height="1" fill="#1A1209"/><rect x="6" y="17" width="2" height="1" fill="#8B5A2B"/><rect x="8" y="17" width="1" height="1" fill="#6A4220"/><rect x="9" y="17" width="2" height="1" fill="#8B5A2B"/><rect x="11" y="17" width="1" height="1" fill="#1A1209"/><rect x="19" y="17" width="1" height="1" fill="#1A1209"/><rect x="20" y="17" width="8" height="1" fill="#6F7C8B"/><rect x="28" y="17" width="1" height="1" fill="#1A1209"/><rect x="5" y="18" width="1" height="1" fill="#1A1209"/><rect x="6" y="18" width="1" height="1" fill="#22466B"/><rect x="7" y="18" width="3" height="1" fill="#1A1209"/><rect x="10" y="18" width="1" height="1" fill="#22466B"/><rect x="11" y="18" width="1" height="1" fill="#1A1209"/><rect x="19" y="18" width="1" height="1" fill="#1A1209"/><rect x="20" y="18" width="8" height="1" fill="#4A5562"/><rect x="28" y="18" width="1" height="1" fill="#1A1209"/><rect x="5" y="19" width="1" height="1" fill="#1A1209"/><rect x="6" y="19" width="1" height="1" fill="#22466B"/><rect x="7" y="19" width="1" height="1" fill="#1A1209"/><rect x="9" y="19" width="1" height="1" fill="#1A1209"/><rect x="10" y="19" width="1" height="1" fill="#22466B"/><rect x="11" y="19" width="1" height="1" fill="#1A1209"/><rect x="21" y="19" width="1" height="1" fill="#1A1209"/><rect x="22" y="19" width="4" height="1" fill="#4A5562"/><rect x="26" y="19" width="1" height="1" fill="#1A1209"/><rect x="5" y="20" width="1" height="1" fill="#1A1209"/><rect x="6" y="20" width="1" height="1" fill="#22466B"/><rect x="7" y="20" width="1" height="1" fill="#1A1209"/><rect x="9" y="20" width="1" height="1" fill="#1A1209"/><rect x="10" y="20" width="1" height="1" fill="#22466B"/><rect x="11" y="20" width="1" height="1" fill="#1A1209"/><rect x="21" y="20" width="1" height="1" fill="#1A1209"/><rect x="22" y="20" width="4" height="1" fill="#4A5562"/><rect x="26" y="20" width="1" height="1" fill="#1A1209"/><rect x="4" y="21" width="1" height="1" fill="#1A1209"/><rect x="5" y="21" width="2" height="1" fill="#3B2A1A"/><rect x="7" y="21" width="1" height="1" fill="#1A1209"/><rect x="9" y="21" width="1" height="1" fill="#1A1209"/><rect x="10" y="21" width="2" height="1" fill="#3B2A1A"/><rect x="12" y="21" width="1" height="1" fill="#1A1209"/><rect x="20" y="21" width="1" height="1" fill="#1A1209"/><rect x="21" y="21" width="6" height="1" fill="#4A5562"/><rect x="27" y="21" width="1" height="1" fill="#1A1209"/><rect x="4" y="22" width="1" height="1" fill="#1A1209"/><rect x="5" y="22" width="3" height="1" fill="#3B2A1A"/><rect x="8" y="22" width="2" height="1" fill="#1A1209"/><rect x="10" y="22" width="3" height="1" fill="#3B2A1A"/><rect x="13" y="22" width="1" height="1" fill="#1A1209"/><rect x="19" y="22" width="10" height="1" fill="#1A1209"/></g></svg></div>
+        <span class="brand-badge">KWAKHD 공작소 · VER 1.5</span>
         <div>
-          <h1>명지대학교 교원 명함 공작소 ver 1.0 (일어일문학전공 제작)</h1>
+          <h1>명지대학교 교원 명함 공작소 ver 1.5 (일어일문학전공 Professor KHD 제작)</h1>
           <p>인문대학 일어일문학전공 · 앞면 국문 / 뒷면 영문·일문 선택 · 10종 디자인·폰트·색상 · 홈페이지 URL QR 생성</p>
         </div>
       </div>
@@ -1445,6 +1513,14 @@
               <label for="deptKo">단과대·학과 (우측 상단)</label>
               <input id="deptKo" type="text" value="인문대학 일어일문학전공" />
             </div>
+          </div>
+          <div class="field">
+            <label for="backAffilPos">뒷면(영문·일문) 소속 표시 위치 <span style="font-weight:500;color:#64748B;">— 같은 소속이 두 번 나오지 않게</span></label>
+            <select id="backAffilPos">
+              <option value="top" selected>우측 상단에만 표시</option>
+              <option value="body">이름 아래에만 표시</option>
+              <option value="both">두 곳 모두 표시</option>
+            </select>
           </div>
           <div class="field">
             <label for="affilEn">Affiliation (English)</label>
@@ -1699,14 +1775,15 @@
           <div class="qr-url-panel">
             <div class="field" style="margin-bottom:4px;">
               <label for="qrUrlInput">QR 연결 홈페이지 URL (연구소 · 교수 개인 홈페이지)</label>
-              <input id="qrUrlInput" type="url" placeholder="https://lab.mju.ac.kr 또는 https://professor.mju.ac.kr" value="https://www.mju.ac.kr" />
+              <input id="qrUrlInput" type="url" placeholder="https://lab.mju.ac.kr 또는 https://professor.mju.ac.kr" value="https://kwak202.github.io/-ver-1.0/" />
             </div>
             <div class="qr-preset-row">
               <button type="button" class="qr-mini-btn" id="btnQrLabPreset">연구소 홈페이지 예시</button>
               <button type="button" class="qr-mini-btn" id="btnQrProfPreset">교수 개인 홈페이지 예시</button>
               <button type="button" class="qr-mini-btn" id="btnQrMjuPreset">명지대 기본</button>
+              <button type="button" class="qr-mini-btn" id="btnQrWorkshopPreset">명함 공작소 (기본값)</button>
             </div>
-            <div class="qr-url-caption" id="qrNormalizedPreview">QR 인코딩 주소: https://www.mju.ac.kr</div>
+            <div class="qr-url-caption" id="qrNormalizedPreview">QR 인코딩 주소: https://kwak202.github.io/-ver-1.0/</div>
           </div>
 
           <div id="photoSlotsContainer"></div>
@@ -1924,7 +2001,7 @@
 
   <footer class="site-footer">
     <div class="site-footer-inner">
-      <span>명지대학교 교원 명함 공작소 ver 1.0 (일어일문학전공 제작)</span>
+      <span>명지대학교 교원 명함 공작소 ver 1.5 (일어일문학전공 Professor KHD 제작)</span>
       <span>·</span>
       <strong>made by 명지대 일어일문학전공 Professor KHD</strong>
     </div>
@@ -1971,7 +2048,7 @@
         logoEnColor: "auto",
         logoEnCustomColor: "#5C6B82",
         showQr: true,
-        qrUrl: "https://www.mju.ac.kr",
+        qrUrl: "https://kwak202.github.io/-ver-1.0/",
         theme: "1",
         font: "1",
         ink: "1",
@@ -1979,6 +2056,7 @@
         activeSide: "front",
         itemColors: { name: "", role: "", top: "", logoEn: "", contact: "", addr: "" },
         showGuides: false,
+        backAffilPos: "top",
         researchDisplay: "both",
         researchAuto: "auto",
         researchKo: "일본근현대문학·재일조선인문학·오키나와문학·기지문학 김사량-김시종-마타요시에이키-메도루마슌-아베 고보 etc.",
@@ -2119,7 +2197,7 @@
 
       function normalizeQrUrl(raw) {
         var trimmed = (raw || "").trim();
-        if (!trimmed) return "https://www.mju.ac.kr";
+        if (!trimmed) return "https://kwak202.github.io/-ver-1.0/";
         if (/^(https?:\/\/|mailto:|tel:)/i.test(trimmed)) return trimmed;
         return "https://" + trimmed;
       }
@@ -2339,7 +2417,7 @@
         }
 
         function createMatrix(text) {
-          var bytes = toUtf8Bytes(text || "https://www.mju.ac.kr");
+          var bytes = toUtf8Bytes(text || "https://kwak202.github.io/-ver-1.0/");
           var chosen = SPECS[SPECS.length - 1];
           for (var s = 0; s < SPECS.length; s++) {
             var countBits = SPECS[s][0] < 10 ? 8 : 16;
@@ -2967,9 +3045,10 @@
         }
       }
 
-      function autoTopRight(lang) {
-        if (lang === "en") return [state.affilEn || "Myongji University"].filter(Boolean).join("\n");
-        if (lang === "ja") return [state.affilJa || "明知大学", state.specialtyJa].filter(Boolean).join("\n");
+      function autoTopRight(lang, side) {
+        var skipAffil = side === "back" && state.backAffilPos === "body";
+        if (lang === "en") return skipAffil ? "" : (state.affilEn || "Myongji University");
+        if (lang === "ja") return [skipAffil ? "" : (state.affilJa || "明知大学"), state.specialtyJa].filter(Boolean).join("\n");
         return [state.deptKo, state.specialtyKo].filter(Boolean).join("\n");
       }
 
@@ -2982,8 +3061,8 @@
         byId("topRightJa").value = state.topRightJa;
       }
 
-      function topRightFor(lang) {
-        if (state.topRightMode !== "custom") return autoTopRight(lang);
+      function topRightFor(lang, side) {
+        if (state.topRightMode !== "custom") return autoTopRight(lang, side);
         var key = lang === "en" ? "topRightEn" : lang === "ja" ? "topRightJa" : "topRightKo";
         return (state[key] || "").replace(/\s+$/, "");
       }
@@ -2995,11 +3074,11 @@
 
         var backLang = state.topRightBackLang === "auto" ? (state.backLang === "ja" ? "ja" : "en") : state.topRightBackLang;
         var pairs = [
-          ["outDeptKo", "outSpecialtyKo", state.topRightFrontLang, "#cardFront"],
-          ["outDeptBackTop", "outSpecialtyBackTop", backLang, "#cardBack"]
+          ["outDeptKo", "outSpecialtyKo", state.topRightFrontLang, "#cardFront", "front"],
+          ["outDeptBackTop", "outSpecialtyBackTop", backLang, "#cardBack", "back"]
         ];
         pairs.forEach(function (pr) {
-          byId(pr[0]).textContent = topRightFor(pr[2]);
+          byId(pr[0]).textContent = topRightFor(pr[2], pr[4]);
           byId(pr[1]).textContent = "";
           byId(pr[1]).style.display = "none";
           var box = document.querySelector(pr[3] + " .top-right-sub");
@@ -3245,7 +3324,18 @@
         });
       }
 
+      var flashTimer = null;
+      function flashCards() {
+        if (booting) return;
+        ["cardFront", "cardBack"].forEach(function (id) { byId(id).classList.add("just-updated"); });
+        clearTimeout(flashTimer);
+        flashTimer = setTimeout(function () {
+          ["cardFront", "cardBack"].forEach(function (id) { byId(id).classList.remove("just-updated"); });
+        }, 450);
+      }
+
       function afterRender() {
+        flashCards();
         scheduleSave();
         scheduleLayoutCheck();
       }
@@ -3316,6 +3406,8 @@
 
         renderTopRight();
         renderResearch();
+        var affilBody = byId("outAffilBack");
+        affilBody.style.display = (state.backAffilPos === "top" || !affilBody.textContent.trim()) ? "none" : "";
         renderItemColors();
 
         byId("outTelBack").textContent = state.tel || "-";
@@ -3425,7 +3517,7 @@
         Object.keys(logoPending).forEach(function (k) { pend.push(logoPending[k]); });
         if (pend.length) await Promise.all(pend);
         var mm = getSpecMm();
-        var CARD_W = byId("cardFront").offsetWidth || byId("cardBack").offsetWidth || 420;
+        var CARD_W = 405; /* 출력 기준 폭 고정: 화면 보기 방식과 상관없이 항상 같은 결과 */
         var pxPerMm = CARD_W / mm[0];
         var h = CARD_W * mm[1] / mm[0];
         var pad = bleed ? getBleedMm() * pxPerMm : 0;
@@ -3436,6 +3528,7 @@
         host.style.cssText = "position:fixed;left:-10000px;top:0;";
         var card = source.cloneNode(true);
         card.removeAttribute("id");
+        card.classList.remove("just-updated");
         card.style.cssText += ";width:" + CARD_W + "px;height:" + (Math.ceil(h) + 1) + "px;aspect-ratio:auto;box-shadow:none;border:0;border-radius:0;";
         host.appendChild(card);
         document.body.appendChild(host);
@@ -3700,7 +3793,7 @@
       }
 
       function syncInputs() {
-        var ids = ["nameKo", "degreeKo", "nameEn", "degreeEn", "nameJa", "degreeJa", "positionKo", "specialtyKo", "positionEn", "specialtyJa", "labName", "labDisplayMode", "collegeKo", "deptKo", "affilEn", "affilJa", "addressKo", "addressEn", "addressJa", "tel", "mobile", "email", "logoScale", "qrUrlInput", "topRightMode", "topRightKo", "topRightEn", "topRightJa", "topRightFrontLang", "topRightBackLang", "topRightFont", "topRightSize", "topRightWeight", "blendStrength", "researchDisplay", "researchAuto", "researchKo", "researchEn", "researchJa", "researchFont", "researchAlign", "researchSize", "researchMargin", "researchLine", "researchX", "researchY", "logoStyle", "logoOpacity", "logoEnText", "logoEnFont", "logoEnSize", "logoEnColor", "logoEnCustomColor"];
+        var ids = ["nameKo", "degreeKo", "nameEn", "degreeEn", "nameJa", "degreeJa", "positionKo", "specialtyKo", "positionEn", "specialtyJa", "labName", "labDisplayMode", "collegeKo", "deptKo", "affilEn", "affilJa", "addressKo", "addressEn", "addressJa", "tel", "mobile", "email", "logoScale", "qrUrlInput", "topRightMode", "topRightKo", "topRightEn", "topRightJa", "topRightFrontLang", "topRightBackLang", "topRightFont", "topRightSize", "topRightWeight", "blendStrength", "backAffilPos", "researchDisplay", "researchAuto", "researchKo", "researchEn", "researchJa", "researchFont", "researchAlign", "researchSize", "researchMargin", "researchLine", "researchX", "researchY", "logoStyle", "logoOpacity", "logoEnText", "logoEnFont", "logoEnSize", "logoEnColor", "logoEnCustomColor"];
         for (var i = 0; i < ids.length; i++) {
           if (byId(ids[i])) {
             byId(ids[i]).value = ids[i] === "qrUrlInput" ? state.qrUrl : state[ids[i]];
@@ -3732,6 +3825,7 @@
         Object.keys(obj).forEach(function (k) {
           if (typeof obj[k] === "string") obj[k] = obj[k].replace(/일어일문학과/g, "일어일문학전공");
         });
+        if (obj.qrUrl === "https://www.mju.ac.kr") obj.qrUrl = "https://kwak202.github.io/-ver-1.0/";
         if (obj.addressKo === "서울특별시 서대문구 거북골로 34 명지대학교 인문캠퍼스") obj.addressKo = "㉾ 03674 서울특별시 서대문구 거북골로 34 명지대학교 인문캠퍼스 종합관 1831연구실";
         Object.keys(obj).forEach(function (k) {
           if (k === "photos" || k === "itemColors" || k.charAt(0) === "_") return;
@@ -3892,6 +3986,11 @@
             renderTexts();
           });
         });
+        byId("backAffilPos").addEventListener("change", function (e) {
+          state.backAffilPos = e.target.value;
+          renderTexts();
+        });
+
         ["researchDisplay", "researchAuto", "researchFont", "researchAlign"].forEach(function (key) {
           byId(key).addEventListener("change", function (e) {
             state[key] = e.target.value;
@@ -3969,6 +4068,14 @@
           renderVisuals();
           renderTexts();
           toast("교수 개인 홈페이지 예시 URL을 반영했습니다.");
+        });
+
+        byId("btnQrWorkshopPreset").addEventListener("click", function () {
+          state.qrUrl = "https://kwak202.github.io/-ver-1.0/";
+          byId("qrUrlInput").value = state.qrUrl;
+          renderVisuals();
+          renderTexts();
+          toast("기본 홈페이지 URL로 되돌렸습니다.");
         });
 
         byId("btnQrMjuPreset").addEventListener("click", function () {
@@ -4152,7 +4259,7 @@
           state.tel = "02-300-0564";
           state.mobile = "010-3000-0564";
           state.email = "kwakmyongji@mju.ac.kr";
-          state.qrUrl = "https://www.mju.ac.kr";
+          state.qrUrl = "https://kwak202.github.io/-ver-1.0/";
           state.topRightMode = "auto";
           state.topRightKo = "";
           state.topRightEn = "";
@@ -4227,6 +4334,7 @@
           state.logoStyle = "auto";
           state.logoOpacity = 100;
           state.itemColors = { name: "", role: "", top: "", logoEn: "", contact: "", addr: "" };
+          state.backAffilPos = "top";
           state.logoEnShow = true;
           state.logoEnUpper = true;
           state.logoEnText = "";
@@ -4235,7 +4343,7 @@
           state.logoEnColor = "auto";
           state.logoEnCustomColor = "#5C6B82";
           state.showQr = true;
-          state.qrUrl = "https://www.mju.ac.kr";
+          state.qrUrl = "https://kwak202.github.io/-ver-1.0/";
           state.theme = "1";
           state.font = "1";
           state.ink = "1";
