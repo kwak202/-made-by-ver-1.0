@@ -6,45 +6,59 @@
   <title>명지대학교 교원 명함 공작소 ver 1.0 (일어일문학전공 제작)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Dongle&family=Gowun+Batang:wght@400;700&family=Nanum+Gothic+Coding:wght@400;700&family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet" />
-  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Dongle:wght@400;700&family=Gowun+Batang:wght@400;700&family=Nanum+Gothic+Coding&family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+JP:wght@400;600;700;800&family=Noto+Sans+KR:wght@400;600;700;800&family=Noto+Serif+JP:wght@400;600;700&family=Noto+Serif+KR:wght@400;600;700;900&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <style>
     :root {
       --navy: #0B1F44;
-      --royal: #1546A0;
-      --gold: #EAB308;
+      --blue: #164E9B;
+      --accent: #C59B27;
       --gold-light: #F7E5AE;
-      --accent: #2563EB;
-      --bg: #F1F5F9;
-      --line: #CBD5E1;
-      --muted: #64748B;
+      --surface: #FFFFFF;
+      --surface-2: #F4F7FB;
+      --ink: #0F172A;
+      --muted: #5C6B82;
+      --line: #E2E8F0;
+      --card-radius: 16px;
+      --shadow-lg: 0 20px 46px rgba(15, 23, 42, 0.14);
+      --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.07);
+      --radius-xl: 22px;
+      --radius-lg: 15px;
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      font-family: 'Noto Sans KR', sans-serif;
-      background: var(--bg);
-      color: #0F172A;
+      font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(22, 78, 155, 0.08), transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(197, 155, 39, 0.08), transparent 38%),
+        linear-gradient(180deg, #EDF2F8 0%, #F8FAFD 52%, #E9EFF6 100%);
+      color: var(--ink);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
 
     .topbar {
-      background: linear-gradient(135deg, #091836 0%, #0B1F44 55%, #1546A0 100%);
+      background: linear-gradient(125deg, #091836 0%, var(--navy) 52%, var(--blue) 100%);
       color: #FFFFFF;
-      padding: 14px 20px;
-      border-bottom: 2px solid rgba(247, 229, 174, 0.45);
+      padding: 18px 24px;
+      border-bottom: 2px solid rgba(247, 229, 174, 0.55);
+      box-shadow: var(--shadow-md);
     }
 
     .topbar-inner {
-      max-width: 1440px;
+      max-width: 1380px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
     }
 
     .brand-title {
@@ -54,27 +68,28 @@
     }
 
     .brand-badge {
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.24);
       color: var(--gold-light);
-      font-size: 10px;
-      font-weight: 800;
-      padding: 4px 8px;
-      border-radius: 6px;
-      letter-spacing: 0.06em;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      padding: 5px 11px;
+      border-radius: 999px;
       white-space: nowrap;
     }
 
     .brand-title h1 {
       margin: 0;
-      font-size: 17px;
-      font-weight: 800;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
     }
 
     .brand-title p {
       margin: 2px 0 0;
-      font-size: 11.5px;
-      color: rgba(255, 255, 255, 0.82);
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.84);
     }
 
     .toolbar-actions {
@@ -84,68 +99,106 @@
     }
 
     .btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: 10px;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 5px;
-      border: 1px solid #CBD5E1;
-      background: #FFFFFF;
-      color: #0F172A;
-      border-radius: 8px;
-      padding: 7px 12px;
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
+      gap: 6px;
       text-decoration: none;
-      transition: all 0.15s ease;
+      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
     }
 
-    .btn:hover { filter: brightness(0.97); }
-    .btn-primary { background: var(--royal); border-color: var(--royal); color: #FFFFFF; }
-    .btn-ghost { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.25); color: #FFFFFF; }
-    .btn-ghost:hover { background: rgba(255, 255, 255, 0.16); }
-    .btn-link { background: var(--gold); border-color: var(--gold); color: #0B1F44; }
-    .btn-soft { background: #EFF6FF; border-color: #BFDBFE; color: #1D4ED8; }
-    .btn-emerald { background: #0F766E; border-color: #0F766E; color: #FFFFFF; }
-    .btn-gold { background: #B45309; border-color: #B45309; color: #FFFFFF; }
+    .btn:active { transform: scale(0.98); }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.11);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.26);
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #D8AE38 0%, #B78914 100%);
+      color: #FFFFFF;
+      border-color: #A67B0E;
+    }
+
+    .btn-emerald {
+      background: linear-gradient(135deg, #0F766E 0%, #115E59 100%);
+      color: #FFFFFF;
+      border-color: #0D9488;
+    }
+
+    .btn-soft {
+      background: #F1F5F9;
+      color: var(--navy);
+      border-color: #CBD5E1;
+    }
+
+    .btn-link {
+      background: rgba(255, 255, 255, 0.95);
+      color: #0B1F44;
+      border-color: #FFFFFF;
+      font-weight: 700;
+    }
 
     .workspace {
-      max-width: 1440px;
-      margin: 18px auto;
-      padding: 0 18px;
+      width: 100%;
+      max-width: 1380px;
+      margin: 24px auto 48px;
+      padding: 0 20px;
       display: grid;
-      grid-template-columns: 395px 1fr;
-      gap: 18px;
+      grid-template-columns: minmax(350px, 440px) minmax(0, 1fr);
+      gap: 24px;
       align-items: start;
+      flex: 1;
     }
 
-    @media (max-width: 1024px) {
+    @media (max-width: 1060px) {
       .workspace { grid-template-columns: 1fr; }
     }
 
-    .panel, .preview-stage, .export-panel {
-      background: #FFFFFF;
-      border: 1px solid var(--line);
-      border-radius: 14px;
+    .panel, .studio-controls, .cards-viewport, .export-panel {
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid #E2E8F0;
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-md);
     }
 
+    .panel { overflow: hidden; }
+
     .panel-header {
-      padding: 14px 16px;
-      border-bottom: 1px solid #E2E8F0;
+      padding: 15px 18px;
+      background: #F8FAFC;
+      border-bottom: 1px solid var(--line);
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
     }
 
     .panel-header h2 {
       margin: 0;
       font-size: 15px;
+      font-weight: 700;
       color: var(--navy);
     }
 
     .panel-body {
-      padding: 14px 16px;
+      padding: 16px 18px;
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -153,123 +206,73 @@
 
     .section-box {
       border: 1px solid #E2E8F0;
-      border-radius: 10px;
-      padding: 12px;
-      background: #FAFBFD;
+      border-radius: var(--radius-lg);
+      padding: 13px 14px;
+      background: #FFFFFF;
     }
 
     .section-title {
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 700;
       color: var(--navy);
-      margin-bottom: 10px;
+      margin: 0 0 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
     }
 
     .grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      gap: 10px;
     }
 
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
+    @media (max-width: 540px) {
+      .grid-2 { grid-template-columns: 1fr; }
     }
 
     .field {
-      margin-bottom: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 9px;
     }
+
+    .field:last-child { margin-bottom: 0; }
 
     .field label {
-      display: block;
-      font-size: 11px;
-      font-weight: 700;
+      font-size: 11.5px;
+      font-weight: 600;
       color: #334155;
-      margin-bottom: 4px;
     }
 
-    .field input, .field select, .field textarea {
+    .field input,
+    .field select,
+    .field textarea {
       width: 100%;
       border: 1px solid #CBD5E1;
-      border-radius: 7px;
-      padding: 7px 9px;
+      border-radius: 9px;
+      padding: 8px 10px;
       font-family: inherit;
-      font-size: 12px;
+      font-size: 12.5px;
+      color: var(--ink);
       background: #FFFFFF;
     }
 
     .field textarea {
-      min-height: 64px;
+      min-height: 68px;
       resize: vertical;
     }
 
-    .item-color-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      background: #FFFFFF;
-      border: 1px solid #E2E8F0;
-      border-radius: 8px;
-      padding: 6px 8px;
-      margin-bottom: 6px;
-    }
-
-    .item-color-label {
-      font-size: 11px;
-      font-weight: 700;
-      color: #1E293B;
-      flex: 1;
-    }
-
-    .item-color-controls {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .color-picker-input {
-      width: 34px;
-      height: 24px;
-      padding: 0;
-      border: 1px solid #CBD5E1;
-      border-radius: 5px;
-      background: #FFFFFF;
-      cursor: pointer;
-    }
-
-    .mini-clear-btn {
-      border: 1px solid #CBD5E1;
+    .qr-url-panel {
       background: #F8FAFC;
-      color: #475569;
-      border-radius: 5px;
-      padding: 3px 6px;
-      font-size: 10px;
-      font-weight: 700;
-      cursor: pointer;
+      border: 1px solid #DCE5F2;
+      border-radius: 10px;
+      padding: 10px 11px;
+      margin-top: 8px;
     }
 
-    .mini-clear-btn:hover {
-      background: #E2E8F0;
-      color: #0F172A;
-    }
-
-    .official-ui-box {
-      background: #F8FAFC;
-      border: 1px dashed #CBD5E1;
-      border-radius: 8px;
-      padding: 8px 10px;
-      font-size: 11px;
-      margin-bottom: 8px;
-      word-break: break-all;
-    }
-
-    .upload-row, .qr-preset-row {
+    .qr-preset-row {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
@@ -277,113 +280,143 @@
     }
 
     .qr-mini-btn {
+      padding: 4px 8px;
+      font-size: 10.5px;
+      border-radius: 7px;
       border: 1px solid #CBD5E1;
       background: #FFFFFF;
-      color: #334155;
-      border-radius: 6px;
-      padding: 4px 8px;
-      font-size: 11px;
-      font-weight: 600;
+      color: #0B1F44;
+      font-weight: 700;
       cursor: pointer;
     }
 
-    .qr-mini-btn:hover {
-      background: #EFF6FF;
-      border-color: #93C5FD;
+    .qr-url-caption {
+      font-size: 10.5px;
+      color: #64748B;
+      margin-top: 5px;
+      word-break: break-all;
     }
 
-    .photo-mini-preview {
-      margin-top: 7px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 11px;
+    .official-ui-box {
+      background: #F8FAFC;
+      border: 1px solid #DCE5F2;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 11.5px;
       color: #334155;
-      background: #FFFFFF;
-      border: 1px solid #E2E8F0;
-      border-radius: 7px;
-      padding: 5px 8px;
+      line-height: 1.5;
     }
 
-    .photo-mini-preview img {
-      width: 28px;
-      height: 28px;
-      object-fit: contain;
-      border-radius: 4px;
+    .official-ui-box a {
+      color: #0B1F44;
+      font-weight: 700;
+      word-break: break-all;
+    }
+
+    .upload-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      margin-top: 7px;
     }
 
     .range-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
+      margin-top: 7px;
+    }
+
+    .range-box {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 9px;
+      padding: 7px 9px;
     }
 
     .range-box label {
       display: flex;
       justify-content: space-between;
-      font-size: 11px;
-      font-weight: 700;
+      font-size: 10.5px;
+      font-weight: 600;
       color: #334155;
       margin-bottom: 3px;
     }
 
-    .qr-url-panel, .photo-slot-card, .research-subpanel {
-      margin-top: 10px;
-      border: 1px solid #E2E8F0;
-      border-radius: 8px;
-      padding: 9px;
-      background: #FFFFFF;
+    .range-box input[type="range"] {
+      width: 100%;
+      margin: 0;
+      accent-color: var(--navy);
     }
 
-    .qr-toggle-bar, .photo-slot-head {
+    .photo-slot-card {
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 10px 11px;
+      background: #FAFBFD;
+      margin-top: 8px;
+    }
+
+    .photo-slot-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
-      margin-bottom: 6px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
-    .qr-toggle-label, .photo-slot-title {
-      font-size: 11px;
+    .photo-slot-title {
+      font-size: 12px;
       font-weight: 700;
-      color: #0F172A;
+      color: var(--navy);
     }
 
     .photo-side-toggles {
-      display: flex;
-      gap: 8px;
-      font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
     }
 
     .photo-slot-toggle {
       display: inline-flex;
       align-items: center;
-      gap: 3px;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #334155;
       cursor: pointer;
     }
 
-    .qr-url-caption {
-      font-size: 10px;
-      color: #64748B;
-      margin-top: 4px;
-      word-break: break-all;
+    .photo-mini-preview {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: #475569;
+    }
+
+    .photo-mini-preview img {
+      width: 40px;
+      height: 40px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid #CBD5E1;
+      flex-shrink: 0;
     }
 
     .preview-stage {
-      padding: 16px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 18px;
     }
 
     .studio-controls {
+      padding: 15px 18px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      background: #F8FAFC;
-      border: 1px solid #E2E8F0;
-      border-radius: 12px;
-      padding: 12px;
+      gap: 11px;
     }
 
     .control-row {
@@ -394,285 +427,523 @@
     }
 
     .control-label {
-      min-width: 76px;
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 700;
-      color: #475569;
+      color: var(--navy);
+      min-width: 78px;
     }
 
     .chip-btn {
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: #334155;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      border: 1px solid #CBD5E1;
-      background: #FFFFFF;
-      color: #1E293B;
-      border-radius: 7px;
-      padding: 5px 9px;
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
     }
 
     .chip-btn.active {
       background: var(--navy);
-      border-color: var(--navy);
       color: #FFFFFF;
+      border-color: var(--navy);
     }
 
     .swatch-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      border: 1px solid rgba(0, 0, 0, 0.2);
+      width: 11px;
+      height: 11px;
+      border-radius: 999px;
       display: inline-block;
+      border: 1px solid rgba(0, 0, 0, 0.22);
+      flex-shrink: 0;
     }
 
     .cards-viewport {
-      padding: 8px 0;
+      background: #ECEAE3;
+      padding: 28px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }
 
     .cards-grid {
+      width: 100%;
+      max-width: 1220px;
       display: grid;
-      grid-template-columns: repeat(2, minmax(340px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(2, minmax(320px, 560px));
+      justify-content: center;
+      gap: 24px;
     }
 
     .cards-grid.single-mode {
-      grid-template-columns: minmax(340px, 560px);
-      justify-content: center;
+      grid-template-columns: minmax(320px, 600px);
     }
 
-    @media (max-width: 768px) {
-      .cards-grid { grid-template-columns: 1fr; }
+    @media (max-width: 920px) {
+      .cards-grid { grid-template-columns: minmax(290px, 560px); }
     }
 
     .card-slot {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 8px;
     }
 
     .card-slot-caption {
-      display: flex;
-      justify-content: space-between;
       font-size: 11px;
       font-weight: 700;
-      color: #475569;
-      padding: 0 2px;
+      color: #57534E;
+      display: flex;
+      justify-content: space-between;
+      padding: 0 4px;
     }
 
     .biz-card {
       width: 100%;
-      aspect-ratio: 86 / 54;
-      border-radius: 12px;
-      border: 1px solid #CBD5E1;
-      background: #FFFFFF;
-      color: #1C1917;
-      padding: 15px 20px;
+      aspect-ratio: 1.75 / 1;
+      height: auto;
+      min-height: 0;
+      border-radius: var(--card-radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
       position: relative;
-      overflow: hidden;
+      padding: 18px 24px 16px;
     }
 
+    .biz-card.spec-86x54 { aspect-ratio: 86 / 54; }
     .biz-card.spec-90x50 { aspect-ratio: 90 / 50; }
     .biz-card.spec-91x55 { aspect-ratio: 91 / 55; }
     .biz-card.spec-175x100 { aspect-ratio: 1.75 / 1; }
 
-    /* Themes */
-    .biz-card.theme-1 { background: #FFFDF9; border-color: #D6C7B2; }
-    .biz-card.theme-2 { background: linear-gradient(135deg, #0B1F44, #1546A0); color: #FFFFFF; border-color: #0B1F44; }
-    .biz-card.theme-3 { background: #FFFFFF; border-color: #CBD5E1; }
-    .biz-card.theme-4 { background: linear-gradient(135deg, #0F172A, #1E293B); color: #F8FAFC; border-color: #0F172A; }
-    .biz-card.theme-5 { background: #FBF7EE; border-color: #E2D4B7; }
-    .biz-card.theme-6 { background: linear-gradient(160deg, #F0F9FF, #E0F2FE); border-color: #BAE6FD; }
-    .biz-card.theme-7 { background: linear-gradient(160deg, #FFF5F5, #FFE4E6); border-color: #FECDD3; }
-    .biz-card.theme-8 { background: linear-gradient(160deg, #F0FDF4, #DCFCE7); border-color: #BBF7D0; }
-    .biz-card.theme-9 { background: linear-gradient(135deg, #1E293B, #334155); color: #F1F5F9; border-color: #1E293B; }
-    .biz-card.theme-10 { background: linear-gradient(135deg, #FFFBEB, #FEF3C7); border-color: #FCD34D; }
+    /* 10 Font Families */
+    .biz-card.font-1 { font-family: "Pretendard", "Noto Sans KR", "Noto Sans JP", "Malgun Gothic", sans-serif; }
+    .biz-card.font-2 { font-family: "Nanum Myeongjo", "Noto Serif JP", "Batang", serif; }
+    .biz-card.font-3 { font-family: "Noto Sans KR", "Noto Sans JP", "Malgun Gothic", sans-serif; }
+    .biz-card.font-4 { font-family: "Noto Serif KR", "Noto Serif JP", "Nanum Myeongjo", serif; }
+    .biz-card.font-5 { font-family: "Gowun Batang", "Noto Serif JP", serif; }
+    .biz-card.font-6 { font-family: "Apple SD Gothic Neo", "Noto Sans JP", "Dotum", sans-serif; }
+    .biz-card.font-7 { font-family: "Black Han Sans", "Noto Sans KR", sans-serif; }
+    .biz-card.font-8 { font-family: "Dongle", "Noto Sans KR", sans-serif; }
+    .biz-card.font-9 { font-family: "Do Hyeon", "Noto Sans KR", sans-serif; }
+    .biz-card.font-10 { font-family: "Nanum Gothic Coding", "Noto Sans JP", monospace; }
 
-    /* Fonts */
-    .biz-card.font-1 { font-family: 'Noto Sans KR', sans-serif; }
-    .biz-card.font-2 { font-family: 'Nanum Myeongjo', serif; }
-    .biz-card.font-3 { font-family: 'Noto Sans KR', sans-serif; }
-    .biz-card.font-4 { font-family: 'Noto Serif KR', serif; }
-    .biz-card.font-5 { font-family: 'Gowun Batang', serif; }
-    .biz-card.font-6 { font-family: 'Noto Sans KR', sans-serif; }
-    .biz-card.font-7 { font-family: 'Black Han Sans', sans-serif; }
-    .biz-card.font-8 { font-family: 'Dongle', sans-serif; }
-    .biz-card.font-9 { font-family: 'Do Hyeon', sans-serif; }
-    .biz-card.font-10 { font-family: 'Nanum Gothic Coding', monospace; }
+    /* 10 Card Designs */
+    .biz-card.theme-1 {
+      background: #FCFBF7;
+      color: #1C1917;
+      border: 1px solid #E7E2D8;
+      --card-sub: #78716C;
+      --card-muted: #A8A29E;
+      --card-rule: #E5E0D5;
+      --card-role-default: #9E3B2B;
+    }
+    .biz-card.theme-2 {
+      background:
+        radial-gradient(circle at 88% 14%, rgba(255, 255, 255, 0.14), transparent 38%),
+        linear-gradient(135deg, #0A2463 0%, #1546A0 52%, #1E5BC6 100%);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      --card-sub: rgba(255, 255, 255, 0.85);
+      --card-muted: rgba(255, 255, 255, 0.68);
+      --card-rule: rgba(255, 255, 255, 0.24);
+      --card-role-default: #FACC15;
+    }
+    .biz-card.theme-3 {
+      background: linear-gradient(150deg, #FFFFFF 0%, #F8FAFF 65%, #EEF3FA 100%);
+      color: #0F172A;
+      border: 1px solid #D8E2EF;
+      --card-sub: #475569;
+      --card-muted: #64748B;
+      --card-rule: #CBD5E1;
+      --card-role-default: #164E9B;
+    }
+    .biz-card.theme-4 {
+      background: linear-gradient(135deg, #090D16 0%, #131B2E 58%, #1E293B 100%);
+      color: #F8FAFC;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      --card-sub: rgba(248, 250, 252, 0.82);
+      --card-muted: rgba(248, 250, 252, 0.62);
+      --card-rule: rgba(255, 255, 255, 0.18);
+      --card-role-default: #FDE047;
+    }
+    .biz-card.theme-5 {
+      background: linear-gradient(160deg, #F7F3E8 0%, #EDE6D6 100%);
+      color: #27221D;
+      border: 1px solid #D8CEBA;
+      --card-sub: #575047;
+      --card-muted: #7C7367;
+      --card-rule: #CFC4B0;
+      --card-role-default: #854D0E;
+    }
+    .biz-card.theme-6 {
+      background: linear-gradient(145deg, #F0F7FF 0%, #E0EEFF 58%, #D2E4FC 100%);
+      color: #0B1F44;
+      border: 1px solid #BFD8FA;
+      --card-sub: #1E3A6E;
+      --card-muted: #4A6A9B;
+      --card-rule: #B3CEF5;
+      --card-role-default: #1D4ED8;
+    }
+    .biz-card.theme-7 {
+      background: linear-gradient(145deg, #FFF5F5 0%, #FFE4E6 65%, #FECDD3 100%);
+      color: #2A0E15;
+      border: 1px solid #FDA4AF;
+      --card-sub: #6B2133;
+      --card-muted: #9F4056;
+      --card-rule: #FBCFE8;
+      --card-role-default: #9F1239;
+    }
+    .biz-card.theme-8 {
+      background: linear-gradient(145deg, #F0FDF4 0%, #DCFCE7 65%, #BBF7D0 100%);
+      color: #0E2A1E;
+      border: 1px solid #86EFAC;
+      --card-sub: #1E4D3B;
+      --card-muted: #3F7660;
+      --card-rule: #A7F3D0;
+      --card-role-default: #0F766E;
+    }
+    .biz-card.theme-9 {
+      background: linear-gradient(135deg, #1E293B 0%, #334155 60%, #475569 100%);
+      color: #F8FAFC;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      --card-sub: #E2E8F0;
+      --card-muted: #CBD5E1;
+      --card-rule: rgba(255, 255, 255, 0.22);
+      --card-role-default: #FACC15;
+    }
+    .biz-card.theme-10 {
+      background: linear-gradient(145deg, #FFFDF5 0%, #FEF6DF 65%, #FDECC2 100%);
+      color: #29210E;
+      border: 1px solid #EED69E;
+      --card-sub: #5C4B24;
+      --card-muted: #8A733D;
+      --card-rule: #E7CE93;
+      --card-role-default: #A16207;
+    }
 
-    /* Ink overrides */
-    .biz-card.ink-2 { color: #CA8A04; }
-    .biz-card.theme-2.ink-2, .biz-card.theme-4.ink-2, .biz-card.theme-9.ink-2 { color: #FACC15; }
-    .biz-card.ink-3 { color: #1D4ED8; }
-    .biz-card.ink-4 { color: #9E3B2B; }
-    .biz-card.ink-5 { color: #0F766E; }
-    .biz-card.ink-6 { color: #881337; }
-    .biz-card.ink-7 { color: #FFFFFF; }
-    .biz-card.ink-8 { color: #1E293B; }
-    .biz-card.ink-9 { color: #6D28D9; }
-    .biz-card.ink-10 { color: #C2410C; }
+    /* 10 Text & Highlight Colors */
+    .biz-card.ink-1 .role-line { color: var(--card-role-default); }
+    .biz-card.ink-1 .name-ko-spaced { color: inherit; }
+
+    .biz-card.ink-2 .role-line { color: #EAB308; }
+    .biz-card.theme-2.ink-2 .role-line,
+    .biz-card.theme-4.ink-2 .role-line,
+    .biz-card.theme-9.ink-2 .role-line { color: #FDE047; }
+    .biz-card.theme-2.ink-2 .name-ko-spaced,
+    .biz-card.theme-4.ink-2 .name-ko-spaced,
+    .biz-card.theme-9.ink-2 .name-ko-spaced { color: #FEF08A; }
+    .biz-card.theme-1.ink-2 .role-line,
+    .biz-card.theme-3.ink-2 .role-line,
+    .biz-card.theme-5.ink-2 .role-line,
+    .biz-card.theme-6.ink-2 .role-line,
+    .biz-card.theme-7.ink-2 .role-line,
+    .biz-card.theme-8.ink-2 .role-line,
+    .biz-card.theme-10.ink-2 .role-line { color: #B45309; }
+
+    .biz-card.ink-3 .role-line,
+    .biz-card.ink-3 .name-ko-spaced { color: #1D4ED8; }
+    .biz-card.theme-2.ink-3 .role-line,
+    .biz-card.theme-4.ink-3 .role-line,
+    .biz-card.theme-9.ink-3 .role-line,
+    .biz-card.theme-2.ink-3 .name-ko-spaced,
+    .biz-card.theme-4.ink-3 .name-ko-spaced,
+    .biz-card.theme-9.ink-3 .name-ko-spaced { color: #93C5FD; }
+
+    .biz-card.ink-4 .role-line,
+    .biz-card.ink-4 .name-ko-spaced { color: #9E3B2B; }
+    .biz-card.theme-2.ink-4 .role-line,
+    .biz-card.theme-4.ink-4 .role-line,
+    .biz-card.theme-9.ink-4 .role-line { color: #FDA4AF; }
+
+    .biz-card.ink-5 .role-line,
+    .biz-card.ink-5 .name-ko-spaced { color: #0F766E; }
+    .biz-card.theme-2.ink-5 .role-line,
+    .biz-card.theme-4.ink-5 .role-line,
+    .biz-card.theme-9.ink-5 .role-line,
+    .biz-card.theme-2.ink-5 .name-ko-spaced,
+    .biz-card.theme-4.ink-5 .name-ko-spaced,
+    .biz-card.theme-9.ink-5 .name-ko-spaced { color: #5EEAD4; }
+
+    .biz-card.ink-6 .role-line,
+    .biz-card.ink-6 .name-ko-spaced { color: #881337; }
+    .biz-card.theme-2.ink-6 .role-line,
+    .biz-card.theme-4.ink-6 .role-line,
+    .biz-card.theme-9.ink-6 .role-line { color: #F9A8D4; }
+
+    .biz-card.ink-7 .role-line,
+    .biz-card.ink-7 .name-ko-spaced,
+    .biz-card.ink-7 .top-right-sub,
+    .biz-card.ink-7 .footer-line { color: #FFFFFF; }
+
+    .biz-card.ink-8 .role-line,
+    .biz-card.ink-8 .name-ko-spaced { color: #1E293B; }
+
+    .biz-card.ink-9 .role-line,
+    .biz-card.ink-9 .name-ko-spaced { color: #6D28D9; }
+    .biz-card.theme-2.ink-9 .role-line,
+    .biz-card.theme-4.ink-9 .role-line,
+    .biz-card.theme-9.ink-9 .role-line,
+    .biz-card.theme-2.ink-9 .name-ko-spaced,
+    .biz-card.theme-4.ink-9 .name-ko-spaced,
+    .biz-card.theme-9.ink-9 .name-ko-spaced { color: #DDD6FE; }
+
+    .biz-card.ink-10 .role-line,
+    .biz-card.ink-10 .name-ko-spaced { color: #C2410C; }
+    .biz-card.theme-2.ink-10 .role-line,
+    .biz-card.theme-4.ink-10 .role-line,
+    .biz-card.theme-9.ink-10 .role-line,
+    .biz-card.theme-2.ink-10 .name-ko-spaced,
+    .biz-card.theme-4.ink-10 .name-ko-spaced,
+    .biz-card.theme-9.ink-10 .name-ko-spaced { color: #FDBA74; }
 
     .card-head-row {
       display: flex;
-      justify-content: space-between;
       align-items: flex-start;
-      gap: 10px;
-      flex-shrink: 0;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 36px;
     }
 
     .head-logo-wrap {
       display: inline-flex;
       flex-direction: column;
       align-items: flex-start;
-      max-width: 65%;
+      max-width: 320px;
       flex-shrink: 0;
     }
 
     .head-logo-wrap img {
-      width: auto;
-      max-width: 240px;
       display: block;
+      max-height: 34px;
+      width: auto;
+      max-width: 220px;
       object-fit: contain;
     }
 
+    .head-logo-wrap img.logo-plate {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 3px 7px;
+      border-radius: 6px;
+    }
+
     .head-brand-ko {
+      font-size: 13.5px;
       font-weight: 800;
+      letter-spacing: -0.02em;
       line-height: 1.15;
-      display: inline-block;
-      white-space: nowrap;
     }
 
     .top-left-en {
       font-size: 9px;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
+      margin-top: 3px;
+      line-height: 1.2;
       white-space: nowrap;
-      line-height: 1.25;
-      display: block;
-      position: relative;
-      z-index: 2;
+      color: var(--card-muted);
     }
-
-    .top-left-en.subalign-center {
-      align-self: center;
-      margin-left: 0 !important;
-      text-align: center;
-    }
-
-    .top-left-en.subalign-left {
-      align-self: flex-start;
-      margin-left: 0 !important;
-      text-align: left;
-    }
-
-    .top-left-en.subfont-gothic { font-family: 'Noto Sans KR', sans-serif; }
-    .top-left-en.subfont-serif { font-family: 'Noto Serif KR', serif; }
-    .top-left-en.subfont-gowun { font-family: 'Gowun Batang', serif; }
-    .top-left-en.subfont-mono { font-family: 'Nanum Gothic Coding', monospace; }
-
-    .top-left-en.subcolor-white { color: #FFFFFF; }
-    .top-left-en.subcolor-gold { color: #D9A426; }
-    .top-left-en.subcolor-sky { color: #2563EB; }
-    .top-left-en.subcolor-navy { color: #0B1F44; }
-    .top-left-en.subcolor-charcoal { color: #1E293B; }
+    .top-left-en.upper { text-transform: uppercase; }
 
     .top-right-sub {
       text-align: right;
       font-size: 10px;
-      line-height: 1.35;
-      opacity: 0.9;
+      font-weight: 600;
+      line-height: 1.38;
+      max-width: 230px;
+      color: var(--card-sub);
     }
 
     .card-body-row {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      margin: auto 0;
+      justify-content: space-between;
+      gap: 12px;
+      flex: 1;
+      min-height: 0;
       padding: 4px 0;
     }
 
     .card-person-col {
-      min-width: 0;
       flex: 1;
+      min-width: 0;
     }
 
     .role-line {
-      font-size: 11px;
-      font-weight: 600;
-      opacity: 0.85;
+      font-size: 10.5px;
+      font-weight: 700;
       margin-bottom: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .name-ko-spaced {
-      font-size: 22px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      line-height: 1.25;
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      line-height: 1.18;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .name-sub-en {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 600;
-      opacity: 0.85;
-      margin-top: 2px;
+      margin-top: 3px;
+      color: var(--card-sub);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .name-lab-line {
-      font-size: 11px;
+      font-size: 9.5px;
       font-weight: 700;
-      margin-top: 4px;
-    }
-
-    .research-area-line {
-      font-weight: 500;
-      opacity: 0.92;
-      word-break: keep-all;
-      overflow-wrap: anywhere;
+      margin-top: 2px;
+      color: var(--card-sub);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .en-card-affil {
-      font-size: 10.5px;
-      opacity: 0.85;
-      margin-top: 4px;
+      font-size: 9.5px;
+      font-weight: 600;
+      margin-top: 3px;
       line-height: 1.3;
+      color: var(--card-sub);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
-    /* 왼쪽: 사진 영역 / 오른쪽: QR 코드 영역(맨 오른쪽으로 밀기) */
     .card-visual-col {
       display: flex;
       align-items: center;
       justify-content: flex-end;
-      gap: 9px;
+      gap: 6px;
       flex-shrink: 0;
-      margin-left: auto;
+      max-height: 112px;
+    }
+
+    .qr-box {
+      width: 66px;
+      height: 76px;
+      border-radius: 8px;
+      background: transparent;
+      border: 0;
+      padding: 4px 4px 3px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+      color: inherit;
+    }
+
+    .qr-box.qr-classic {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+    }
+
+    .qr-box.qr-plate { border: 0; }
+
+    .qr-canvas {
+      width: 56px;
+      height: 56px;
+      display: block;
+      image-rendering: pixelated;
+    }
+
+    .qr-caption {
+      font-size: 5.5px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: var(--card-muted);
+      line-height: 1;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
     }
 
     .compact-photos-wrap {
       display: flex;
-      gap: 8px;
       align-items: center;
-      flex-shrink: 0;
+      gap: 5px;
     }
 
     .compact-photo {
       border-radius: 8px;
-      border: 1.5px solid rgba(148, 163, 184, 0.65);
       overflow: hidden;
-      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--card-rule);
+      background: var(--card-rule);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.10);
+      display: flex;
+      align-items: center;
+      justify-content: center;
       flex-shrink: 0;
     }
+
+    .biz-card.theme-2 .compact-photo,
+    .biz-card.theme-4 .compact-photo,
+    .biz-card.theme-9 .compact-photo {
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+    }
+
+    /* 사진 어우러짐: 원본(기존) */
+    .compact-photo.blend-original {
+      border: 1.5px solid rgba(15, 23, 42, 0.22);
+      background: #E2E8F0;
+      box-shadow: none;
+    }
+    .biz-card.theme-2 .compact-photo.blend-original,
+    .biz-card.theme-4 .compact-photo.blend-original,
+    .biz-card.theme-9 .compact-photo.blend-original {
+      border-color: rgba(255, 255, 255, 0.45);
+      box-shadow: none;
+    }
+
+    /* 사진 어우러짐: 가장자리 페이드 */
+    .compact-photo.blend-fade,
+    .biz-card.theme-2 .compact-photo.blend-fade,
+    .biz-card.theme-4 .compact-photo.blend-fade,
+    .biz-card.theme-9 .compact-photo.blend-fade {
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .top-right-sub > div { white-space: pre-line; }
+
+    .compact-photos-wrap.count-1 .compact-photo.ratio-34 { width: 68px; height: 90px; }
+    .compact-photos-wrap.count-1 .compact-photo.ratio-11 { width: 76px; height: 76px; }
+    .compact-photos-wrap.count-1 .compact-photo.ratio-169 { width: 96px; height: 54px; }
+
+    .compact-photos-wrap.count-2 .compact-photo { width: 52px; height: 68px; }
+    .compact-photos-wrap.count-2 .compact-photo.ratio-169 { width: 64px; height: 38px; }
+
+    .compact-photos-wrap.count-3 .compact-photo { width: 40px; height: 56px; }
+    .compact-photos-wrap.count-3 .compact-photo.ratio-169 { width: 48px; height: 30px; }
 
     .compact-photo img {
       width: 100%;
       height: 100%;
       display: block;
+      transform-origin: center center;
     }
 
     .compact-photo-ph {
@@ -681,62 +952,62 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 10px;
-      font-weight: 700;
-      color: #475569;
+      background: transparent;
+      color: var(--card-sub);
+      font-size: 9px;
+      font-weight: 800;
+      text-align: center;
+      padding: 3px;
     }
 
-    .qr-box {
-      background: #FFFFFF;
-      padding: 5px;
-      border-radius: 8px;
-      border: 1px solid #E2E8F0;
-      display: flex;
-      flex-direction: column;
+    .compact-photo.blend-original .compact-photo-ph { background: #E2E8F0; color: #0F172A; }
+    .compact-photo.blend-fade .compact-photo-ph { background: var(--card-rule); }
+
+    .inline-range {
+      display: inline-flex;
       align-items: center;
-      flex-shrink: 0;
-      margin-left: auto;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #334155;
+      margin-left: 6px;
     }
+    .inline-range input[type="range"] { width: 110px; accent-color: var(--navy); }
 
-    .qr-canvas {
-      display: block;
-    }
-
-    .qr-caption {
-      font-size: 7.5px;
-      color: #475569;
-      max-width: 68px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      margin-top: 2px;
+    .card-rule {
+      height: 1px;
+      width: 100%;
+      margin: 4px 0 6px;
+      background: var(--card-rule);
     }
 
     .card-foot-block {
       display: flex;
       flex-direction: column;
-      gap: 4px;
-      flex-shrink: 0;
-    }
-
-    .card-rule {
-      height: 1px;
-      background: currentColor;
-      opacity: 0.2;
+      gap: 2px;
     }
 
     .footer-line {
-      font-size: 10px;
       display: flex;
+      align-items: center;
+      justify-content: space-between;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 4px 10px;
+      font-size: 9.5px;
+      font-weight: 600;
       line-height: 1.3;
     }
 
+    .footer-contact-item {
+      white-space: nowrap;
+    }
+
     .footer-addr {
-      font-size: 9.5px;
-      opacity: 0.82;
-      line-height: 1.3;
+      font-size: 9px;
+      color: var(--card-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .export-panel {
@@ -788,7 +1059,6 @@
       padding: 16px 20px;
       text-align: center;
       font-size: 12px;
-      margin-top: 24px;
     }
 
     .site-footer-inner {
@@ -831,7 +1101,7 @@
         <span class="brand-badge">MJU WORKSHOP · VER 1.0</span>
         <div>
           <h1>명지대학교 교원 명함 공작소 ver 1.0 (일어일문학전공 제작)</h1>
-          <p>인문대학 일어일문학전공 · 앞면 국문 / 뒷면 영문·일문 선택 · 연구 영역 다국어 자동 번역 · 10종 디자인·폰트·항목별 색상 · 홈페이지 URL QR 생성</p>
+          <p>인문대학 일어일문학전공 · 앞면 국문 / 뒷면 영문·일문 선택 · 10종 디자인·폰트·색상 · 홈페이지 URL QR 생성</p>
         </div>
       </div>
       <div class="toolbar-actions">
@@ -847,7 +1117,7 @@
     <aside class="panel">
       <div class="panel-header">
         <h2>프로필 및 커스터마이즈</h2>
-        <span style="font-size:11px;color:var(--muted);font-weight:700;">연구영역 · QR/사진 크기 · 색상</span>
+        <span style="font-size:11px;color:var(--muted);font-weight:700;">URL QR · 사진 · 로고 반영</span>
       </div>
       <div class="panel-body">
         <div class="section-box">
@@ -920,112 +1190,7 @@
         </div>
 
         <div class="section-box">
-          <div class="section-title">
-            <span>2. 이름 아래 연구 영역 (한·영·일 자동 번역)</span>
-            <button type="button" class="mini-clear-btn" id="btnSampleResearch">샘플 입력</button>
-          </div>
-          <div class="grid-2">
-            <div class="field">
-              <label for="researchDisplayMode">연구 영역 표시 옵션</label>
-              <select id="researchDisplayMode">
-                <option value="none" selected>옵션 끄기 (표시 안 함)</option>
-                <option value="front">앞면(국문)에만 표시</option>
-                <option value="back">뒷면(영/일문)에만 표시</option>
-                <option value="both">앞·뒷면 모두 표시</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="researchAutoTranslate">명함 언어별 자동 번역</label>
-              <select id="researchAutoTranslate">
-                <option value="auto" selected>국문 입력 시 영·일 자동 번역</option>
-                <option value="manual">직접 입력값 우선 사용</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="researchAreaKo">연구 영역 (한국어 · 앞면)</label>
-            <textarea id="researchAreaKo" placeholder="예: 일본근현대문학·재일조선인문학·오키나와문학·기지접경문학·김사량-김시종-마타요시에이키-메도루마슌-아베 고보 etc.">일본근현대문학·재일조선인문학·오키나와문학·기지접경문학·김사량-김시종-마타요시에이키-메도루마슌-아베 고보 etc.</textarea>
-          </div>
-
-          <div class="field">
-            <label for="researchAreaEn">Research Area (English · Back EN)</label>
-            <textarea id="researchAreaEn" placeholder="Auto-translated or custom English research area"></textarea>
-          </div>
-
-          <div class="field">
-            <label for="researchAreaJa">研究領域 (日本語 · Back JA)</label>
-            <textarea id="researchAreaJa" placeholder="自動翻訳または日本語の研究領域"></textarea>
-          </div>
-
-          <div class="research-subpanel">
-            <div class="qr-toggle-bar">
-              <span class="qr-toggle-label">연구 영역 서체 · 크기 · 여백 · 위치 조정</span>
-              <button type="button" class="mini-clear-btn" id="btnResetResearchStyle">스타일 초기화</button>
-            </div>
-
-            <div class="grid-2">
-              <div class="field">
-                <label for="researchFont">연구 영역 폰트</label>
-                <select id="researchFont">
-                  <option value="inherit" selected>명함 폰트 따름</option>
-                  <option value="'Noto Sans KR', sans-serif">노토 산스 (고딕)</option>
-                  <option value="'Noto Serif KR', serif">노토 세리프 (명조)</option>
-                  <option value="'Nanum Myeongjo', serif">나눔 명조</option>
-                  <option value="'Gowun Batang', serif">고운 바탕</option>
-                  <option value="'Nanum Gothic Coding', monospace">나눔 고딕 코딩</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="researchAlign">가로 정렬</label>
-                <select id="researchAlign">
-                  <option value="left" selected>왼쪽 정렬</option>
-                  <option value="center">가운데 정렬</option>
-                  <option value="right">오른쪽 정렬</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="range-row">
-              <div class="range-box">
-                <label><span>글자 크기</span><span id="researchFontSizeVal">9.5px</span></label>
-                <input id="researchFontSize" type="range" min="7.5" max="15" step="0.5" value="9.5" />
-              </div>
-              <div class="range-box">
-                <label><span>위쪽 여백 (Margin-top)</span><span id="researchMarginTopVal">4px</span></label>
-                <input id="researchMarginTop" type="range" min="0" max="24" step="1" value="4" />
-              </div>
-            </div>
-
-            <div class="range-row" style="margin-top:6px;">
-              <div class="range-box">
-                <label><span>줄 간격 (Line-height)</span><span id="researchLineHeightVal">1.30</span></label>
-                <input id="researchLineHeight" type="range" min="1.05" max="1.8" step="0.05" value="1.30" />
-              </div>
-              <div class="range-box">
-                <label><span>좌우 위치 (X 오프셋)</span><span id="researchOffsetXVal">0px</span></label>
-                <input id="researchOffsetX" type="range" min="-40" max="60" step="1" value="0" />
-              </div>
-            </div>
-
-            <div class="range-row" style="margin-top:6px;">
-              <div class="range-box">
-                <label><span>상하 위치 (Y 오프셋)</span><span id="researchOffsetYVal">0px</span></label>
-                <input id="researchOffsetY" type="range" min="-20" max="30" step="1" value="0" />
-              </div>
-              <div class="field" style="margin-bottom:0;">
-                <label for="color_research">연구 영역 색상</label>
-                <div style="display:flex;gap:5px;align-items:center;">
-                  <input type="color" class="color-picker-input" id="color_research" value="#334155" />
-                  <button type="button" class="mini-clear-btn" data-clear-color="research">자동</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="section-box">
-          <div class="section-title">3. 소속 · 주소 · 연락처</div>
+          <div class="section-title">2. 소속 · 주소 · 연락처</div>
           <div class="grid-2">
             <div class="field">
               <label for="collegeKo">학교명 (좌측 상단)</label>
@@ -1073,65 +1238,86 @@
         </div>
 
         <div class="section-box">
-          <div class="section-title">
-            <span>4. 항목별 폰트 색상</span>
-            <button type="button" class="mini-clear-btn" id="btnResetItemColors">개별 색상 해제</button>
-          </div>
-          <div style="font-size:10.5px;color:#64748B;margin-bottom:8px;">
-            원하는 항목만 개별 색상을 지정할 수 있습니다. 지정하지 않은 항목은 상단의 테마·전체색을 따릅니다.
-          </div>
-
-          <div class="item-color-row">
-            <span class="item-color-label">성명 (국문/영·일문)</span>
-            <div class="item-color-controls">
-              <input type="color" class="color-picker-input" id="color_name" value="#0B1F44" />
-              <button type="button" class="mini-clear-btn" data-clear-color="name">자동</button>
+          <div class="section-title">3. 우측 상단 문구 (자유 입력 · 국/영/일 · 폰트 · 크기)</div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="topRightMode">문구 방식</label>
+              <select id="topRightMode">
+                <option value="auto" selected>기본 (학과·전공 자동)</option>
+                <option value="custom">직접 입력 문구</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="topRightWeight">글자 굵기</label>
+              <select id="topRightWeight">
+                <option value="400">보통</option>
+                <option value="600" selected>중간 (기본)</option>
+                <option value="800">굵게</option>
+              </select>
             </div>
           </div>
-
-          <div class="item-color-row">
-            <span class="item-color-label">직위 · 학위 · 연구소</span>
-            <div class="item-color-controls">
-              <input type="color" class="color-picker-input" id="color_roleLab" value="#9E3B2B" />
-              <button type="button" class="mini-clear-btn" data-clear-color="roleLab">자동</button>
+          <div id="topRightCustomBox" style="display:none;">
+            <div class="field">
+              <label for="topRightKo">국문 문구 (Enter로 줄바꿈)</label>
+              <textarea id="topRightKo" style="min-height:52px;" placeholder="예: 인문대학 일어일문학과&#10;한일비교문화연구소장"></textarea>
+            </div>
+            <div class="field">
+              <label for="topRightEn">English text</label>
+              <textarea id="topRightEn" style="min-height:52px;" placeholder="e.g. Dept. of Japanese Language &amp; Literature&#10;Modern Japanese Literature"></textarea>
+            </div>
+            <div class="field">
+              <label for="topRightJa">日本語の文言</label>
+              <textarea id="topRightJa" style="min-height:52px;" placeholder="例: 人文大学 日本語日本文学科&#10;日本近現代文学"></textarea>
+            </div>
+            <button type="button" class="btn btn-soft" id="btnTopRightFill" style="padding:6px 10px;font-size:11px;">현재 학과·전공으로 채우기</button>
+          </div>
+          <div class="grid-2" style="margin-top:9px;">
+            <div class="field">
+              <label for="topRightFrontLang">앞면에 넣을 언어</label>
+              <select id="topRightFrontLang">
+                <option value="ko" selected>국문</option>
+                <option value="en">영문</option>
+                <option value="ja">일문</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="topRightBackLang">뒷면에 넣을 언어</label>
+              <select id="topRightBackLang">
+                <option value="auto" selected>뒷면 언어 따라가기</option>
+                <option value="ko">국문</option>
+                <option value="en">영문</option>
+                <option value="ja">일문</option>
+              </select>
             </div>
           </div>
-
-          <div class="item-color-row">
-            <span class="item-color-label">상단 소속 · 전공</span>
-            <div class="item-color-controls">
-              <input type="color" class="color-picker-input" id="color_topSub" value="#1546A0" />
-              <button type="button" class="mini-clear-btn" data-clear-color="topSub">자동</button>
+          <div class="grid-2">
+            <div class="field">
+              <label for="topRightFont">문구 폰트</label>
+              <select id="topRightFont">
+                <option value="inherit" selected>명함 폰트 따라가기</option>
+                <option value="1">모던 고딕</option>
+                <option value="2">단정 명조</option>
+                <option value="3">본고딕 산스</option>
+                <option value="4">본명조 세리프</option>
+                <option value="5">고운 바탕</option>
+                <option value="6">클래식 산스</option>
+                <option value="7">블랙한산스</option>
+                <option value="8">동글 감성</option>
+                <option value="9">도현 레트로</option>
+                <option value="10">모노 코딩</option>
+                <option value="jsans">Noto Sans JP (일문 고딕)</option>
+                <option value="jserif">Noto Serif JP (일문 명조)</option>
+              </select>
             </div>
-          </div>
-
-          <div class="item-color-row">
-            <span class="item-color-label">로고 하단 영문 (MYONGJI UNIVERSITY)</span>
-            <div class="item-color-controls">
-              <input type="color" class="color-picker-input" id="color_logoSub" value="#1546A0" />
-              <button type="button" class="mini-clear-btn" data-clear-color="logoSub">자동</button>
-            </div>
-          </div>
-
-          <div class="item-color-row">
-            <span class="item-color-label">연락처 (T. / M. / E.)</span>
-            <div class="item-color-controls">
-              <input type="color" class="color-picker-input" id="color_contact" value="#1E293B" />
-              <button type="button" class="mini-clear-btn" data-clear-color="contact">자동</button>
-            </div>
-          </div>
-
-          <div class="item-color-row" style="margin-bottom:0;">
-            <span class="item-color-label">주소 (국문/영문/일문)</span>
-            <div class="item-color-controls">
-              <input type="color" class="color-picker-input" id="color_address" value="#475569" />
-              <button type="button" class="mini-clear-btn" data-clear-color="address">자동</button>
+            <div class="range-box" style="align-self:end;">
+              <label><span>글자 크기</span><span id="topRightSizeVal">10px</span></label>
+              <input id="topRightSize" type="range" min="7" max="16" step="0.5" value="10" />
             </div>
           </div>
         </div>
 
         <div class="section-box">
-          <div class="section-title">5. 공식 로고 · 홈페이지 QR · 사진1~2</div>
+          <div class="section-title">4. 공식 로고 · 홈페이지 QR · 사진1~2 (국문/외국어 개별 표시)</div>
           <div class="official-ui-box">
             명지대학교 공식 로고 다운로드:<br />
             <a href="https://www.mju.ac.kr/mjukr/329/subview.do" target="_blank" rel="noopener noreferrer">https://www.mju.ac.kr/mjukr/329/subview.do</a>
@@ -1142,82 +1328,81 @@
               <input id="logoFileInput" type="file" accept="image/*" hidden />
             </label>
             <button type="button" class="btn" id="btnClearCustomLogo">텍스트 로고</button>
+            <label class="photo-slot-toggle" style="margin-left:auto;">
+              <input type="checkbox" id="showQrCheck" checked /> QR 표시
+            </label>
           </div>
-          <label class="photo-slot-toggle" style="margin-top:6px;font-size:11px;"><input type="checkbox" id="logoMatchBg" checked /> 카드 배경색을 로고 배경색에 맞춤 (어두운 디자인)</label>
           <div id="logoMiniPreview" class="photo-mini-preview" style="display:none;"></div>
-
-          <div class="range-row" style="margin-top:7px;">
-            <div class="range-box">
-              <label><span>로고 크기</span><span id="logoScaleVal">140%</span></label>
-              <input id="logoScale" type="range" min="80" max="200" step="5" value="140" />
-            </div>
-            <div class="range-box">
-              <label><span>로고-영문 상하 여백</span><span id="logoSubGapVal">5px</span></label>
-              <input id="logoSubGap" type="range" min="0" max="20" step="1" value="5" />
-            </div>
+          <div class="range-box" style="margin-top:7px;">
+            <label><span>로고 크기</span><span id="logoScaleVal">105%</span></label>
+            <input id="logoScale" type="range" min="80" max="140" step="5" value="105" />
+          </div>
+          <div class="field" style="margin-top:8px;">
+            <label for="logoStyle">로고와 배경 어우러짐 (업로드 로고)</label>
+            <select id="logoStyle">
+              <option value="auto" selected>자동 조화 (명함 글자색으로 · 배경 완전 제거)</option>
+              <option value="sub">은은하게 (보조 글자색으로)</option>
+              <option value="accent">포인트색으로</option>
+              <option value="color">원래 색 유지 (배경만 제거)</option>
+              <option value="plate">흰 판 위에 (기존 방식)</option>
+            </select>
+          </div>
+          <div class="range-box">
+            <label><span>로고 진하기</span><span id="logoOpacityVal">100%</span></label>
+            <input id="logoOpacity" type="range" min="40" max="100" step="5" value="100" />
           </div>
 
-          <div class="range-row" style="margin-top:7px;">
+          <div class="photo-slot-card">
+            <div class="photo-slot-head">
+              <span class="photo-slot-title">로고 아래 영문 표기</span>
+              <div class="photo-side-toggles">
+                <label class="photo-slot-toggle"><input type="checkbox" id="logoEnShow" checked /> 표시</label>
+                <label class="photo-slot-toggle"><input type="checkbox" id="logoEnUpper" checked /> 대문자</label>
+              </div>
+            </div>
+            <div class="field" style="margin-top:8px;">
+              <label for="logoEnText">문구 (비워 두면 MYONGJI UNIVERSITY 자동)</label>
+              <input id="logoEnText" type="text" placeholder="MYONGJI UNIVERSITY" />
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="logoEnFont">폰트</label>
+                <select id="logoEnFont">
+                  <option value="inherit" selected>명함 폰트 따라가기</option>
+                  <option value="1">모던 고딕</option>
+                  <option value="2">단정 명조</option>
+                  <option value="3">본고딕 산스</option>
+                  <option value="4">본명조 세리프</option>
+                  <option value="5">고운 바탕</option>
+                  <option value="6">클래식 산스</option>
+                  <option value="7">블랙한산스</option>
+                  <option value="8">동글 감성</option>
+                  <option value="9">도현 레트로</option>
+                  <option value="10">모노 코딩</option>
+                  <option value="jsans">Noto Sans JP</option>
+                  <option value="jserif">Noto Serif JP</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="logoEnColor">색상</label>
+                <div style="display:flex;gap:6px;">
+                  <select id="logoEnColor">
+                    <option value="auto" selected>자동 (보조색)</option>
+                    <option value="text">본문 글자색</option>
+                    <option value="accent">포인트색</option>
+                    <option value="custom">직접 선택 →</option>
+                  </select>
+                  <input id="logoEnCustomColor" type="color" value="#5C6B82" style="width:42px;padding:2px;" />
+                </div>
+              </div>
+            </div>
             <div class="range-box">
-              <label><span>영문 좌측 여백</span><span id="logoSubOffsetVal">42px</span></label>
-              <input id="logoSubOffset" type="range" min="0" max="110" step="1" value="42" />
+              <label><span>글자 크기</span><span id="logoEnSizeVal">9px</span></label>
+              <input id="logoEnSize" type="range" min="6" max="14" step="0.5" value="9" />
             </div>
-            <div class="field" style="margin-bottom:0;">
-              <label for="logoSubAlignSelect">로고 하단 영문 정렬</label>
-              <select id="logoSubAlignSelect">
-                <option value="center" selected>로고 영역 가운데 정렬</option>
-                <option value="offset">좌측 여백 기준 (오른쪽 이동)</option>
-                <option value="left">완전 왼쪽 정렬 (0px)</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="grid-2" style="margin-top:7px;">
-            <div class="field" style="margin-bottom:0;">
-              <label for="logoSubFontSelect">로고 하단 영문 폰트</label>
-              <select id="logoSubFontSelect">
-                <option value="inherit" selected>카드 폰트 따름</option>
-                <option value="gothic">고딕 / 산스 (Sans)</option>
-                <option value="serif">명조 / 세리프 (Serif)</option>
-                <option value="gowun">고운 바탕 (Gowun)</option>
-                <option value="mono">모노 코딩 (Mono)</option>
-              </select>
-            </div>
-            <div class="field" style="margin-bottom:0;">
-              <label for="logoSubColorSelect">로고 하단 영문 색상</label>
-              <select id="logoSubColorSelect">
-                <option value="auto" selected>테마 자동</option>
-                <option value="white">화이트 (#FFFFFF)</option>
-                <option value="gold">골드 (#D9A426)</option>
-                <option value="sky">로열 스카이 (#2563EB)</option>
-                <option value="navy">딥 네이비 (#0B1F44)</option>
-                <option value="charcoal">딥 차콜 (#1E293B)</option>
-              </select>
-            </div>
-          </div>
-
-          <div style="margin-top:7px;">
-            <button type="button" class="btn btn-soft" id="btnCenterLogoSub" style="width:100%;">로고 아래 가운데 · 기본 여백 맞춤</button>
           </div>
 
           <div class="qr-url-panel">
-            <div class="qr-toggle-bar">
-              <span class="qr-toggle-label">QR(맨 오른쪽) · 사진(왼쪽 동일 크기)</span>
-              <div class="photo-side-toggles">
-                <label class="photo-slot-toggle"><input type="checkbox" id="showQrFrontCheck" checked /> 국문</label>
-                <label class="photo-slot-toggle"><input type="checkbox" id="showQrBackCheck" checked /> 영·일문</label>
-              </div>
-            </div>
-            <div class="range-row" style="margin-bottom:6px;">
-              <div class="range-box">
-                <label><span>QR 크기 조절</span><span id="qrSizeScaleVal">105%</span></label>
-                <input id="qrSizeScale" type="range" min="90" max="155" step="5" value="105" />
-              </div>
-              <div class="range-box">
-                <label><span>사진 크기 조절 (동일)</span><span id="photoSizeScaleVal">135%</span></label>
-                <input id="photoSizeScale" type="range" min="80" max="190" step="5" value="135" />
-              </div>
-            </div>
             <div class="field" style="margin-bottom:4px;">
               <label for="qrUrlInput">QR 연결 홈페이지 URL (연구소 · 교수 개인 홈페이지)</label>
               <input id="qrUrlInput" type="url" placeholder="https://lab.mju.ac.kr 또는 https://professor.mju.ac.kr" value="https://www.mju.ac.kr" />
@@ -1234,7 +1419,7 @@
         </div>
 
         <div class="section-box">
-          <div class="section-title">6. 텍스트 자동 추출</div>
+          <div class="section-title">5. 텍스트 자동 추출</div>
           <div class="field">
             <label for="parseInput">프로필 텍스트 붙여넣기</label>
             <textarea id="parseInput" placeholder="예: 곽명지 문학박사 교수 인문대학 일어일문학과 02-300-0564 010-3000-0564 kwakmyongji@mju.ac.kr"></textarea>
@@ -1281,7 +1466,7 @@
         </div>
 
         <div class="control-row">
-          <span class="control-label">전체색 (10종)</span>
+          <span class="control-label">글자색 (10종)</span>
           <button type="button" class="chip-btn active" data-ink="1"><span class="swatch-dot" style="background:linear-gradient(135deg,#1C1917,#1546A0);"></span>1. 기본 자동</button>
           <button type="button" class="chip-btn" data-ink="2"><span class="swatch-dot" style="background:#FACC15;"></span>2. 옐로우</button>
           <button type="button" class="chip-btn" data-ink="3"><span class="swatch-dot" style="background:#1D4ED8;"></span>3. 로열 블루</button>
@@ -1295,6 +1480,23 @@
         </div>
 
         <div class="control-row">
+          <span class="control-label">QR 스타일</span>
+          <button type="button" class="chip-btn active" data-qrstyle="auto">자연 조화 (배경 투명)</button>
+          <button type="button" class="chip-btn" data-qrstyle="plate">톤 플레이트</button>
+          <button type="button" class="chip-btn" data-qrstyle="classic">흰 박스 (기존)</button>
+        </div>
+
+        <div class="control-row">
+          <span class="control-label">사진 어우러짐</span>
+          <button type="button" class="chip-btn active" data-photoblend="natural">테마 프레임</button>
+          <button type="button" class="chip-btn" data-photoblend="tone">톤 맞춤</button>
+          <button type="button" class="chip-btn" data-photoblend="fade">가장자리 페이드</button>
+          <button type="button" class="chip-btn" data-photoblend="tonefade">톤 + 페이드</button>
+          <button type="button" class="chip-btn" data-photoblend="original">원본 (기존)</button>
+          <span class="inline-range">강도 <input id="blendStrength" type="range" min="0" max="100" step="5" value="50" /> <span id="blendStrengthVal">50%</span></span>
+        </div>
+
+        <div class="control-row">
           <span class="control-label">화면 보기</span>
           <button type="button" class="chip-btn active" id="viewDualBtn">양면 보기</button>
           <button type="button" class="chip-btn" id="viewFlipBtn">단면 전환</button>
@@ -1304,6 +1506,7 @@
 
       <div class="cards-viewport">
         <div class="cards-grid" id="cardsGrid">
+          <!-- FRONT (Korean Fixed) -->
           <div class="card-slot" id="frontSlot">
             <div class="card-slot-caption">
               <span>FRONT · 국문</span>
@@ -1312,7 +1515,7 @@
             <div class="biz-card theme-1 font-1 ink-1 spec-86x54" id="cardFront">
               <div class="card-head-row">
                 <div class="head-logo-wrap" id="frontLogoWrap"></div>
-                <div class="top-right-sub" id="outTopSubKo">
+                <div class="top-right-sub">
                   <div id="outDeptKo">인문대학 일어일문학과</div>
                   <div id="outSpecialtyKo">일본근현대문학 · 비교문학</div>
                 </div>
@@ -1324,7 +1527,6 @@
                   <div class="name-ko-spaced" id="outNameKoSpaced">곽 명 지</div>
                   <div class="name-sub-en" id="outNameEnSub">Kwak, Myongji</div>
                   <div class="name-lab-line" id="outLabLineKo" style="display:none;"></div>
-                  <div class="research-area-line" id="outResearchAreaKo" style="display:none;"></div>
                 </div>
                 <div class="card-visual-col" id="frontVisualCol"></div>
               </div>
@@ -1341,6 +1543,7 @@
             </div>
           </div>
 
+          <!-- BACK (English or Japanese) -->
           <div class="card-slot" id="backSlot">
             <div class="card-slot-caption">
               <span id="backCaptionLabel">BACK · ENGLISH</span>
@@ -1349,9 +1552,9 @@
             <div class="biz-card theme-1 font-1 ink-1 spec-86x54" id="cardBack">
               <div class="card-head-row">
                 <div class="head-logo-wrap" id="backLogoWrap"></div>
-                <div class="top-right-sub" id="outTopSubBack">
-                  <div id="outDeptBackTop"></div>
-                  <div id="outSpecialtyBackTop"></div>
+                <div class="top-right-sub">
+                  <div id="outDeptBackTop">Dept. of Japanese Language &amp; Literature</div>
+                  <div id="outSpecialtyBackTop">Modern Japanese &amp; Comparative Lit.</div>
                 </div>
               </div>
 
@@ -1360,7 +1563,6 @@
                   <div class="role-line" id="outRoleLineBack">Professor · Ph.D.</div>
                   <div class="name-ko-spaced" id="outNameBackMain" style="letter-spacing:0.06em;font-size:20px;">Kwak, Myongji</div>
                   <div class="name-lab-line" id="outLabLineBack" style="display:none;"></div>
-                  <div class="research-area-line" id="outResearchAreaBack" style="display:none;"></div>
                   <div class="en-card-affil" id="outAffilBack">Dept. of Japanese Language &amp; Literature, Myongji University</div>
                 </div>
                 <div class="card-visual-col" id="backVisualCol"></div>
@@ -1383,24 +1585,34 @@
       <div class="export-panel">
         <div>
           <h3 style="margin:0;font-size:15px;color:var(--navy);">명함 PDF · PNG 출력 · 연락처(.vcf) · 이메일 서명</h3>
-          <p style="margin:2px 0 0;font-size:12px;color:var(--muted);">미리보기의 홈페이지 QR·사진·로고·연구영역·항목별 색상이 그대로 PDF와 PNG로 저장됩니다.</p>
+          <p style="margin:2px 0 0;font-size:12px;color:var(--muted);">미리보기의 홈페이지 QR·사진·로고·텍스트가 그대로 PDF와 PNG로 저장됩니다.</p>
         </div>
 
         <div class="spec-bar">
           <label for="cardSpecSelect"><strong>제작 규격:</strong></label>
           <select id="cardSpecSelect">
-            <option value="86x54" selected>일반 명함 86 × 54 mm (1.59:1)</option>
-            <option value="90x50">국외/표준 90 × 50 mm (1.80:1)</option>
-            <option value="91x55">인쇄 규격 91 × 55 mm (1.65:1)</option>
-            <option value="175x100">스튜디오 비율 1.75 : 1</option>
+            <optgroup label="인쇄소 규격 (재단 / 작업 파일)">
+              <option value="std-90x50">기본·일반 명함 · 재단 90×50 / 작업 92×52mm (사방 1mm)</option>
+              <option value="wallet-86x52">지갑형 명함 · 재단 86×52 / 작업 88×54mm (사방 1mm)</option>
+              <option value="card-86x54">카드 명함 · 재단 86×54 / 작업 90×58mm (사방 2mm)</option>
+              <option value="sameday-90x50">당일출고 명함 · 재단 90×50 / 작업 94×54mm (사방 2mm)</option>
+            </optgroup>
+            <optgroup label="기존 규격 (작업 파일 사방 2mm)">
+              <option value="86x54" selected>일반 명함 86 × 54 mm (1.59:1)</option>
+              <option value="90x50">국외/표준 90 × 50 mm (1.80:1)</option>
+              <option value="91x55">인쇄 규격 91 × 55 mm (1.65:1)</option>
+              <option value="175x100">스튜디오 비율 1.75 : 1</option>
+            </optgroup>
           </select>
 
           <span>이미지 해상도: <strong>600 DPI</strong></span>
         </div>
+        <div id="specInfo" style="font-size:12px;color:#334155;background:#F0FDFA;border:1px solid #99F6E4;border-radius:10px;padding:8px 12px;"></div>
 
         <div class="export-buttons">
           <button type="button" class="btn btn-primary" id="btnPdf">표준 PDF 다운로드</button>
-          <button type="button" class="btn btn-emerald" id="btnPdfBleed">인쇄소용 도련 PDF (+2mm)</button>
+          <button type="button" class="btn btn-emerald" id="btnPdfBleed">인쇄소용 작업 PDF</button>
+          <button type="button" class="btn btn-emerald" id="btnWorkPng">인쇄소용 작업 PNG (앞·뒤)</button>
           <button type="button" class="btn" id="btnExportFrontPng">앞면 이미지 PNG (600 DPI)</button>
           <button type="button" class="btn" id="btnExportBackPng">뒷면 이미지 PNG (600 DPI)</button>
           <button type="button" class="btn btn-primary" id="btnExportBothPng">앞+뒷면 합본 PNG</button>
@@ -1425,8 +1637,6 @@
 
   <script>
     (function () {
-      var SAMPLE_RESEARCH_KO = "일본근현대문학·재일조선인문학·오키나와문학·기지접경문학·김사량-김시종-마타요시에이키-메도루마슌-아베 고보 etc.";
-
       var state = {
         nameKo: "곽명지",
         degreeKo: "문학박사",
@@ -1440,21 +1650,6 @@
         specialtyJa: "日本近現代文学・比較文学",
         labName: "",
         labDisplayMode: "none",
-
-        // 연구 영역 상태
-        researchDisplayMode: "none",
-        researchAutoTranslate: "auto",
-        researchAreaKo: SAMPLE_RESEARCH_KO,
-        researchAreaEn: "",
-        researchAreaJa: "",
-        researchFont: "inherit",
-        researchAlign: "left",
-        researchFontSize: 9.5,
-        researchMarginTop: 4,
-        researchLineHeight: 1.30,
-        researchOffsetX: 0,
-        researchOffsetY: 0,
-
         collegeKo: "명지대학교",
         deptKo: "인문대학 일어일문학과",
         affilEn: "Dept. of Japanese Language & Literature, Myongji University",
@@ -1468,38 +1663,139 @@
         backLang: "en",
         cardSpec: "86x54",
         customLogoUrl: "",
-        logoScale: 140,
-        logoSubGap: 5,
-        logoSubOffset: 42,
-        logoSubFont: "inherit",
-        logoSubColor: "auto",
-        logoSubAlign: "center",
-        itemColors: {
-          name: "",
-          roleLab: "",
-          topSub: "",
-          logoSub: "",
-          contact: "",
-          address: "",
-          research: ""
-        },
-        showQrFront: true,
-        showQrBack: true,
-        qrSizeScale: 105,
-        photoSizeScale: 135,
+        logoScale: 105,
+        logoStyle: "auto",
+        logoOpacity: 100,
+        logoEnShow: true,
+        logoEnUpper: true,
+        logoEnText: "",
+        logoEnFont: "inherit",
+        logoEnSize: 9,
+        logoEnColor: "auto",
+        logoEnCustomColor: "#5C6B82",
+        showQr: true,
         qrUrl: "https://www.mju.ac.kr",
         theme: "1",
         font: "1",
         ink: "1",
         viewMode: "dual",
         activeSide: "front",
+        topRightMode: "auto",
+        topRightKo: "",
+        topRightEn: "",
+        topRightJa: "",
+        topRightFrontLang: "ko",
+        topRightBackLang: "auto",
+        topRightFont: "inherit",
+        topRightSize: 10,
+        topRightWeight: "600",
+        qrStyle: "auto",
+        photoBlend: "natural",
+        blendStrength: 50,
         photos: [
-          { id: 1, label: "사진1", showFront: false, showBack: false, url: "", name: "", ratio: "ratio-11", fit: "cover", zoom: 100, posY: 25 },
+          { id: 1, label: "사진1", showFront: false, showBack: false, url: "", name: "", ratio: "ratio-34", fit: "cover", zoom: 100, posY: 25 },
           { id: 2, label: "사진2", showFront: false, showBack: false, url: "", name: "", ratio: "ratio-11", fit: "cover", zoom: 100, posY: 50 }
         ]
       };
 
       function byId(id) { return document.getElementById(id); }
+
+      /* 테마별 QR·사진 조화 팔레트 */
+      var THEME_TONE = {
+        "1":  { dark: false, text: "#1C1917", plate: "#EFE9DC", plateFg: "#1C1917", tint: "#C9B48A" },
+        "2":  { dark: true,  text: "#FFFFFF", plate: "#DCE6F8", plateFg: "#0A2463", tint: "#1E5BC6" },
+        "3":  { dark: false, text: "#0F172A", plate: "#E4EBF5", plateFg: "#0F172A", tint: "#8EA9D3" },
+        "4":  { dark: true,  text: "#F8FAFC", plate: "#D9DFEA", plateFg: "#0B1220", tint: "#1E293B" },
+        "5":  { dark: false, text: "#27221D", plate: "#E3D9C4", plateFg: "#27221D", tint: "#B8A47C" },
+        "6":  { dark: false, text: "#0B1F44", plate: "#CFE1FA", plateFg: "#0B1F44", tint: "#7FA8E0" },
+        "7":  { dark: false, text: "#2A0E15", plate: "#FBD5DB", plateFg: "#2A0E15", tint: "#F08AA0" },
+        "8":  { dark: false, text: "#0E2A1E", plate: "#C9EED6", plateFg: "#0E2A1E", tint: "#5FBF8A" },
+        "9":  { dark: true,  text: "#F8FAFC", plate: "#DDE3EA", plateFg: "#1E293B", tint: "#475569" },
+        "10": { dark: false, text: "#29210E", plate: "#F5E2B0", plateFg: "#29210E", tint: "#D9AE4E" }
+      };
+      function themeTone() { return THEME_TONE[state.theme] || THEME_TONE["1"]; }
+
+      /* 우측 상단 문구 폰트 */
+      var TR_FONTS = {
+        "1": '"Pretendard", "Noto Sans KR", "Noto Sans JP", "Malgun Gothic", sans-serif',
+        "2": '"Nanum Myeongjo", "Noto Serif JP", "Batang", serif',
+        "3": '"Noto Sans KR", "Noto Sans JP", "Malgun Gothic", sans-serif',
+        "4": '"Noto Serif KR", "Noto Serif JP", "Nanum Myeongjo", serif',
+        "5": '"Gowun Batang", "Noto Serif JP", serif',
+        "6": '"Apple SD Gothic Neo", "Noto Sans JP", "Dotum", sans-serif',
+        "7": '"Black Han Sans", "Noto Sans KR", sans-serif',
+        "8": '"Dongle", "Noto Sans KR", sans-serif',
+        "9": '"Do Hyeon", "Noto Sans KR", sans-serif',
+        "10": '"Nanum Gothic Coding", "Noto Sans JP", monospace',
+        "jsans": '"Noto Sans JP", "Noto Sans KR", sans-serif',
+        "jserif": '"Noto Serif JP", "Noto Serif KR", serif'
+      };
+
+      /* 사진 톤 맞춤 처리 (테마 색으로 은은하게 보정, 캐시) */
+      var toneCache = {};
+      var tonePending = {};
+
+      function processTone(url, tone, s) {
+        return new Promise(function (resolve, reject) {
+          var img = new Image();
+          img.onerror = reject;
+          img.onload = function () {
+            var w = img.naturalWidth, h = img.naturalHeight;
+            var k = Math.min(1, 900 / Math.max(w, h));
+            var c = document.createElement("canvas");
+            c.width = Math.max(1, Math.round(w * k));
+            c.height = Math.max(1, Math.round(h * k));
+            var ctx = c.getContext("2d");
+            ctx.drawImage(img, 0, 0, c.width, c.height);
+            if (s > 0) {
+              var ops = [
+                ["saturation", "#808080", 0.40 * s],
+                ["color", tone.tint, 0.28 * s],
+                ["soft-light", tone.tint, 0.45 * s]
+              ];
+              if (tone.dark) ops.push(["multiply", tone.tint, 0.22 * s]);
+              else ops.push(["screen", "#FFFFFF", 0.06 * s]);
+              ops.forEach(function (o) {
+                ctx.globalCompositeOperation = o[0];
+                ctx.globalAlpha = o[2];
+                ctx.fillStyle = o[1];
+                ctx.fillRect(0, 0, c.width, c.height);
+              });
+              ctx.globalAlpha = 1;
+              ctx.globalCompositeOperation = "destination-in";
+              ctx.drawImage(img, 0, 0, c.width, c.height);
+            }
+            var jpg = url.indexOf("data:image/jpeg") === 0;
+            resolve(c.toDataURL(jpg ? "image/jpeg" : "image/png", 0.92));
+          };
+          img.src = url;
+        });
+      }
+
+      function getTonedUrl(p) {
+        if (!p.url) return "";
+        var key = p.url.length + ":" + p.url.slice(-48) + "|" + state.theme + "|" + state.blendStrength;
+        if (toneCache[key]) return toneCache[key];
+        if (!tonePending[key]) {
+          tonePending[key] = processTone(p.url, themeTone(), state.blendStrength / 100)
+            .then(function (u) {
+              if (Object.keys(toneCache).length > 40) toneCache = {};
+              toneCache[key] = u;
+              delete tonePending[key];
+              renderVisuals();
+            })
+            .catch(function () { delete tonePending[key]; });
+        }
+        return p.url;
+      }
+
+      function fadeMaskCss(pct) {
+        var g = function (dir) {
+          return "linear-gradient(" + dir + ", transparent 0%, #000 " + pct + "%, #000 " + (100 - pct) + "%, transparent 100%)";
+        };
+        var m = g("to right") + ", " + g("to bottom");
+        return "-webkit-mask-image:" + m + ";mask-image:" + m + ";-webkit-mask-composite:source-in;mask-composite:intersect;";
+      }
 
       function toast(msg) {
         var el = byId("toast");
@@ -1507,75 +1803,6 @@
         el.className = "toast show";
         clearTimeout(window.__toastTimer);
         window.__toastTimer = setTimeout(function () { el.className = "toast"; }, 2500);
-      }
-
-      // 연구 영역 한->영 / 한->일 자동 번역 매핑 및 구문 변환기
-      var TERM_DICT = [
-        { ko: "일본근현대문학", en: "Modern & Contemporary Japanese Literature", ja: "日本近現代文学" },
-        { ko: "동아시아 비교문학", en: "East Asian Comparative Literature", ja: "東アジア比較文学" },
-        { ko: "비교문학", en: "Comparative Literature", ja: "比較文学" },
-        { ko: "식민기 한일", en: "Colonial-Era Korea–Japan", ja: "植民地期韓日" },
-        { ko: "재일코리안", en: "Zainichi Koreans", ja: "在日コリアン" },
-        { ko: "오키나와", en: "Okinawa", ja: "沖縄" },
-        { ko: "AA작가회의", en: "Asian–African Writers' Conference", ja: "AA作家会議" },
-        { ko: "일본 애니·게임", en: "Japanese Anime & Games", ja: "日本アニメ・ゲーム" },
-        { ko: "일본 애니", en: "Japanese Anime", ja: "日本アニメ" },
-        { ko: "게임", en: "Games", ja: "ゲーム" },
-        { ko: "포스트아포칼립틱 서사 연구", en: "Post-Apocalyptic Narrative Studies", ja: "ポストアポカリプス物語研究" },
-        { ko: "포스트아포칼립틱", en: "Post-Apocalyptic", ja: "ポストアポカリプス" },
-        { ko: "서사 연구", en: "Narrative Studies", ja: "物語研究" },
-        { ko: "한일관계사", en: "History of Korea–Japan Relations", ja: "韓日関係史" },
-        { ko: "디아스포라", en: "Diaspora", ja: "ディアスポラ" },
-        { ko: "젠더", en: "Gender", ja: "ジェンダー" },
-        { ko: "문화연구", en: "Cultural Studies", ja: "文化研究" },
-        { ko: "번역학", en: "Translation Studies", ja: "翻訳学" },
-        { ko: "고전문학", en: "Classical Literature", ja: "古典文学" },
-        { ko: "현대문학", en: "Modern Literature", ja: "現代文学" },
-        { ko: "및", en: "and", ja: "および" },
-        { ko: "연구", en: "Research", ja: "研究" }
-      ];
-
-      function autoTranslateResearch(koText, targetLang) {
-        var src = (koText || "").trim();
-        if (!src) return "";
-
-        // 샘플 문장 정확 일치 고속 변환
-        if (src === SAMPLE_RESEARCH_KO) {
-          if (targetLang === "en") {
-            return "Modern & Contemporary Japanese Literature; Zainichi Korean Literature; Okinawan Literature; Military Base and Borderland Literature; Kim Sa-ryang, Kim Sijong, Matayoshi Eiki, Medoruma Shun, Abe Kōbō, etc.";
-          }
-          return "日本近現代文学・在日朝鮮人文学・沖縄文学・基地接境文学・金史良－金時鐘－又吉栄喜－目取真俊－安部公房 etc.";
-        }
-
-        var out = src;
-        for (var i = 0; i < TERM_DICT.length; i++) {
-          var item = TERM_DICT[i];
-          var escaped = item.ko.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-          out = out.replace(new RegExp(escaped, "g"), targetLang === "en" ? item.en : item.ja);
-        }
-
-        if (targetLang === "en") {
-          out = out.replace(/·/g, ", ").replace(/\s+및\s+/g, " and ").replace(/\s+/g, " ").trim();
-        } else {
-          out = out.replace(/·/g, "・").replace(/\s+및\s+/g, "および").replace(/\s+/g, " ").trim();
-        }
-        return out;
-      }
-
-      function syncTranslatedResearchFields(forceOverwrite) {
-        if (state.researchAutoTranslate !== "auto") return;
-        var nextEn = autoTranslateResearch(state.researchAreaKo, "en");
-        var nextJa = autoTranslateResearch(state.researchAreaKo, "ja");
-        if (forceOverwrite || !state.researchAreaEn || state.researchAreaEn === state.__lastAutoEn) {
-          state.researchAreaEn = nextEn;
-          state.__lastAutoEn = nextEn;
-          if (byId("researchAreaEn")) byId("researchAreaEn").value = nextEn;
-        }
-        if (forceOverwrite || !state.researchAreaJa || state.researchAreaJa === state.__lastAutoJa) {
-          state.researchAreaJa = nextJa;
-          state.__lastAutoJa = nextJa;
-          if (byId("researchAreaJa")) byId("researchAreaJa").value = nextJa;
-        }
       }
 
       function normalizeQrUrl(raw) {
@@ -1593,15 +1820,24 @@
         return str || "";
       }
 
+      var SPEC_TABLE = {
+        "std-90x50":     { trim: [90, 50],   bleed: 1, label: "기본·일반 90×50mm", short: "기본90x50" },
+        "wallet-86x52":  { trim: [86, 52],   bleed: 1, label: "지갑형 86×52mm",   short: "지갑형86x52" },
+        "card-86x54":    { trim: [86, 54],   bleed: 2, label: "카드 86×54mm",     short: "카드86x54" },
+        "sameday-90x50": { trim: [90, 50],   bleed: 2, label: "당일출고 90×50mm", short: "당일출고90x50" },
+        "86x54":         { trim: [86, 54],   bleed: 2, label: "86×54mm",          short: "86x54" },
+        "90x50":         { trim: [90, 50],   bleed: 2, label: "90×50mm",          short: "90x50" },
+        "91x55":         { trim: [91, 55],   bleed: 2, label: "91×55mm",          short: "91x55" },
+        "175x100":       { trim: [87.5, 50], bleed: 2, label: "1.75:1",           short: "175x100" }
+      };
+      function getSpec() { return SPEC_TABLE[state.cardSpec] || SPEC_TABLE["86x54"]; }
+
       function getSpecDims() {
-        switch (state.cardSpec) {
-          case "90x50": return { w: 600, h: 333, label: "90×50mm" };
-          case "91x55": return { w: 600, h: 363, label: "91×55mm" };
-          case "175x100": return { w: 600, h: 343, label: "1.75:1" };
-          default: return { w: 600, h: 377, label: "86×54mm" };
-        }
+        var sp = getSpec();
+        return { w: 600, h: Math.round(600 * sp.trim[1] / sp.trim[0]), label: sp.label };
       }
 
+      /* ── Standard QR Code (Version 1..6 Byte Mode, Error Correction L) ── */
       var QRGenerator = (function () {
         var EXP = new Uint8Array(256);
         var LOG = new Uint8Array(256);
@@ -1687,8 +1923,8 @@
               var cc = c0 + c;
               if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
               var dark =
-                (r >= 0 && r <= 6 && (c === 0 || c === 6)) ||
-                (c >= 0 && c <= 6 && (r === 0 || r === 6)) ||
+                r >= 0 && r <= 6 && (c === 0 || c === 6) ||
+                c >= 0 && c <= 6 && (r === 0 || r === 6) ||
                 (r >= 2 && r <= 4 && c >= 2 && c <= 4);
               matrix[rr][cc] = dark;
               reserved[rr][cc] = true;
@@ -1792,7 +2028,6 @@
 
         function createMatrix(text) {
           var bytes = toUtf8Bytes(text || "https://www.mju.ac.kr");
-          if (bytes.length > 134) return null; // 버전 6-L 최대 용량
           var chosen = SPECS[SPECS.length - 1];
           for (var s = 0; s < SPECS.length; s++) {
             var countBits = SPECS[s][0] < 10 ? 8 : 16;
@@ -1876,7 +2111,7 @@
           }
 
           if (version >= 2) {
-            var alignPos = version === 2 ? [18] : version === 3 ? [22] : version === 4 ? [26] : version === 5 ? [30] : [34];
+            var alignPos = version === 2 ? [18] : version === 3 ? [22] : version === 4 ? [26] : version === 5 ? [30] : [18, 34];
             for (var ar = 0; ar < alignPos.length; ar++) {
               for (var ac = 0; ac < alignPos.length; ac++) {
                 placeAlignment(baseMatrix, reserved, alignPos[ar], alignPos[ac]);
@@ -1931,26 +2166,27 @@
           return { size: size, matrix: bestMatrix };
         }
 
-        function drawToCanvas(canvas, text, quietModules) {
-          var quiet = quietModules === undefined ? 3 : quietModules;
+        function drawToCanvas(canvas, text, quietModules, fg, bg) {
+          var quiet = quietModules === undefined ? 2 : quietModules;
           var qr = createMatrix(text);
-          if (!qr) return false;
           var totalModules = qr.size + quiet * 2;
-          var pxSize = canvas.width || 210;
+          var pxSize = canvas.width || 112;
           var ctx = canvas.getContext("2d");
           ctx.clearRect(0, 0, canvas.width, canvas.height);
-          ctx.fillStyle = "#FFFFFF";
-          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          if (bg) {
+            ctx.fillStyle = bg;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+          }
 
           var cell = pxSize / totalModules;
-          ctx.fillStyle = "#09090B";
+          ctx.fillStyle = fg || "#18181B";
           for (var r = 0; r < qr.size; r++) {
             for (var c = 0; c < qr.size; c++) {
               if (qr.matrix[r][c]) {
-                var x = Math.round((c + quiet) * cell);
-                var y = Math.round((r + quiet) * cell);
-                var w = Math.round((c + quiet + 1) * cell) - x;
-                var h = Math.round((r + quiet + 1) * cell) - y;
+                var x = Math.floor((c + quiet) * cell);
+                var y = Math.floor((r + quiet) * cell);
+                var w = Math.ceil((c + quiet + 1) * cell) - x;
+                var h = Math.ceil((r + quiet + 1) * cell) - y;
                 ctx.fillRect(x, y, w, h);
               }
             }
@@ -1983,31 +2219,6 @@
           img.src = reader.result;
         };
         reader.readAsDataURL(file);
-      }
-
-      // 로고의 네 모서리가 같은 어두운 색이면 그 색을 돌려준다 (아니면 "")
-      function detectLogoBg(url, done) {
-        var img = new Image();
-        img.onload = function () {
-          var c = document.createElement("canvas");
-          var w = c.width = img.width, h = c.height = img.height;
-          var ctx = c.getContext("2d");
-          ctx.drawImage(img, 0, 0);
-          var m = Math.min(2, w - 1, h - 1);
-          var px = [[m, m], [w - 1 - m, m], [m, h - 1 - m], [w - 1 - m, h - 1 - m]].map(function (p) { return ctx.getImageData(p[0], p[1], 1, 1).data; });
-          var bg = [0, 1, 2].map(function (k) { return Math.round((px[0][k] + px[1][k] + px[2][k] + px[3][k]) / 4); });
-          var uniform = px.every(function (d) { return d[3] > 250 && [0, 1, 2].every(function (k) { return Math.abs(d[k] - bg[k]) < 16; }); });
-          var dark = 0.299 * bg[0] + 0.587 * bg[1] + 0.114 * bg[2] < 150;
-          done(uniform && dark ? "rgb(" + bg.join(",") + ")" : "");
-        };
-        img.src = url;
-      }
-
-      // 어두운 디자인(2, 4, 9번)에서만 카드 배경을 로고색으로 바꾼다
-      function applyCardBg() {
-        var use = byId("logoMatchBg").checked && /^(2|4|9)$/.test(state.theme) ? state.logoBg || "" : "";
-        byId("cardFront").style.background = use;
-        byId("cardBack").style.background = use;
       }
 
       function updatePhotoBodyVisibility(idx) {
@@ -2049,8 +2260,8 @@
                 '<div class="upload-row">' +
                   '<label class="btn btn-soft" style="cursor:pointer;padding:6px 10px;font-size:11px;">사진 선택<input type="file" accept="image/*" hidden id="photoFile_' + idx + '" /></label>' +
                   '<select id="photoRatio_' + idx + '" style="width:auto;padding:6px 8px;font-size:11px;">' +
-                    '<option value="ratio-11">1:1 정사각 (동일비율 권장)</option>' +
                     '<option value="ratio-34">3:4 세로</option>' +
+                    '<option value="ratio-11">1:1 정사각</option>' +
                     '<option value="ratio-169">16:9 가로</option>' +
                   "</select>" +
                   '<select id="photoFit_' + idx + '" style="width:auto;padding:6px 8px;font-size:11px;">' +
@@ -2154,85 +2365,158 @@
         }
       }
 
-      function applyItemColor(el, key) {
-        if (!el) return;
-        var custom = state.itemColors && state.itemColors[key];
-        el.style.color = custom ? custom : "";
+      function escapeHtml(t) {
+        return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
       }
 
-      function renderItemColors() {
-        applyItemColor(byId("outNameKoSpaced"), "name");
-        applyItemColor(byId("outNameEnSub"), "name");
-        applyItemColor(byId("outNameBackMain"), "name");
+      /* 로고 배경 어우러짐 처리: 흰 배경을 투명으로, 필요하면 단색/반전 */
+      var logoCache = {};
+      var logoPending = {};
 
-        applyItemColor(byId("outRoleLineKo"), "roleLab");
-        applyItemColor(byId("outRoleLineBack"), "roleLab");
-        applyItemColor(byId("outLabLineKo"), "roleLab");
-        applyItemColor(byId("outLabLineBack"), "roleLab");
+      function parseCssColor(str) {
+        var c = document.createElement("canvas");
+        c.width = c.height = 1;
+        var x = c.getContext("2d");
+        x.fillStyle = "#000";
+        x.fillStyle = str || "#000";
+        x.fillRect(0, 0, 1, 1);
+        var d = x.getImageData(0, 0, 1, 1).data;
+        return [d[0], d[1], d[2], d[3] / 255];
+      }
 
-        applyItemColor(byId("outTopSubKo"), "topSub");
-        applyItemColor(byId("outTopSubBack"), "topSub");
-        applyItemColor(byId("outAffilBack"), "topSub");
+      function logoTargetColor() {
+        var card = byId("cardFront");
+        var cs = getComputedStyle(card);
+        if (state.logoStyle === "sub") return cs.getPropertyValue("--card-sub").trim() || cs.color;
+        if (state.logoStyle === "accent") return cs.getPropertyValue("--card-role-default").trim() || cs.color;
+        if (state.logoStyle === "auto") return cs.color;
+        return "";
+      }
 
-        var logoSubEls = document.querySelectorAll(".top-left-en");
-        for (var i = 0; i < logoSubEls.length; i++) {
-          applyItemColor(logoSubEls[i], "logoSub");
+      function processLogo(url, mono) {
+        var isJpeg = url.indexOf("data:image/jpeg") === 0;
+        return new Promise(function (resolve, reject) {
+          var img = new Image();
+          img.onerror = reject;
+          img.onload = function () {
+            var w = img.naturalWidth, h = img.naturalHeight;
+            var k = Math.min(1, 1400 / Math.max(w, h));
+            var c = document.createElement("canvas");
+            var W = c.width = Math.max(1, Math.round(w * k));
+            var H = c.height = Math.max(1, Math.round(h * k));
+            var ctx = c.getContext("2d");
+            ctx.drawImage(img, 0, 0, W, H);
+            var data = ctx.getImageData(0, 0, W, H);
+            var d = data.data;
+
+            /* 1) 테두리에서 배경색 추정 (불투명 테두리가 대부분이면 그 색, 아니면 흰색) */
+            var rs = [], gs = [], bs = [], total = 0;
+            function sample(x, y) {
+              var i = (y * W + x) * 4;
+              total++;
+              if (d[i + 3] > 200) { rs.push(d[i]); gs.push(d[i + 1]); bs.push(d[i + 2]); }
+            }
+            var stepX = Math.max(1, Math.floor(W / 200)), stepY = Math.max(1, Math.floor(H / 200));
+            for (var x = 0; x < W; x += stepX) { sample(x, 0); sample(x, H - 1); }
+            for (var y = 0; y < H; y += stepY) { sample(0, y); sample(W - 1, y); }
+            function med(arr) { arr.sort(function (p, q) { return p - q; }); return arr[Math.floor(arr.length / 2)]; }
+            var bg = rs.length > total * 0.5 ? [med(rs), med(gs), med(bs)] : [255, 255, 255];
+
+            /* 2) 배경색을 투명으로 (color-to-alpha) + 압축 얼룩 정리 */
+            for (var i = 0; i < d.length; i += 4) {
+              var a = 0;
+              for (var ch = 0; ch < 3; ch++) {
+                var v = d[i + ch], b0 = bg[ch];
+                var r = v > b0 ? (v - b0) / (255 - b0 || 1) : (b0 - v) / (b0 || 1);
+                if (r > a) a = r;
+              }
+              var a2 = Math.min(1, Math.max(0, (a - 0.10) / 0.75));
+              if (a2 <= 0) { d[i + 3] = 0; continue; }
+              if (a > 0) {
+                for (var ch2 = 0; ch2 < 3; ch2++) {
+                  d[i + ch2] = Math.max(0, Math.min(255, Math.round(bg[ch2] + (d[i + ch2] - bg[ch2]) / a)));
+                }
+              }
+              d[i + 3] = Math.round(a2 * d[i + 3]);
+            }
+
+            /* 2-1) JPG 압축 얼룩으로 거친 가장자리 다듬기 */
+            if (isJpeg) {
+              var al = new Float32Array(W * H);
+              for (var q = 0; q < W * H; q++) al[q] = d[q * 4 + 3] / 255;
+              for (var yb = 0; yb < H; yb++) {
+                for (var xb = 0; xb < W; xb++) {
+                  var sum = 0, n = 0;
+                  for (var dy = -1; dy <= 1; dy++) {
+                    var yy0 = yb + dy;
+                    if (yy0 < 0 || yy0 >= H) continue;
+                    for (var dx = -1; dx <= 1; dx++) {
+                      var xx0 = xb + dx;
+                      if (xx0 < 0 || xx0 >= W) continue;
+                      sum += al[yy0 * W + xx0]; n++;
+                    }
+                  }
+                  var sm = Math.min(1, Math.max(0, (sum / n - 0.18) / 0.64));
+                  d[(yb * W + xb) * 4 + 3] = Math.round(sm * 255);
+                }
+              }
+            }
+
+            /* 3) 단색으로 통일 */
+            if (mono) {
+              for (var j = 0; j < d.length; j += 4) {
+                d[j] = mono[0]; d[j + 1] = mono[1]; d[j + 2] = mono[2];
+                d[j + 3] = Math.round(d[j + 3] * mono[3]);
+              }
+            }
+            ctx.putImageData(data, 0, 0);
+
+            /* 4) 투명 여백 잘라내기 (정렬이 어긋나 보이지 않게) */
+            var minX = W, minY = H, maxX = -1, maxY = -1;
+            for (var yy = 0; yy < H; yy++) {
+              for (var xx = 0; xx < W; xx++) {
+                if (d[(yy * W + xx) * 4 + 3] > 12) {
+                  if (xx < minX) minX = xx;
+                  if (xx > maxX) maxX = xx;
+                  if (yy < minY) minY = yy;
+                  if (yy > maxY) maxY = yy;
+                }
+              }
+            }
+            if (maxX < 0) { resolve(c.toDataURL("image/png")); return; }
+            var tw = maxX - minX + 1, th = maxY - minY + 1;
+            var t = document.createElement("canvas");
+            t.width = tw;
+            t.height = th;
+            t.getContext("2d").drawImage(c, minX, minY, tw, th, 0, 0, tw, th);
+            resolve(t.toDataURL("image/png"));
+          };
+          img.src = url;
+        });
+      }
+
+      function getLogoUrl() {
+        var url = state.customLogoUrl;
+        if (!url) return "";
+        var target = logoTargetColor();
+        var mono = target ? parseCssColor(target) : null;
+        var key = url.length + ":" + url.slice(-48) + "|" + (mono ? mono.join(",") : "color");
+        if (logoCache[key]) return logoCache[key];
+        if (!logoPending[key]) {
+          logoPending[key] = processLogo(url, mono)
+            .then(function (u) {
+              if (Object.keys(logoCache).length > 30) logoCache = {};
+              logoCache[key] = u;
+              delete logoPending[key];
+              renderLogos();
+            })
+            .catch(function () { delete logoPending[key]; });
         }
-
-        applyItemColor(byId("outContactLineKo"), "contact");
-        applyItemColor(byId("outContactLineBack"), "contact");
-
-        applyItemColor(byId("outAddressKo"), "address");
-        applyItemColor(byId("outAddressBack"), "address");
-
-        applyItemColor(byId("outResearchAreaKo"), "research");
-        applyItemColor(byId("outResearchAreaBack"), "research");
-      }
-
-      function renderResearchStyleControls() {
-        if (byId("researchFontSizeVal")) byId("researchFontSizeVal").textContent = state.researchFontSize + "px";
-        if (byId("researchMarginTopVal")) byId("researchMarginTopVal").textContent = state.researchMarginTop + "px";
-        if (byId("researchLineHeightVal")) byId("researchLineHeightVal").textContent = Number(state.researchLineHeight).toFixed(2);
-        if (byId("researchOffsetXVal")) byId("researchOffsetXVal").textContent = state.researchOffsetX + "px";
-        if (byId("researchOffsetYVal")) byId("researchOffsetYVal").textContent = state.researchOffsetY + "px";
-      }
-
-      function applyResearchStyleToEl(el, text) {
-        if (!el) return;
-        el.textContent = text || "";
-        el.style.fontFamily = state.researchFont && state.researchFont !== "inherit" ? state.researchFont : "";
-        el.style.fontSize = state.researchFontSize + "px";
-        el.style.marginTop = state.researchMarginTop + "px";
-        el.style.lineHeight = String(state.researchLineHeight);
-        el.style.textAlign = state.researchAlign || "left";
-        el.style.transform = "translate(" + state.researchOffsetX + "px, " + state.researchOffsetY + "px)";
-        applyItemColor(el, "research");
-      }
-
-      function getSubLabelClass() {
-        var fontCls = state.logoSubFont && state.logoSubFont !== "inherit" ? " subfont-" + state.logoSubFont : "";
-        var colorCls = state.itemColors.logoSub ? "" : (" subcolor-" + (state.logoSubColor || "auto"));
-        var alignCls = state.logoSubAlign === "center" ? " subalign-center" : (state.logoSubAlign === "left" ? " subalign-left" : "");
-        return "top-left-en" + fontCls + colorCls + alignCls;
-      }
-
-      function getSubLabelStyle() {
-        var styles = [];
-        var gapPx = Number(state.logoSubGap !== undefined ? state.logoSubGap : 5);
-        styles.push("margin-top:" + gapPx + "px;");
-        if (state.logoSubAlign !== "center" && state.logoSubAlign !== "left") {
-          styles.push("margin-left:" + Number(state.logoSubOffset || 0) + "px;");
-        }
-        if (state.itemColors.logoSub) {
-          styles.push("color:" + state.itemColors.logoSub + ";");
-        }
-        return styles.length ? ' style="' + styles.join("") + '"' : "";
+        return "";
       }
 
       function renderLogos() {
         if (byId("logoScaleVal")) byId("logoScaleVal").textContent = state.logoScale + "%";
-        if (byId("logoSubGapVal")) byId("logoSubGapVal").textContent = state.logoSubGap + "px";
-        if (byId("logoSubOffsetVal")) byId("logoSubOffsetVal").textContent = state.logoSubOffset + "px";
         var miniLogo = byId("logoMiniPreview");
         if (miniLogo) {
           if (state.customLogoUrl) {
@@ -2245,73 +2529,72 @@
         }
 
         var scale = state.logoScale / 100;
-        var imgHeightPx = Math.round(24 * scale);
-        var brandFontPx = Math.round(14 * scale);
         var titleKo = state.collegeKo || "명지대학교";
         var isJa = state.backLang === "ja";
-        var subCls = getSubLabelClass();
-        var subStyle = getSubLabelStyle();
+
+        var enFront, enBack;
+        var customEn = (state.logoEnText || "").trim();
+        if (customEn) {
+          enFront = enBack = customEn;
+        } else {
+          enFront = "MYONGJI UNIVERSITY";
+          enBack = isJa ? (state.customLogoUrl ? "MYONGJI UNIVERSITY · 明知大学" : "MYONGJI UNIVERSITY · SEOUL") : "MYONGJI UNIVERSITY";
+        }
+        var enStyle = "font-size:" + state.logoEnSize + "px;";
+        if (TR_FONTS[state.logoEnFont]) enStyle += "font-family:" + TR_FONTS[state.logoEnFont].replace(/"/g, "'") + ";";
+        if (state.logoEnColor === "text") enStyle += "color:inherit;";
+        else if (state.logoEnColor === "accent") enStyle += "color:var(--card-role-default);";
+        else if (state.logoEnColor === "custom") enStyle += "color:" + state.logoEnCustomColor + ";";
+        var enCls = "top-left-en" + (state.logoEnUpper ? " upper" : "");
+        function enLine(txt) {
+          if (!state.logoEnShow) return "";
+          return '<div class="' + enCls + '" style="' + enStyle + '">' + escapeHtml(txt) + "</div>";
+        }
 
         var frontHtml = "";
         var backHtml = "";
 
         if (state.customLogoUrl) {
-          frontHtml =
-            '<img src="' + state.customLogoUrl + '" alt="명지대학교 로고" style="height:' + imgHeightPx + 'px;" />' +
-            '<div class="' + subCls + '"' + subStyle + '>MYONGJI UNIVERSITY</div>';
-          backHtml =
-            '<img src="' + state.customLogoUrl + '" alt="명지대학교 로고" style="height:' + imgHeightPx + 'px;" />' +
-            '<div class="' + subCls + '"' + subStyle + '>' + (isJa ? "MYONGJI UNIVERSITY · 明知大学" : "MYONGJI UNIVERSITY") + "</div>";
+          var plate = state.logoStyle === "plate";
+          var src = plate ? state.customLogoUrl : getLogoUrl();
+          var sizeCss = "max-height:" + (34 * scale).toFixed(1) + "px;max-width:" + Math.round(220 * scale) + "px;";
+          var imgTag = src
+            ? '<img src="' + src + '" alt="명지대학교 로고"' + (plate ? ' class="logo-plate"' : "") +
+              ' style="' + sizeCss + "opacity:" + (state.logoOpacity / 100) + ';" />'
+            : '<div style="height:' + (34 * scale).toFixed(1) + 'px;"></div>';
+          frontHtml = imgTag + enLine(enFront);
+          backHtml = imgTag + enLine(enBack);
         } else {
-          frontHtml =
-            '<div class="head-brand-ko" style="font-size:' + brandFontPx + 'px;">' + titleKo + "</div>" +
-            '<div class="' + subCls + '"' + subStyle + '>MYONGJI UNIVERSITY</div>';
-          backHtml =
-            '<div class="head-brand-ko" style="font-size:' + brandFontPx + 'px;">' + (isJa ? "明知大学" : titleKo) + "</div>" +
-            '<div class="' + subCls + '"' + subStyle + '>' + (isJa ? "MYONGJI UNIVERSITY · SEOUL" : "MYONGJI UNIVERSITY") + "</div>";
+          var brandStyle = ' style="font-size:' + (13.5 * scale).toFixed(2) + 'px;"';
+          frontHtml = '<div class="head-brand-ko"' + brandStyle + ">" + escapeHtml(titleKo) + "</div>" + enLine(enFront);
+          backHtml = '<div class="head-brand-ko"' + brandStyle + ">" + (isJa ? "明知大学" : escapeHtml(titleKo)) + "</div>" + enLine(enBack);
         }
 
         if (byId("frontLogoWrap")) byId("frontLogoWrap").innerHTML = frontHtml;
         if (byId("backLogoWrap")) byId("backLogoWrap").innerHTML = backHtml;
-        renderItemColors();
+        if (byId("logoOpacityVal")) byId("logoOpacityVal").textContent = state.logoOpacity + "%";
+        if (byId("logoEnSizeVal")) byId("logoEnSizeVal").textContent = state.logoEnSize + "px";
+        if (byId("logoEnCustomColor")) byId("logoEnCustomColor").style.opacity = state.logoEnColor === "custom" ? "1" : "0.4";
       }
 
-      // 사진1, 사진2 동일 크기 계산
-      function getPhotoBoxSize(ratio, photoScalePct, countOnSide) {
-        var s = (photoScalePct || 135) / 100;
-        var baseW = 54;
-        var baseH = 54;
-        if (countOnSide >= 2) {
-          baseW = 48;
-          baseH = 48;
-        }
-        if (ratio === "ratio-34") {
-          baseW = Math.round(baseW * 0.85);
-          baseH = Math.round(baseW * 1.33);
-        } else if (ratio === "ratio-169") {
-          baseW = Math.round(baseW * 1.25);
-          baseH = Math.round(baseW * 0.65);
-        }
-        return {
-          w: Math.round(baseW * s),
-          h: Math.round(baseH * s)
-        };
-      }
-
-      function buildSideVisualHtml(sidePhotos, showQrOnSide, encodedUrl, shortLabel, canvasId) {
-        // QR은 최소 62px 이상으로 넉넉하게 유지하고 슬라이더로 키울 수 있게 설정
-        var qrPx = Math.round(62 * ((state.qrSizeScale || 105) / 100));
+      function buildSideVisualHtml(sidePhotos, encodedUrl, shortLabel, canvasId) {
         var photosHtml = "";
+        var tone = themeTone();
+        var blend = state.photoBlend;
+        var isFade = blend === "fade" || blend === "tonefade";
+        var isTone = blend === "tone" || blend === "tonefade";
+        var fadePct = Math.round(6 + state.blendStrength * 0.16);
+        var blendCls = blend === "original" ? "blend-original" : (isFade ? "blend-fade" : "blend-natural");
         if (sidePhotos.length > 0) {
           photosHtml += '<div class="compact-photos-wrap count-' + sidePhotos.length + '">';
           for (var pIdx = 0; pIdx < sidePhotos.length; pIdx++) {
             var p = sidePhotos[pIdx];
             var sc = p.zoom / 100;
-            // 여러 사진일 때도 동일한 크기 보장
-            var boxSz = getPhotoBoxSize(p.ratio, state.photoSizeScale, sidePhotos.length);
-            photosHtml += '<div class="compact-photo ' + p.ratio + '" style="width:' + boxSz.w + 'px;height:' + boxSz.h + 'px;">';
+            photosHtml += '<div class="compact-photo ' + p.ratio + ' ' + blendCls + '"' +
+              (isFade ? ' data-fade="' + fadePct + '" style="' + fadeMaskCss(fadePct) + '"' : "") + ">";
             if (p.url) {
-              photosHtml += '<img src="' + p.url + '" alt="' + p.label + '" style="object-fit:' + p.fit +
+              var src = isTone ? getTonedUrl(p) : p.url;
+              photosHtml += '<img src="' + src + '" alt="' + p.label + '" style="object-fit:' + p.fit +
                 ";object-position:50% " + p.posY + "%;transform:scale(" + sc + ');" />';
             } else {
               photosHtml += '<div class="compact-photo-ph" style="transform:scale(' + sc + ');">' + p.label + "</div>";
@@ -2322,27 +2605,25 @@
         }
 
         var qrHtml = "";
-        if (showQrOnSide) {
+        if (state.showQr) {
+          var qs = state.qrStyle;
+          var boxStyle = qs === "plate" ? ' style="background:' + tone.plate + ';"' : "";
+          var capStyle = qs === "plate" ? ' style="color:' + tone.plateFg + ';opacity:0.75;"' :
+            (qs === "classic" ? ' style="color:#57534E;"' : "");
           qrHtml =
-            '<div class="qr-box" title="' + encodedUrl.replace(/"/g, "&quot;") + '">' +
-              '<canvas id="' + canvasId + '" class="qr-canvas" width="240" height="240" style="width:' + qrPx + 'px;height:' + qrPx + 'px;"></canvas>' +
-              '<div class="qr-caption" style="max-width:' + (qrPx + 8) + 'px;">' + (shortLabel || "URL QR") + "</div>" +
+            '<div class="qr-box qr-' + qs + '"' + boxStyle + ' title="' + encodedUrl.replace(/"/g, "&quot;") + '">' +
+              '<canvas id="' + canvasId + '" class="qr-canvas" width="168" height="168"></canvas>' +
+              '<div class="qr-caption"' + capStyle + ">" + (shortLabel || "URL QR") + "</div>" +
             "</div>";
         }
 
-        // 왼쪽: 사진 영역 / 오른쪽: QR 영역 (맨 오른쪽으로 밀림)
-        return photosHtml + qrHtml;
+        return qrHtml + photosHtml;
       }
 
       function renderVisuals() {
-        if (byId("qrSizeScaleVal")) byId("qrSizeScaleVal").textContent = state.qrSizeScale + "%";
-        if (byId("photoSizeScaleVal")) byId("photoSizeScaleVal").textContent = state.photoSizeScale + "%";
-
         var encodedUrl = normalizeQrUrl(state.qrUrl);
         if (byId("qrNormalizedPreview")) {
-          byId("qrNormalizedPreview").textContent = new TextEncoder().encode(encodedUrl).length > 134
-            ? "주소가 너무 길어 QR을 만들 수 없습니다. 134바이트 이하의 짧은 주소를 입력해 주세요."
-            : "QR 인코딩 주소: " + encodedUrl;
+          byId("qrNormalizedPreview").textContent = "QR 인코딩 주소: " + encodedUrl;
         }
 
         var frontPhotos = [];
@@ -2355,33 +2636,76 @@
         var shortLabel = encodedUrl.replace(/^https?:\/\//i, "").replace(/\/$/, "");
 
         if (byId("frontVisualCol")) {
-          byId("frontVisualCol").innerHTML = buildSideVisualHtml(frontPhotos, state.showQrFront, encodedUrl, shortLabel, "qrCanvasFront");
+          byId("frontVisualCol").innerHTML = buildSideVisualHtml(frontPhotos, encodedUrl, shortLabel, "qrCanvasFront");
         }
         if (byId("backVisualCol")) {
-          byId("backVisualCol").innerHTML = buildSideVisualHtml(backPhotos, state.showQrBack, encodedUrl, shortLabel, "qrCanvasBack");
+          byId("backVisualCol").innerHTML = buildSideVisualHtml(backPhotos, encodedUrl, shortLabel, "qrCanvasBack");
         }
 
-        if (state.showQrFront) {
+        if (state.showQr) {
           var qFront = byId("qrCanvasFront");
-          if (qFront && QRGenerator.drawToCanvas(qFront, encodedUrl, 3) === false) qFront.parentNode.remove();
-        }
-        if (state.showQrBack) {
           var qBack = byId("qrCanvasBack");
-          if (qBack && QRGenerator.drawToCanvas(qBack, encodedUrl, 3) === false) qBack.parentNode.remove();
+          var tn = themeTone();
+          var fg = state.qrStyle === "classic" ? "#18181B" : (state.qrStyle === "plate" ? tn.plateFg : tn.text);
+          var bg = state.qrStyle === "classic" ? "#FFFFFF" : null;
+          if (qFront) QRGenerator.drawToCanvas(qFront, encodedUrl, 2, fg, bg);
+          if (qBack) QRGenerator.drawToCanvas(qBack, encodedUrl, 2, fg, bg);
         }
       }
 
-      function renderTexts() {
-        renderResearchStyleControls();
+      function autoTopRight(lang) {
+        if (lang === "en") return [state.affilEn || "Myongji University"].filter(Boolean).join("\n");
+        if (lang === "ja") return [state.affilJa || "明知大学", state.specialtyJa].filter(Boolean).join("\n");
+        return [state.deptKo, state.specialtyKo].filter(Boolean).join("\n");
+      }
 
+      function fillTopRightDefaults() {
+        state.topRightKo = autoTopRight("ko");
+        state.topRightEn = autoTopRight("en");
+        state.topRightJa = autoTopRight("ja");
+        byId("topRightKo").value = state.topRightKo;
+        byId("topRightEn").value = state.topRightEn;
+        byId("topRightJa").value = state.topRightJa;
+      }
+
+      function topRightFor(lang) {
+        if (state.topRightMode !== "custom") return autoTopRight(lang);
+        var key = lang === "en" ? "topRightEn" : lang === "ja" ? "topRightJa" : "topRightKo";
+        return (state[key] || "").replace(/\s+$/, "");
+      }
+
+      function renderTopRight() {
+        var custom = state.topRightMode === "custom";
+        if (byId("topRightCustomBox")) byId("topRightCustomBox").style.display = custom ? "block" : "none";
+        if (byId("topRightSizeVal")) byId("topRightSizeVal").textContent = state.topRightSize + "px";
+
+        var backLang = state.topRightBackLang === "auto" ? (state.backLang === "ja" ? "ja" : "en") : state.topRightBackLang;
+        var pairs = [
+          ["outDeptKo", "outSpecialtyKo", state.topRightFrontLang, "#cardFront"],
+          ["outDeptBackTop", "outSpecialtyBackTop", backLang, "#cardBack"]
+        ];
+        pairs.forEach(function (pr) {
+          byId(pr[0]).textContent = topRightFor(pr[2]);
+          byId(pr[1]).textContent = "";
+          byId(pr[1]).style.display = "none";
+          var box = document.querySelector(pr[3] + " .top-right-sub");
+          if (box) {
+            box.style.fontFamily = TR_FONTS[state.topRightFont] || "";
+            box.style.fontSize = state.topRightSize + "px";
+            box.style.fontWeight = state.topRightWeight;
+            box.style.lineHeight = "1.35";
+            box.style.maxWidth = "250px";
+          }
+        });
+      }
+
+      function renderTexts() {
         var labTrim = (state.labName || "").trim();
         var showLabFront = !!(labTrim && (state.labDisplayMode === "front" || state.labDisplayMode === "both"));
         var showLabBack = !!(labTrim && (state.labDisplayMode === "back" || state.labDisplayMode === "both"));
 
         var roleKo = [state.positionKo, state.degreeKo].filter(Boolean).join(" · ") || "교수";
 
-        byId("outDeptKo").textContent = state.deptKo || "";
-        byId("outSpecialtyKo").textContent = state.specialtyKo || "";
         byId("outRoleLineKo").textContent = roleKo;
         byId("outNameKoSpaced").textContent = formatSpacedName(state.nameKo || "곽명지");
         byId("outNameEnSub").textContent = state.nameEn || "";
@@ -2389,13 +2713,6 @@
         var labElKo = byId("outLabLineKo");
         labElKo.textContent = showLabFront ? labTrim : "";
         labElKo.style.display = showLabFront ? "block" : "none";
-
-        // 연구 영역 (앞면 국문)
-        var resKoTrim = (state.researchAreaKo || "").trim();
-        var showResFront = !!(resKoTrim && (state.researchDisplayMode === "front" || state.researchDisplayMode === "both"));
-        var resElKo = byId("outResearchAreaKo");
-        resElKo.style.display = showResFront ? "block" : "none";
-        applyResearchStyleToEl(resElKo, showResFront ? resKoTrim : "");
 
         byId("outTelKo").textContent = state.tel || "-";
 
@@ -2413,11 +2730,7 @@
         labElBack.textContent = showLabBack ? labTrim : "";
         labElBack.style.display = showLabBack ? "block" : "none";
 
-        var resBackText = "";
         if (isJa) {
-          resBackText = (state.researchAreaJa || "").trim() || autoTranslateResearch(state.researchAreaKo, "ja");
-          byId("outDeptBackTop").textContent = "";
-          byId("outSpecialtyBackTop").textContent = state.specialtyJa || "";
           byId("outRoleLineBack").textContent = state.degreeJa || "文学博士 · 教授";
           byId("outNameBackMain").textContent = formatSpacedName(state.nameJa || "郭明智");
           byId("outNameBackMain").style.letterSpacing = "0.14em";
@@ -2425,10 +2738,7 @@
           byId("outAffilBack").textContent = state.affilJa || "";
           byId("outAddressBack").textContent = state.addressJa || "";
         } else {
-          resBackText = (state.researchAreaEn || "").trim() || autoTranslateResearch(state.researchAreaKo, "en");
           var roleEn = [state.positionEn, state.degreeEn].filter(Boolean).join(" · ") || "Professor";
-          byId("outDeptBackTop").textContent = "";
-          byId("outSpecialtyBackTop").textContent = state.specialtyKo || "";
           byId("outRoleLineBack").textContent = roleEn;
           byId("outNameBackMain").textContent = state.nameEn || "Name";
           byId("outNameBackMain").style.letterSpacing = "0.06em";
@@ -2437,27 +2747,17 @@
           byId("outAddressBack").textContent = state.addressEn || "";
         }
 
-        var showResBack = !!(resBackText && (state.researchDisplayMode === "back" || state.researchDisplayMode === "both"));
-        var resElBack = byId("outResearchAreaBack");
-        resElBack.style.display = showResBack ? "block" : "none";
-        applyResearchStyleToEl(resElBack, showResBack ? resBackText : "");
+        renderTopRight();
 
         byId("outTelBack").textContent = state.tel || "-";
         byId("outMobileBack").textContent = mobileTrim;
         byId("outMobileWrapBack").style.display = mobileTrim ? "inline" : "none";
         byId("outEmailBack").textContent = state.email || "-";
 
-        renderItemColors();
-
-        var activeResSig = state.researchDisplayMode !== "none"
-          ? (showResFront ? resKoTrim : (showResBack ? resBackText : ""))
-          : "";
-
         byId("emailSignaturePreview").innerHTML =
           '<div style="font-weight:700;color:#0B1F44;">' + state.nameKo + (state.degreeKo ? " (" + state.degreeKo + ")" : "") +
           ' <span style="font-weight:500;color:#475569;">| ' + state.nameEn + " · " + state.nameJa + "</span></div>" +
           (labTrim ? '<div style="color:#0F172A;font-weight:700;margin-top:2px;">' + labTrim + "</div>" : "") +
-          (activeResSig ? '<div style="color:#334155;font-size:11px;margin-top:2px;"><strong>연구 영역:</strong> ' + activeResSig + "</div>" : "") +
           '<div style="color:#9E3B2B;font-weight:600;margin-top:2px;">' + [state.positionKo, state.degreeKo].filter(Boolean).join(" · ") +
           (state.specialtyKo ? " · " + state.specialtyKo : "") + "</div>" +
           '<div style="color:#1E293B;margin-top:4px;">' + [state.collegeKo, state.deptKo].filter(Boolean).join(" ") + "</div>" +
@@ -2481,11 +2781,17 @@
         var cls = "biz-card theme-" + state.theme + " font-" + state.font + " ink-" + state.ink + " " + specClass;
         byId("cardFront").className = cls;
         byId("cardBack").className = cls;
-        applyCardBg();
 
-        renderItemColors();
-        renderTexts();
-
+        var sp = getSpec();
+        byId("cardFront").style.aspectRatio = sp.trim[0] + " / " + sp.trim[1];
+        byId("cardBack").style.aspectRatio = sp.trim[0] + " / " + sp.trim[1];
+        var ww = sp.trim[0] + sp.bleed * 2, wh = sp.trim[1] + sp.bleed * 2;
+        if (byId("specInfo")) {
+          byId("specInfo").innerHTML = "<strong>실제 재단 " + sp.trim[0] + " × " + sp.trim[1] + "mm</strong> · 인쇄소용 작업 파일 <strong>" +
+            ww + " × " + wh + "mm</strong> (사방 " + sp.bleed + "mm 여유) — 표준 PDF·PNG는 재단 크기, 인쇄소용 작업 PDF·PNG는 작업 파일 크기로 저장됩니다.";
+        }
+        if (byId("btnPdfBleed")) byId("btnPdfBleed").textContent = "인쇄소용 작업 PDF (" + ww + "×" + wh + "mm)";
+        if (byId("btnWorkPng")) byId("btnWorkPng").textContent = "인쇄소용 작업 PNG 앞·뒤 (" + ww + "×" + wh + "mm)";
         var dim = getSpecDims();
         byId("frontSpecBadge").textContent = dim.label;
         byId("backSpecBadge").textContent = dim.label;
@@ -2494,6 +2800,9 @@
         syncChipActive(".chip-btn[data-theme]", "data-theme", state.theme);
         syncChipActive(".chip-btn[data-font]", "data-font", state.font);
         syncChipActive(".chip-btn[data-ink]", "data-ink", state.ink);
+        syncChipActive(".chip-btn[data-qrstyle]", "data-qrstyle", state.qrStyle);
+        syncChipActive(".chip-btn[data-photoblend]", "data-photoblend", state.photoBlend);
+        if (byId("blendStrengthVal")) byId("blendStrengthVal").textContent = state.blendStrength + "%";
 
         var dual = state.viewMode === "dual";
         byId("viewDualBtn").className = "chip-btn" + (dual ? " active" : "");
@@ -2506,12 +2815,9 @@
       }
 
       var DPI = 600;
-      var BLEED_MM = 2;
 
-      function getSpecMm() {
-        var m = { "86x54": [86, 54], "90x50": [90, 50], "91x55": [91, 55], "175x100": [87.5, 50] };
-        return m[state.cardSpec] || m["86x54"];
-      }
+      function getSpecMm() { return getSpec().trim; }
+      function getBleedMm() { return getSpec().bleed; }
 
       function roundedPath(ctx, x, y, w, h, r) {
         ctx.beginPath();
@@ -2523,13 +2829,33 @@
         ctx.closePath();
       }
 
+      function drawPhotoLayer(c, l, x, y, w, hh, rad) {
+        var nw = l.img.naturalWidth, nh = l.img.naturalHeight;
+        c.save();
+        if (rad > 0) roundedPath(c, x, y, w, hh, rad);
+        else { c.beginPath(); c.rect(x, y, w, hh); }
+        c.clip();
+        var k = l.fit === "contain" ? Math.min(w / nw, hh / nh) : Math.max(w / nw, hh / nh);
+        var dw = nw * k, dh = nh * k;
+        var dx = x + (w - dw) * parseFloat(l.pos[0]) / 100;
+        var dy = y + (hh - dh) * parseFloat(l.pos[1]) / 100;
+        c.translate(x + w / 2, y + hh / 2);
+        c.scale(l.zoom, l.zoom);
+        c.translate(-(x + w / 2), -(y + hh / 2));
+        c.drawImage(l.img, dx, dy, dw, dh);
+        c.restore();
+      }
+
       async function renderCard(side, bleed) {
         if (!window.html2canvas) throw new Error("출력 도구를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.");
+        var pend = Object.keys(tonePending).map(function (k) { return tonePending[k]; });
+        Object.keys(logoPending).forEach(function (k) { pend.push(logoPending[k]); });
+        if (pend.length) await Promise.all(pend);
         var mm = getSpecMm();
         var CARD_W = byId("cardFront").offsetWidth || byId("cardBack").offsetWidth || 420;
         var pxPerMm = CARD_W / mm[0];
         var h = CARD_W * mm[1] / mm[0];
-        var pad = bleed ? BLEED_MM * pxPerMm : 0;
+        var pad = bleed ? getBleedMm() * pxPerMm : 0;
         var scale = (mm[0] / 25.4 * DPI) / CARD_W;
 
         var source = byId(side === "front" ? "cardFront" : "cardBack");
@@ -2561,13 +2887,19 @@
             var r = el.getBoundingClientRect();
             var st = getComputedStyle(im);
             var m = st.transform !== "none" ? new DOMMatrix(st.transform) : new DOMMatrix();
+            var pst = photo ? getComputedStyle(photo) : null;
             var layer = { img: im, photo: !!photo, x: r.left - base.left, y: r.top - base.top, w: r.width, h: r.height,
-              fit: st.objectFit, pos: st.objectPosition.split(" "), zoom: photo ? m.a : 1 };
+              fit: st.objectFit, pos: st.objectPosition.split(" "), zoom: photo ? m.a : 1,
+              border: pst ? (parseFloat(pst.borderTopWidth) || 0) : 0,
+              radius: pst ? (parseFloat(pst.borderTopLeftRadius) || 0) : 0,
+              fade: photo ? (parseFloat(photo.getAttribute("data-fade")) || 0) : 0,
+              plate: !photo && im.classList.contains("logo-plate"),
+              opacity: parseFloat(st.opacity) || 1 };
             im.style.visibility = "hidden";
             return layer;
           });
 
-          card.querySelectorAll(".name-ko-spaced, .name-sub-en, .name-lab-line, .research-area-line, .en-card-affil, .footer-line, .footer-addr").forEach(function (el) {
+          card.querySelectorAll(".name-ko-spaced, .name-sub-en, .name-lab-line, .en-card-affil, .footer-line, .footer-addr").forEach(function (el) {
             el.style.overflow = "visible";
             if (el.classList.contains("en-card-affil")) el.style.display = "block";
           });
@@ -2609,23 +2941,43 @@
           layers.forEach(function (l) {
             var nw = l.img.naturalWidth, nh = l.img.naturalHeight;
             if (!nw || !nh) return;
-            var border = l.photo ? 1.5 : 0;
+            var border = l.photo ? l.border : 0;
             var x = l.x + border, y = l.y + border, w = l.w - border * 2, hh = l.h - border * 2;
             ctx.save();
             if (l.photo) {
-              roundedPath(ctx, x, y, w, hh, 8 - border);
-              ctx.clip();
-              var k = l.fit === "contain" ? Math.min(w / nw, hh / nh) : Math.max(w / nw, hh / nh);
-              var dw = nw * k, dh = nh * k;
-              var dx = x + (w - dw) * parseFloat(l.pos[0]) / 100;
-              var dy = y + (hh - dh) * parseFloat(l.pos[1]) / 100;
-              ctx.translate(x + w / 2, y + hh / 2);
-              ctx.scale(l.zoom, l.zoom);
-              ctx.translate(-(x + w / 2), -(y + hh / 2));
-              ctx.drawImage(l.img, dx, dy, dw, dh);
+              if (l.fade) {
+                var ow = Math.max(1, Math.round(w * scale)), oh = Math.max(1, Math.round(hh * scale));
+                var off = document.createElement("canvas");
+                off.width = ow;
+                off.height = oh;
+                var o = off.getContext("2d");
+                o.scale(ow / w, oh / hh);
+                drawPhotoLayer(o, l, 0, 0, w, hh, 0);
+                o.setTransform(1, 0, 0, 1, 0, 0);
+                o.globalCompositeOperation = "destination-in";
+                var f = l.fade / 100;
+                [[ow, 0], [0, oh]].forEach(function (d) {
+                  var g = o.createLinearGradient(0, 0, d[0], d[1]);
+                  g.addColorStop(0, "rgba(0,0,0,0)");
+                  g.addColorStop(f, "rgba(0,0,0,1)");
+                  g.addColorStop(1 - f, "rgba(0,0,0,1)");
+                  g.addColorStop(1, "rgba(0,0,0,0)");
+                  o.fillStyle = g;
+                  o.fillRect(0, 0, ow, oh);
+                });
+                ctx.drawImage(off, x, y, w, hh);
+              } else {
+                drawPhotoLayer(ctx, l, x, y, w, hh, Math.max(0, l.radius - border));
+              }
             } else {
-              // 로고는 미리보기와 똑같이 원본 색 그대로 그린다
               var ix = x, iy = y, iw = w, ih = hh;
+              ctx.globalAlpha = l.opacity;
+              if (l.plate) {
+                ctx.fillStyle = "rgba(255,255,255,0.95)";
+                roundedPath(ctx, x, y, w, hh, 6);
+                ctx.fill();
+                ix += 7; iy += 3; iw -= 14; ih -= 6;
+              }
               var r = Math.min(iw / nw, ih / nh);
               ctx.drawImage(l.img, ix + (iw - nw * r) / 2, iy + (ih - nh * r) / 2, nw * r, nh * r);
             }
@@ -2655,7 +3007,18 @@
         }, "image/png");
       }
 
-      function fileBase() { return (state.nameKo || "명함") + "_" + state.cardSpec; }
+      function fileBase() { return (state.nameKo || "명함") + "_" + getSpec().short; }
+
+      function exportWorkPng() {
+        runExport(async function () {
+          var sp = getSpec();
+          var tag = "_인쇄소용_작업" + (sp.trim[0] + sp.bleed * 2) + "x" + (sp.trim[1] + sp.bleed * 2) + "mm";
+          var f = await renderCard("front", true);
+          saveCanvas(f, fileBase() + tag + "_앞면.png");
+          var b = await renderCard("back", true);
+          setTimeout(function () { saveCanvas(b, fileBase() + tag + "_뒷면.png"); }, 400);
+        });
+      }
 
       async function runExport(job) {
         toast("출력 파일을 만드는 중입니다...");
@@ -2689,58 +3052,27 @@
       function exportPdf(bleed) {
         runExport(async function () {
           if (!window.jspdf) throw new Error("PDF 도구를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.");
-          var mm = getSpecMm(), add = bleed ? BLEED_MM * 2 : 0;
+          var mm = getSpecMm(), add = bleed ? getBleedMm() * 2 : 0;
           var w = mm[0] + add, h = mm[1] + add;
           var pdf = new window.jspdf.jsPDF({ orientation: "landscape", unit: "mm", format: [w, h] });
           var front = await renderCard("front", bleed), back = await renderCard("back", bleed);
           pdf.addImage(front.toDataURL("image/png"), "PNG", 0, 0, w, h, undefined, "FAST");
           pdf.addPage([w, h], "landscape");
           pdf.addImage(back.toDataURL("image/png"), "PNG", 0, 0, w, h, undefined, "FAST");
-          saveBlob(pdf.output("blob"), fileBase() + (bleed ? "_인쇄소용_도련" : "_표준") + ".pdf");
+          saveBlob(pdf.output("blob"), fileBase() + (bleed ? "_인쇄소용_작업" + w + "x" + h + "mm" : "_재단" + mm[0] + "x" + mm[1] + "mm") + ".pdf");
         });
       }
 
       function syncInputs() {
-        var ids = [
-          "nameKo", "degreeKo", "nameEn", "degreeEn", "nameJa", "degreeJa",
-          "positionKo", "specialtyKo", "positionEn", "specialtyJa",
-          "labName", "labDisplayMode",
-          "researchDisplayMode", "researchAutoTranslate", "researchAreaKo", "researchAreaEn", "researchAreaJa",
-          "researchFont", "researchAlign", "researchFontSize", "researchMarginTop", "researchLineHeight", "researchOffsetX", "researchOffsetY",
-          "collegeKo", "deptKo", "affilEn", "affilJa", "addressKo", "addressEn", "addressJa",
-          "tel", "mobile", "email",
-          "logoScale", "logoSubGap", "logoSubOffset", "logoSubFontSelect", "logoSubColorSelect", "logoSubAlignSelect",
-          "qrSizeScale", "photoSizeScale", "qrUrlInput"
-        ];
+        var ids = ["nameKo", "degreeKo", "nameEn", "degreeEn", "nameJa", "degreeJa", "positionKo", "specialtyKo", "positionEn", "specialtyJa", "labName", "labDisplayMode", "collegeKo", "deptKo", "affilEn", "affilJa", "addressKo", "addressEn", "addressJa", "tel", "mobile", "email", "logoScale", "qrUrlInput", "topRightMode", "topRightKo", "topRightEn", "topRightJa", "topRightFrontLang", "topRightBackLang", "topRightFont", "topRightSize", "topRightWeight", "blendStrength", "logoStyle", "logoOpacity", "logoEnText", "logoEnFont", "logoEnSize", "logoEnColor", "logoEnCustomColor"];
         for (var i = 0; i < ids.length; i++) {
-          var id = ids[i];
-          if (!byId(id)) continue;
-          if (id === "qrUrlInput") byId(id).value = state.qrUrl;
-          else if (id === "logoSubFontSelect") byId(id).value = state.logoSubFont;
-          else if (id === "logoSubColorSelect") byId(id).value = state.logoSubColor;
-          else if (id === "logoSubAlignSelect") byId(id).value = state.logoSubAlign;
-          else byId(id).value = state[id];
-        }
-
-        var colorKeys = ["name", "roleLab", "topSub", "logoSub", "contact", "address", "research"];
-        var defaultPickers = {
-          name: "#0B1F44",
-          roleLab: "#9E3B2B",
-          topSub: "#1546A0",
-          logoSub: "#1546A0",
-          contact: "#1E293B",
-          address: "#475569",
-          research: "#334155"
-        };
-        for (var c = 0; c < colorKeys.length; c++) {
-          var k = colorKeys[c];
-          var picker = byId("color_" + k);
-          if (picker) {
-            picker.value = state.itemColors[k] || defaultPickers[k];
+          if (byId(ids[i])) {
+            byId(ids[i]).value = ids[i] === "qrUrlInput" ? state.qrUrl : state[ids[i]];
           }
         }
-        if (byId("showQrFrontCheck")) byId("showQrFrontCheck").checked = state.showQrFront;
-        if (byId("showQrBackCheck")) byId("showQrBackCheck").checked = state.showQrBack;
+        if (byId("showQrCheck")) byId("showQrCheck").checked = state.showQr;
+        if (byId("logoEnShow")) byId("logoEnShow").checked = state.logoEnShow;
+        if (byId("logoEnUpper")) byId("logoEnUpper").checked = state.logoEnUpper;
         if (byId("cardSpecSelect")) byId("cardSpecSelect").value = state.cardSpec;
         syncPhotoInputsFromState();
       }
@@ -2764,195 +3096,60 @@
           })(textIds[i]);
         }
 
-        // 연구 영역 이벤트 바인딩
-        byId("researchDisplayMode").addEventListener("change", function (e) {
-          state.researchDisplayMode = e.target.value;
-          if (state.researchDisplayMode !== "none") {
-            syncTranslatedResearchFields(false);
-          }
-          renderTexts();
-        });
-
-        byId("researchAutoTranslate").addEventListener("change", function (e) {
-          state.researchAutoTranslate = e.target.value;
-          if (state.researchAutoTranslate === "auto") {
-            syncTranslatedResearchFields(true);
-            toast("국문 연구 영역을 영문·일어로 자동 번역했습니다.");
-          }
-          renderTexts();
-        });
-
-        byId("researchAreaKo").addEventListener("input", function (e) {
-          state.researchAreaKo = e.target.value;
-          syncTranslatedResearchFields(false);
-          renderTexts();
-        });
-
-        byId("researchAreaEn").addEventListener("input", function (e) {
-          state.researchAreaEn = e.target.value;
-          renderTexts();
-        });
-
-        byId("researchAreaJa").addEventListener("input", function (e) {
-          state.researchAreaJa = e.target.value;
-          renderTexts();
-        });
-
-        byId("btnSampleResearch").addEventListener("click", function () {
-          state.researchAreaKo = SAMPLE_RESEARCH_KO;
-          if (state.researchDisplayMode === "none") {
-            state.researchDisplayMode = "both";
-            byId("researchDisplayMode").value = "both";
-          }
-          byId("researchAreaKo").value = state.researchAreaKo;
-          syncTranslatedResearchFields(true);
-          renderTexts();
-          toast("연구 영역 샘플 및 한·영·일 번역을 적용했습니다.");
-        });
-
-        byId("researchFont").addEventListener("change", function (e) {
-          state.researchFont = e.target.value;
-          renderTexts();
-        });
-
-        byId("researchAlign").addEventListener("change", function (e) {
-          state.researchAlign = e.target.value;
-          renderTexts();
-        });
-
-        byId("researchFontSize").addEventListener("input", function (e) {
-          state.researchFontSize = Number(e.target.value);
-          renderTexts();
-        });
-
-        byId("researchMarginTop").addEventListener("input", function (e) {
-          state.researchMarginTop = Number(e.target.value);
-          renderTexts();
-        });
-
-        byId("researchLineHeight").addEventListener("input", function (e) {
-          state.researchLineHeight = Number(e.target.value);
-          renderTexts();
-        });
-
-        byId("researchOffsetX").addEventListener("input", function (e) {
-          state.researchOffsetX = Number(e.target.value);
-          renderTexts();
-        });
-
-        byId("researchOffsetY").addEventListener("input", function (e) {
-          state.researchOffsetY = Number(e.target.value);
-          renderTexts();
-        });
-
-        byId("btnResetResearchStyle").addEventListener("click", function () {
-          state.researchFont = "inherit";
-          state.researchAlign = "left";
-          state.researchFontSize = 9.5;
-          state.researchMarginTop = 4;
-          state.researchLineHeight = 1.30;
-          state.researchOffsetX = 0;
-          state.researchOffsetY = 0;
-          state.itemColors.research = "";
-          syncInputs();
-          renderTexts();
-          toast("연구 영역 스타일을 초기화했습니다.");
-        });
-
-        var colorKeys = ["name", "roleLab", "topSub", "logoSub", "contact", "address", "research"];
-        for (var c = 0; c < colorKeys.length; c++) {
-          (function (key) {
-            var picker = byId("color_" + key);
-            if (picker) {
-              picker.addEventListener("input", function (e) {
-                state.itemColors[key] = e.target.value;
-                renderLogos();
-                renderItemColors();
-              });
-            }
-          })(colorKeys[c]);
-        }
-
-        var clearBtns = document.querySelectorAll("[data-clear-color]");
-        for (var cb = 0; cb < clearBtns.length; cb++) {
-          clearBtns[cb].addEventListener("click", function () {
-            var k = this.getAttribute("data-clear-color");
-            state.itemColors[k] = "";
-            renderLogos();
-            renderItemColors();
-            toast("해당 항목 색상을 자동(테마/전체색)으로 되돌렸습니다.");
+        ["topRightKo", "topRightEn", "topRightJa"].forEach(function (key) {
+          byId(key).addEventListener("input", function (e) {
+            state[key] = e.target.value;
+            renderTexts();
           });
-        }
+        });
 
-        byId("btnResetItemColors").addEventListener("click", function () {
-          state.itemColors = {
-            name: "",
-            roleLab: "",
-            topSub: "",
-            logoSub: "",
-            contact: "",
-            address: "",
-            research: ""
-          };
-          renderLogos();
-          renderItemColors();
-          toast("항목별 개별 색상을 모두 해제했습니다.");
+        ["topRightMode", "topRightFrontLang", "topRightBackLang", "topRightFont", "topRightWeight"].forEach(function (key) {
+          byId(key).addEventListener("change", function (e) {
+            state[key] = e.target.value;
+            if (key === "topRightMode" && state.topRightMode === "custom" &&
+                !state.topRightKo && !state.topRightEn && !state.topRightJa) {
+              fillTopRightDefaults();
+            }
+            renderTexts();
+          });
+        });
+
+        byId("topRightSize").addEventListener("input", function (e) {
+          state.topRightSize = Number(e.target.value);
+          renderTexts();
+        });
+
+        byId("btnTopRightFill").addEventListener("click", function () {
+          fillTopRightDefaults();
+          renderTexts();
+          toast("현재 학과·전공 정보로 문구를 채웠습니다.");
+        });
+
+        document.querySelectorAll(".chip-btn[data-qrstyle]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            state.qrStyle = this.getAttribute("data-qrstyle");
+            renderVisuals();
+            renderView();
+          });
+        });
+
+        document.querySelectorAll(".chip-btn[data-photoblend]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            state.photoBlend = this.getAttribute("data-photoblend");
+            renderVisuals();
+            renderView();
+          });
+        });
+
+        byId("blendStrength").addEventListener("input", function (e) {
+          state.blendStrength = Number(e.target.value);
+          renderVisuals();
+          renderView();
         });
 
         byId("labDisplayMode").addEventListener("change", function (e) {
           state.labDisplayMode = e.target.value;
           renderTexts();
-        });
-
-        byId("logoSubGap").addEventListener("input", function (e) {
-          state.logoSubGap = Number(e.target.value);
-          renderLogos();
-        });
-
-        byId("logoSubOffset").addEventListener("input", function (e) {
-          state.logoSubOffset = Number(e.target.value);
-          if (state.logoSubAlign !== "offset") {
-            state.logoSubAlign = "offset";
-            byId("logoSubAlignSelect").value = "offset";
-          }
-          renderLogos();
-        });
-
-        byId("logoSubFontSelect").addEventListener("change", function (e) {
-          state.logoSubFont = e.target.value;
-          renderLogos();
-        });
-
-        byId("logoSubColorSelect").addEventListener("change", function (e) {
-          state.itemColors.logoSub = "";
-          state.logoSubColor = e.target.value;
-          renderLogos();
-        });
-
-        byId("logoSubAlignSelect").addEventListener("change", function (e) {
-          state.logoSubAlign = e.target.value;
-          renderLogos();
-        });
-
-        byId("btnCenterLogoSub").addEventListener("click", function () {
-          state.logoSubAlign = "center";
-          state.logoSubOffset = 42;
-          state.logoSubGap = 5;
-          byId("logoSubAlignSelect").value = "center";
-          byId("logoSubOffset").value = 42;
-          byId("logoSubGap").value = 5;
-          renderLogos();
-          toast("로고 아래 영문명을 가운데 정렬 및 기본 여백으로 맞췄습니다.");
-        });
-
-        byId("qrSizeScale").addEventListener("input", function (e) {
-          state.qrSizeScale = Number(e.target.value);
-          renderVisuals();
-        });
-
-        byId("photoSizeScale").addEventListener("input", function (e) {
-          state.photoSizeScale = Number(e.target.value);
-          renderVisuals();
         });
 
         byId("qrUrlInput").addEventListener("input", function (e) {
@@ -3012,14 +3209,10 @@
         byId("btnExportBothPng").addEventListener("click", exportBothPng);
         byId("btnPdf").addEventListener("click", function () { exportPdf(false); });
         byId("btnPdfBleed").addEventListener("click", function () { exportPdf(true); });
+        byId("btnWorkPng").addEventListener("click", exportWorkPng);
 
-        byId("showQrFrontCheck").addEventListener("change", function (e) {
-          state.showQrFront = e.target.checked;
-          renderVisuals();
-        });
-
-        byId("showQrBackCheck").addEventListener("change", function (e) {
-          state.showQrBack = e.target.checked;
+        byId("showQrCheck").addEventListener("change", function (e) {
+          state.showQr = e.target.checked;
           renderVisuals();
         });
 
@@ -3029,25 +3222,60 @@
           readImageFile(f, function (url) {
             state.customLogoUrl = url;
             renderLogos();
-            detectLogoBg(url, function (bg) {
-              state.logoBg = bg;
-              if (bg && byId("logoMatchBg").checked && !/^(2|4|9)$/.test(state.theme)) state.theme = "2";
-              renderView();
-            });
             toast("로고 (" + f.name + ")를 적용했습니다.");
           });
           e.target.value = "";
         });
 
-        byId("logoMatchBg").addEventListener("change", applyCardBg);
-
         byId("btnClearCustomLogo").addEventListener("click", function () {
-          state.logoBg = "";
-          applyCardBg();
           state.customLogoUrl = "";
           byId("logoFileInput").value = "";
           renderLogos();
           toast("텍스트 로고로 되돌렸습니다.");
+        });
+
+        byId("logoStyle").addEventListener("change", function (e) {
+          state.logoStyle = e.target.value;
+          renderLogos();
+        });
+
+        byId("logoOpacity").addEventListener("input", function (e) {
+          state.logoOpacity = Number(e.target.value);
+          renderLogos();
+        });
+
+        byId("logoEnText").addEventListener("input", function (e) {
+          state.logoEnText = e.target.value;
+          renderLogos();
+        });
+
+        ["logoEnFont", "logoEnColor"].forEach(function (key) {
+          byId(key).addEventListener("change", function (e) {
+            state[key] = e.target.value;
+            renderLogos();
+          });
+        });
+
+        byId("logoEnCustomColor").addEventListener("input", function (e) {
+          state.logoEnCustomColor = e.target.value;
+          state.logoEnColor = "custom";
+          byId("logoEnColor").value = "custom";
+          renderLogos();
+        });
+
+        byId("logoEnSize").addEventListener("input", function (e) {
+          state.logoEnSize = Number(e.target.value);
+          renderLogos();
+        });
+
+        byId("logoEnShow").addEventListener("change", function (e) {
+          state.logoEnShow = e.target.checked;
+          renderLogos();
+        });
+
+        byId("logoEnUpper").addEventListener("change", function (e) {
+          state.logoEnUpper = e.target.checked;
+          renderLogos();
         });
 
         byId("logoScale").addEventListener("input", function (e) {
@@ -3060,6 +3288,8 @@
           tBtns[t].addEventListener("click", function () {
             state.theme = this.getAttribute("data-theme");
             renderView();
+            renderVisuals();
+            renderLogos();
           });
         }
 
@@ -3118,6 +3348,10 @@
           state.mobile = "010-3000-0564";
           state.email = "kwakmyongji@mju.ac.kr";
           state.qrUrl = "https://www.mju.ac.kr";
+          state.topRightMode = "auto";
+          state.topRightKo = "";
+          state.topRightEn = "";
+          state.topRightJa = "";
           syncInputs();
           renderAll();
           toast("인문대학 샘플을 적용했습니다.");
@@ -3147,6 +3381,10 @@
           state.mobile = "010-2026-6142";
           state.email = "sjhan@mju.ac.kr";
           state.qrUrl = "https://www.mju.ac.kr";
+          state.topRightMode = "auto";
+          state.topRightKo = "";
+          state.topRightEn = "";
+          state.topRightJa = "";
           syncInputs();
           renderAll();
           toast("자연과학대학 샘플을 적용했습니다.");
@@ -3165,18 +3403,6 @@
           state.specialtyJa = "日本近現代文学・比較文学";
           state.labName = "";
           state.labDisplayMode = "none";
-          state.researchDisplayMode = "none";
-          state.researchAutoTranslate = "auto";
-          state.researchAreaKo = SAMPLE_RESEARCH_KO;
-          state.researchAreaEn = "";
-          state.researchAreaJa = "";
-          state.researchFont = "inherit";
-          state.researchAlign = "left";
-          state.researchFontSize = 9.5;
-          state.researchMarginTop = 4;
-          state.researchLineHeight = 1.30;
-          state.researchOffsetX = 0;
-          state.researchOffsetY = 0;
           state.collegeKo = "명지대학교";
           state.deptKo = "인문대학 일어일문학과";
           state.affilEn = "Dept. of Japanese Language & Literature, Myongji University";
@@ -3190,39 +3416,40 @@
           state.backLang = "en";
           state.cardSpec = "86x54";
           state.customLogoUrl = "";
-          state.logoBg = "";
-          byId("logoMatchBg").checked = true;
-          state.logoScale = 140;
-          state.logoSubGap = 5;
-          state.logoSubOffset = 42;
-          state.logoSubFont = "inherit";
-          state.logoSubColor = "auto";
-          state.logoSubAlign = "center";
-          state.itemColors = {
-            name: "",
-            roleLab: "",
-            topSub: "",
-            logoSub: "",
-            contact: "",
-            address: "",
-            research: ""
-          };
-          state.showQrFront = true;
-          state.showQrBack = true;
-          state.qrSizeScale = 105;
-          state.photoSizeScale = 135;
+          state.logoScale = 105;
+          state.logoStyle = "auto";
+          state.logoOpacity = 100;
+          state.logoEnShow = true;
+          state.logoEnUpper = true;
+          state.logoEnText = "";
+          state.logoEnFont = "inherit";
+          state.logoEnSize = 9;
+          state.logoEnColor = "auto";
+          state.logoEnCustomColor = "#5C6B82";
+          state.showQr = true;
           state.qrUrl = "https://www.mju.ac.kr";
           state.theme = "1";
           state.font = "1";
           state.ink = "1";
           state.viewMode = "dual";
           state.activeSide = "front";
+          state.topRightMode = "auto";
+          state.topRightKo = "";
+          state.topRightEn = "";
+          state.topRightJa = "";
+          state.topRightFrontLang = "ko";
+          state.topRightBackLang = "auto";
+          state.topRightFont = "inherit";
+          state.topRightSize = 10;
+          state.topRightWeight = "600";
+          state.qrStyle = "auto";
+          state.photoBlend = "natural";
+          state.blendStrength = 50;
           state.photos = [
-            { id: 1, label: "사진1", showFront: false, showBack: false, url: "", name: "", ratio: "ratio-11", fit: "cover", zoom: 100, posY: 25 },
+            { id: 1, label: "사진1", showFront: false, showBack: false, url: "", name: "", ratio: "ratio-34", fit: "cover", zoom: 100, posY: 25 },
             { id: 2, label: "사진2", showFront: false, showBack: false, url: "", name: "", ratio: "ratio-11", fit: "cover", zoom: 100, posY: 50 }
           ];
           byId("logoFileInput").value = "";
-          syncTranslatedResearchFields(true);
           syncInputs();
           renderAll();
           toast("초기화했습니다.");
@@ -3270,17 +3497,21 @@
             "END:VCARD"
           ].join("\r\n");
           var blob = new Blob([vcf], { type: "text/vcard;charset=utf-8" });
-          saveBlob(blob, state.nameKo + "_명지대학교_교원_명함_공작소_ver1.0.vcf");
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = state.nameKo + "_명지대학교_교원_명함_공작소_ver1.0.vcf";
+          a.click();
+          URL.revokeObjectURL(url);
+          toast("연락처(.vcf)를 저장했습니다.");
         });
 
         byId("btnCopySig").addEventListener("click", function () {
           var mobileTrim = (state.mobile || "").trim();
           var labTrim = (state.labName || "").trim();
-          var resSig = state.researchDisplayMode !== "none" ? (state.researchAreaKo || "").trim() : "";
           var txt = [
             state.nameKo + (state.degreeKo ? " (" + state.degreeKo + ")" : "") + " | " + state.nameEn + " · " + state.nameJa,
             labTrim ? labTrim : "",
-            resSig ? "연구 영역: " + resSig : "",
             [state.positionKo, state.degreeKo].filter(Boolean).join(" · ") + (state.specialtyKo ? " · " + state.specialtyKo : ""),
             [state.collegeKo, state.deptKo].filter(Boolean).join(" "),
             state.affilEn + " / " + state.affilJa,
@@ -3301,7 +3532,6 @@
 
       initPhotoSlots();
       bindEvents();
-      syncTranslatedResearchFields(true);
       syncInputs();
       renderAll();
     })();
