@@ -1639,7 +1639,7 @@
           </div>
           <div class="field">
             <label for="addressKo">주소 (국문)</label>
-            <input id="addressKo" type="text" value="㉾ 03674 서울특별시 서대문구 거북골로 34 명지대학교 인문캠퍼스 종합관 1831연구실" />
+            <input id="addressKo" type="text" value="㉾ 03674 서울특별시 서대문구 거북골로 34 명지대학교 인문캠퍼스" />
           </div>
           <div class="field">
             <label for="addressEn">Address (English)</label>
@@ -1979,15 +1979,14 @@
             </div>
             <div class="field" style="margin-bottom:4px;">
               <label for="qrUrlInput">QR 연결 홈페이지 URL (연구소 · 교수 개인 홈페이지)</label>
-              <input id="qrUrlInput" type="url" placeholder="https://lab.mju.ac.kr 또는 https://professor.mju.ac.kr" value="https://kwak202.github.io/-ver-1.0/" />
+              <input id="qrUrlInput" type="url" placeholder="https://lab.mju.ac.kr 또는 https://professor.mju.ac.kr" value="https://www.mju.ac.kr" />
             </div>
             <div class="qr-preset-row">
               <button type="button" class="qr-mini-btn" id="btnQrLabPreset">연구소 홈페이지 예시</button>
               <button type="button" class="qr-mini-btn" id="btnQrProfPreset">교수 개인 홈페이지 예시</button>
               <button type="button" class="qr-mini-btn" id="btnQrMjuPreset">명지대 기본</button>
-              <button type="button" class="qr-mini-btn" id="btnQrWorkshopPreset">명함 공작소 (기본값)</button>
             </div>
-            <div class="qr-url-caption" id="qrNormalizedPreview">QR 인코딩 주소: https://kwak202.github.io/-ver-1.0/</div>
+            <div class="qr-url-caption" id="qrNormalizedPreview">QR 인코딩 주소: https://www.mju.ac.kr</div>
           </div>
 
           <div id="photoSlotsContainer"></div>
@@ -2115,7 +2114,7 @@
                   <span class="footer-contact-item" id="outMobileWrapKo">M. <span id="outMobileKo">010-3000-0564</span></span>
                   <span class="footer-contact-item" id="outEmailWrapKo">E. <span id="outEmailKo">kwakmyongji@mju.ac.kr</span></span>
                 </div>
-                <div class="footer-addr" id="outAddressKo">㉾ 03674 서울특별시 서대문구 거북골로 34 명지대학교 인문캠퍼스 종합관 1831연구실</div>
+                <div class="footer-addr" id="outAddressKo">㉾ 03674 서울특별시 서대문구 거북골로 34 명지대학교 인문캠퍼스</div>
               </div>
             </div>
           </div>
@@ -2236,7 +2235,7 @@
         deptKo: "인문대학 일어일문학전공",
         affilEn: "Dept. of Japanese Language & Literature, Myongji University",
         affilJa: "明知大学 人文大学 日本語日本文学科",
-        addressKo: "㉾ 03674 서울특별시 서대문구 거북골로 34 명지대학교 인문캠퍼스 종합관 1831연구실",
+        addressKo: "㉾ 03674 서울특별시 서대문구 거북골로 34 명지대학교 인문캠퍼스",
         addressEn: "34 Geobukgol-ro, Seodaemun-gu, Seoul 03674, Republic of Korea",
         addressJa: "大韓民国ソウル特別市西大門区巨亀谷路34 明知大学 人文キャンパス",
         tel: "02-300-0564",
@@ -2265,7 +2264,7 @@
         logoEnLeft: 0,
         logoEnAlign: "left",
         logoBgMatch: false,
-        qrUrl: "https://kwak202.github.io/-ver-1.0/",
+        qrUrl: "https://www.mju.ac.kr",
         theme: "1",
         font: "1",
         ink: "1",
@@ -2515,7 +2514,7 @@
 
       function normalizeQrUrl(raw) {
         var trimmed = (raw || "").trim();
-        if (!trimmed) return "https://kwak202.github.io/-ver-1.0/";
+        if (!trimmed) return "https://www.mju.ac.kr";
         if (/^(https?:\/\/|mailto:|tel:)/i.test(trimmed)) return trimmed;
         return "https://" + trimmed;
       }
@@ -2735,7 +2734,7 @@
         }
 
         function createMatrix(text) {
-          var bytes = toUtf8Bytes(text || "https://kwak202.github.io/-ver-1.0/");
+          var bytes = toUtf8Bytes(text || "https://www.mju.ac.kr");
           var chosen = SPECS[SPECS.length - 1];
           for (var s = 0; s < SPECS.length; s++) {
             var countBits = SPECS[s][0] < 10 ? 8 : 16;
@@ -4465,8 +4464,7 @@
         }
         if (obj.showQr === false && obj.qrFront === undefined) { obj.qrFront = false; obj.qrBack = false; }
         if (obj.researchEn === "Modern & Contemporary Japanese Literature; Zainichi Korean Literature; Okinawan Literature; Camptown Borderland Literature; Kim Saryang, Kim Sijong, Matayoshi Eiki, Medoruma Shun, Abe Kōbō etc.") obj.researchEn = DEFAULT_RESEARCH_EN;
-        if (obj.qrUrl === "https://www.mju.ac.kr") obj.qrUrl = "https://kwak202.github.io/-ver-1.0/";
-        if (obj.addressKo === "서울특별시 서대문구 거북골로 34 명지대학교 인문캠퍼스") obj.addressKo = "㉾ 03674 서울특별시 서대문구 거북골로 34 명지대학교 인문캠퍼스 종합관 1831연구실";
+        if (obj.addressKo === "서울특별시 서대문구 거북골로 34 명지대학교 인문캠퍼스") obj.addressKo = "㉾ 03674 서울특별시 서대문구 거북골로 34 명지대학교 인문캠퍼스";
         Object.keys(obj).forEach(function (k) {
           if (k === "photos" || k === "itemColors" || k.charAt(0) === "_") return;
           if (Object.prototype.hasOwnProperty.call(state, k)) state[k] = obj[k];
@@ -4708,14 +4706,6 @@
           renderVisuals();
           renderTexts();
           toast("교수 개인 홈페이지 예시 URL을 반영했습니다.");
-        });
-
-        byId("btnQrWorkshopPreset").addEventListener("click", function () {
-          state.qrUrl = "https://kwak202.github.io/-ver-1.0/";
-          byId("qrUrlInput").value = state.qrUrl;
-          renderVisuals();
-          renderTexts();
-          toast("기본 홈페이지 URL로 되돌렸습니다.");
         });
 
         byId("btnQrMjuPreset").addEventListener("click", function () {
@@ -4985,13 +4975,13 @@
           state.deptKo = "인문대학 일어일문학전공";
           state.affilEn = "Dept. of Japanese Language & Literature, Myongji University";
           state.affilJa = "明知大学 人文大学 日本語日本文学科";
-          state.addressKo = "㉾ 03674 서울특별시 서대문구 거북골로 34 명지대학교 인문캠퍼스 종합관 1831연구실";
+          state.addressKo = "㉾ 03674 서울특별시 서대문구 거북골로 34 명지대학교 인문캠퍼스";
           state.addressEn = "34 Geobukgol-ro, Seodaemun-gu, Seoul 03674, Republic of Korea";
           state.addressJa = "大韓民国ソウル特別市西大門区巨亀谷路34 明知大学 人文キャンパス";
           state.tel = "02-300-0564";
           state.mobile = "010-3000-0564";
           state.email = "kwakmyongji@mju.ac.kr";
-          state.qrUrl = "https://kwak202.github.io/-ver-1.0/";
+          state.qrUrl = "https://www.mju.ac.kr";
           state.topRightMode = "auto";
           state.topRightKo = "";
           state.topRightEn = "";
@@ -5053,7 +5043,7 @@
           state.deptKo = "인문대학 일어일문학전공";
           state.affilEn = "Dept. of Japanese Language & Literature, Myongji University";
           state.affilJa = "明知大学 人文大学 日本語日本文学科";
-          state.addressKo = "㉾ 03674 서울특별시 서대문구 거북골로 34 명지대학교 인문캠퍼스 종합관 1831연구실";
+          state.addressKo = "㉾ 03674 서울특별시 서대문구 거북골로 34 명지대학교 인문캠퍼스";
           state.addressEn = "34 Geobukgol-ro, Seodaemun-gu, Seoul 03674, Republic of Korea";
           state.addressJa = "大韓民国ソウル特別市西大門区巨亀谷路34 明知大学 人文キャンパス";
           state.tel = "02-300-0564";
@@ -5090,7 +5080,7 @@
           state.dotGap = 12;
           state.dotShape = "square";
           state.dotWeight = "normal";
-          state.qrUrl = "https://kwak202.github.io/-ver-1.0/";
+          state.qrUrl = "https://www.mju.ac.kr";
           state.theme = "1";
           state.font = "1";
           state.ink = "1";
