@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
   <title>명지대학교 교원 명함 공작소 ver 1.5</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Dongle:wght@400;700&family=Gowun+Batang:wght@400;700&family=Nanum+Gothic+Coding&family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+JP:wght@400;600;700;800&family=Noto+Sans+KR:wght@400;600;700;800&family=Noto+Serif+JP:wght@400;600;700&family=Noto+Serif+KR:wght@400;600;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <style>
     :root {
       --navy: #0B1F44;
@@ -1188,7 +1188,7 @@
       font-weight: 800;
       letter-spacing: 0.03em;
       color: var(--card-muted);
-      line-height: 1;
+      line-height: 1.35;
       text-align: center;
       white-space: nowrap;
       overflow: hidden;
@@ -1327,6 +1327,32 @@
       text-overflow: ellipsis;
     }
 
+    /* y·g 아래 획이 미리보기에서 잘리지 않게 */
+    .biz-card .name-ko-spaced { padding-bottom: 4px; margin-bottom: -4px; }
+    /* ── 심플 정돈 배치 ── */
+    .biz-card.tidy { padding: 20px 24px 18px; }
+    .biz-card.tidy .top-right-sub { padding-top: 1px; }
+    .biz-card.tidy .card-body-row { align-items: flex-end; gap: 8px; padding: 0 0 12px; }
+    .biz-card.tidy .card-person-col { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 9px; }
+    .biz-card.tidy .card-person-col > * { order: 4; width: 100%; }
+    .biz-card.tidy .card-person-col > .name-ko-spaced { order: 1; }
+    .biz-card.tidy .card-person-col > .role-line { order: 2; width: auto; }
+    .biz-card.tidy .card-person-col > .name-sub-en { order: 3; width: auto; }
+    .biz-card.tidy.tidy.tidy.tidy .role-line { font-size: 9.5px; font-weight: 600; line-height: 1.3; margin: 4px 0 0; color: var(--card-sub); }
+    .biz-card.tidy .name-ko-spaced { letter-spacing: 0.1em; line-height: 1.2; }
+    .biz-card.tidy .name-hanja { font-size: 14px; font-weight: 600; letter-spacing: 0.1em; margin-left: 8px; }
+    .biz-card.tidy .name-sub-en { font-size: 9.5px; line-height: 1.3; margin-top: 4px; }
+    .biz-card.tidy .research-line { white-space: pre-line; letter-spacing: -0.02em; }
+    .biz-card.tidy .card-visual-col { align-items: flex-start; gap: 8px; }
+    .biz-card.tidy .compact-photo { border: 0; border-radius: 3px; box-shadow: none; }
+    .biz-card.tidy .qr-box { justify-content: flex-start; border-radius: 3px; }
+    .biz-card.tidy .qr-box.qr-auto { padding: 0; }
+    .biz-card.tidy .qr-caption { display: none; }
+    .biz-card.tidy .card-rule { margin: 0 0 8px; }
+    .biz-card.tidy .card-foot-block { gap: 3px; }
+    .biz-card.tidy .footer-line { font-size: 9.5px; }
+    .biz-card.tidy .footer-addr { font-size: 9px; line-height: 1.3; color: var(--card-sub); }
+
     .export-panel {
       padding: 18px 20px;
       display: flex;
@@ -1429,7 +1455,7 @@
         <button type="button" class="btn btn-ghost" id="btnSampleNat">자연대 샘플</button>
         <button type="button" class="btn btn-ghost" id="btnSaveSettings" title="모든 입력·디자인·사진·로고를 파일 하나로 저장">설정 파일 저장</button>
         <label class="btn btn-ghost" style="cursor:pointer;" title="저장해 둔 설정 파일(.json)을 불러오기">설정 불러오기<input id="loadSettingsInput" type="file" accept=".json,application/json" hidden /></label>
-        <button type="button" class="btn btn-ghost" id="btnResetAll">초기화</button>
+        <button type="button" class="btn btn-ghost" id="btnResetAll" title="모든 입력·디자인을 처음 상태로 되돌립니다">초기화</button>
       </div>
     </div>
   </header>
@@ -1652,16 +1678,16 @@
           <div class="grid-2">
             <div class="field">
               <label for="tel">Tel (T.)</label>
-              <input id="tel" type="text" value="02-300-0564" />
+              <input id="tel" type="text" value="02-300-0000" />
             </div>
             <div class="field">
               <label for="mobile">Mobile (M.)</label>
-              <input id="mobile" type="text" value="010-3000-0564" />
+              <input id="mobile" type="text" value="010-1234-5678" />
             </div>
           </div>
           <div class="field">
             <label for="email">E-mail (E.)</label>
-            <input id="email" type="email" value="kwakmyongji@mju.ac.kr" />
+            <input id="email" type="email" value="myongji@mju.ac.kr" />
           </div>
         </div>
 
@@ -1873,7 +1899,7 @@
           <div class="rs-grid" style="margin-top:10px;">
             <div class="rs-item">
               <label for="logoScale"><span>로고 크기</span><span id="logoScaleVal">130%</span></label>
-              <input id="logoScale" type="range" min="80" max="200" step="5" value="130" />
+              <input id="logoScale" type="range" min="80" max="200" step="2.5" value="130" />
             </div>
             <div class="rs-item">
               <label for="logoEnGap"><span>로고-영문 상하 여백</span><span id="logoEnGapVal">3px</span></label>
@@ -1996,7 +2022,7 @@
           <div class="section-title">8. 텍스트 자동 추출</div>
           <div class="field">
             <label for="parseInput">프로필 텍스트 붙여넣기</label>
-            <textarea id="parseInput" placeholder="예: 곽명지 문학박사 교수 인문대학 일어일문학전공 02-300-0564 010-3000-0564 kwakmyongji@mju.ac.kr"></textarea>
+            <textarea id="parseInput" placeholder="예: 곽명지 문학박사 교수 인문대학 일어일문학전공 02-300-0000 010-1234-5678 myongji@mju.ac.kr"></textarea>
           </div>
           <button type="button" class="btn btn-primary" id="btnParseText">정보 추출 적용</button>
         </div>
@@ -2071,6 +2097,12 @@
         </div>
 
         <div class="control-row">
+          <span class="control-label">명함 배치</span>
+          <button type="button" class="chip-btn active" data-look="tidy">심플 정돈</button>
+          <button type="button" class="chip-btn" data-look="classic">기존 배치</button>
+        </div>
+
+        <div class="control-row">
           <span class="control-label">화면 보기</span>
           <button type="button" class="chip-btn active" id="viewDualBtn">양면 보기</button>
           <button type="button" class="chip-btn" id="viewFlipBtn">단면 전환</button>
@@ -2099,7 +2131,7 @@
               <div class="card-body-row">
                 <div class="card-person-col">
                   <div class="role-line" id="outRoleLineKo">교수 · 문학박사</div>
-                  <div class="name-ko-spaced" id="outNameKoSpaced">곽 명 지</div>
+                  <div class="name-ko-spaced" id="outNameKoSpaced">곽명지 郭明智</div>
                   <div class="name-sub-en" id="outNameEnSub">Kwak, Myongji</div>
                   <div class="name-lab-line" id="outLabLineKo" style="display:none;"></div>
                   <div class="research-line" id="outResearchKo" style="display:none;"></div>
@@ -2110,9 +2142,9 @@
               <div class="card-foot-block">
                 <div class="card-rule"></div>
                 <div class="footer-line" id="outContactLineKo">
-                  <span class="footer-contact-item" id="outTelWrapKo">T. <span id="outTelKo">02-300-0564</span></span>
-                  <span class="footer-contact-item" id="outMobileWrapKo">M. <span id="outMobileKo">010-3000-0564</span></span>
-                  <span class="footer-contact-item" id="outEmailWrapKo">E. <span id="outEmailKo">kwakmyongji@mju.ac.kr</span></span>
+                  <span class="footer-contact-item" id="outTelWrapKo">T. <span id="outTelKo">02-300-0000</span></span>
+                  <span class="footer-contact-item" id="outMobileWrapKo">M. <span id="outMobileKo">010-1234-5678</span></span>
+                  <span class="footer-contact-item" id="outEmailWrapKo">E. <span id="outEmailKo">myongji@mju.ac.kr</span></span>
                 </div>
                 <div class="footer-addr" id="outAddressKo">㉾ 03674 서울특별시 서대문구 거북골로 34 명지대학교 인문캠퍼스</div>
               </div>
@@ -2148,9 +2180,9 @@
               <div class="card-foot-block">
                 <div class="card-rule"></div>
                 <div class="footer-line" id="outContactLineBack">
-                  <span class="footer-contact-item" id="outTelWrapBack">T. <span id="outTelBack">02-300-0564</span></span>
-                  <span class="footer-contact-item" id="outMobileWrapBack">M. <span id="outMobileBack">010-3000-0564</span></span>
-                  <span class="footer-contact-item" id="outEmailWrapBack">E. <span id="outEmailBack">kwakmyongji@mju.ac.kr</span></span>
+                  <span class="footer-contact-item" id="outTelWrapBack">T. <span id="outTelBack">02-300-0000</span></span>
+                  <span class="footer-contact-item" id="outMobileWrapBack">M. <span id="outMobileBack">010-1234-5678</span></span>
+                  <span class="footer-contact-item" id="outEmailWrapBack">E. <span id="outEmailBack">myongji@mju.ac.kr</span></span>
                 </div>
                 <div class="footer-addr" id="outAddressBack">34 Geobukgol-ro, Seodaemun-gu, Seoul 03674, Republic of Korea</div>
               </div>
@@ -2238,9 +2270,9 @@
         addressKo: "㉾ 03674 서울특별시 서대문구 거북골로 34 명지대학교 인문캠퍼스",
         addressEn: "34 Geobukgol-ro, Seodaemun-gu, Seoul 03674, Republic of Korea",
         addressJa: "大韓民国ソウル特別市西大門区巨亀谷路34 明知大学 人文キャンパス",
-        tel: "02-300-0564",
-        mobile: "010-3000-0564",
-        email: "kwakmyongji@mju.ac.kr",
+        tel: "02-300-0000",
+        mobile: "010-1234-5678",
+        email: "myongji@mju.ac.kr",
         backLang: "en",
         cardSpec: "86x54",
         customLogoUrl: DEFAULT_LOGO,
@@ -2282,8 +2314,8 @@
         backAffilPos: "top",
         researchDisplay: "both",
         researchAuto: "auto",
-        researchKo: "일본근현대문학·재일조선인문학·오키나와문학·기지문학 김사량-김시종-마타요시에이키-메도루마슌-아베 고보 etc.",
-        researchEn: "Modern & Contemporary Japanese Literature; Zainichi Korean Literature; Okinawan Literature; Camptown Borderland Literature; Kim Sijong, Matayoshi Eiki, Medoruma Shun, Abe Kobo etc.",
+        researchKo: "일본근현대문학·일본어학·한일비교문화·번역학",
+        researchEn: "Modern Japanese Literature; Japanese Linguistics; Korea–Japan Comparative Culture; Translation Studies",
         researchJa: "",
         researchFont: "4",
         researchAlign: "left",
@@ -2310,6 +2342,52 @@
           { id: 2, label: "사진2", showFront: false, showBack: false, url: "", name: "", ratio: "ratio-11", fit: "cover", zoom: 100, posY: 50 }
         ]
       };
+
+      /* ── 기본 명함 (샘플 · 인쇄소용 PDF 92×52mm 기준) ── */
+      var MY_PHOTO = "";
+      var MY_CARD = {
+        "nameKo": "곽명지 郭明智",
+        "nameEn": "Kwak, Myongji",
+        "nameJa": "郭明智",
+        "affilEn": "Dept. of Japanese Language & Literature Myongji University",
+        "addressKo": "㉾ 03674 서울특별시 서대문구 거북골로 34 명지대학교 인문캠퍼스",
+        "mobile": "010-1234-5678",
+        "email": "myongji@mju.ac.kr",
+        "qrUrl": "https://www.mju.ac.kr",
+        "cardSpec": "std-90x50",
+        "theme": "2",
+        "font": "4",
+        "ink": "2",
+        "logoScale": 117.5,
+        "researchFont": "5",
+        "logoEnShow": false,
+        "qrScale": 120,
+        "photoScale": 85,
+        "backAffilPos": "top",
+        "khdV": 2,
+        "researchAuto": "manual",
+        "researchKo": "일본근현대문학·일본어학·한일비교문화·번역학",
+        "researchEn": "Modern Japanese Literature; Japanese Linguistics; Korea–Japan Comparative Culture; Translation Studies",
+        "researchJa": "日本近現代文学・日本語学・日韓比較文化・翻訳学",
+        "researchSize": 9,
+        "researchColor": "#12fdf9"
+      };
+      Object.keys(MY_CARD).forEach(function (k) { state[k] = MY_CARD[k]; });
+      /* 명함 배치 두 벌: 심플 정돈 / 기존 배치 (글은 직접 고치지 않았을 때만 함께 바뀜) */
+      var LOOKS = { tidy: {"layoutStyle": "tidy", "logoScale": 105, "qrScale": 100, "photoScale": 100, "researchFont": "5", "researchSize": 9, "researchLine": 1.36, "researchMargin": 8, "researchColor": "", "topRightSize": 9.5}, classic: {"layoutStyle": "classic", "logoScale": 117.5, "qrScale": 120, "photoScale": 85, "researchFont": "5", "researchSize": 9, "researchLine": 1.3, "researchMargin": 4, "researchColor": "#12fdf9", "topRightSize": 10} };
+      var LOOK_TEXT = {
+        tidy: {"researchKo": "일본근현대문학 · 일본어학\n한일비교문화 · 번역학", "researchEn": "Modern Japanese Literature · Japanese Linguistics\nKorea–Japan Comparative Culture · Translation Studies", "researchJa": "日本近現代文学・日本語学\n日韓比較文化・翻訳学"},
+        classic: {"researchKo": "일본근현대문학·일본어학·한일비교문화·번역학", "researchEn": "Modern Japanese Literature; Japanese Linguistics; Korea–Japan Comparative Culture; Translation Studies", "researchJa": "日本近現代文学・日本語学・日韓比較文化・翻訳学"}
+      };
+      function applyLook(name) {
+        var other = name === "tidy" ? "classic" : "tidy";
+        Object.keys(LOOKS[name]).forEach(function (k) { state[k] = LOOKS[name][k]; });
+        Object.keys(LOOK_TEXT[name]).forEach(function (k) {
+          if (state[k] === LOOK_TEXT[other][k]) state[k] = LOOK_TEXT[name][k];
+        });
+      }
+      applyLook("tidy");
+      var MY_DEFAULTS = JSON.stringify(state);
 
       function byId(id) { return document.getElementById(id); }
 
@@ -3359,7 +3437,7 @@
           for (var pIdx = 0; pIdx < sidePhotos.length; pIdx++) {
             var p = sidePhotos[pIdx];
             var sc = p.zoom / 100;
-            var ph = 76 * state.photoScale / 100;
+            var ph = (state.layoutStyle === "tidy" ? 54 : 76) * state.photoScale / 100;
             var pw = p.ratio === "ratio-34" ? ph * 0.75 : (p.ratio === "ratio-169" ? ph * 16 / 9 : ph);
             if (p.ratio === "ratio-169") { pw = ph * 1.25; ph = pw * 9 / 16; }
             var sizeCss = "width:" + pw.toFixed(1) + "px;height:" + ph.toFixed(1) + "px;";
@@ -3386,10 +3464,15 @@
             (qs === "plate" ? "background:" + tone.plate + ";" : "");
           var capCss = "font-size:" + (5.5 * k).toFixed(2) + "px;" + (qs === "plate" ? "color:" + tone.plateFg + ";opacity:0.75;" :
             (qs === "classic" ? "color:#57534E;" : ""));
-          var cpx = Math.round(56 * k * 3);
+          var cpx = Math.round(56 * k * 3), cw = 56 * k;
+          if (state.layoutStyle === "tidy") {
+            cw = 54 * k;
+            cpx = (QRGenerator.createMatrix(encodedUrl).size + (qs === "auto" ? 0 : 4)) * 12;
+            boxCss = "width:" + cw.toFixed(1) + "px;height:auto;" + (qs === "auto" ? "" : "padding:0;") + (qs === "plate" ? "background:" + tone.plate + ";" : "");
+          }
           qrHtml =
             '<div class="qr-box qr-' + qs + '" style="' + boxCss + '" title="' + encodedUrl.replace(/"/g, "&quot;") + '">' +
-              '<canvas id="' + canvasId + '" class="qr-canvas" width="' + cpx + '" height="' + cpx + '" style="width:' + (56 * k).toFixed(1) + "px;height:" + (56 * k).toFixed(1) + 'px;"></canvas>' +
+              '<canvas id="' + canvasId + '" class="qr-canvas" width="' + cpx + '" height="' + cpx + '" style="width:' + cw.toFixed(1) + "px;height:" + cw.toFixed(1) + 'px;"></canvas>' +
               '<div class="qr-caption" style="' + capCss + '">' + escapeHtml(shortLabel || "URL QR") + "</div>" +
             "</div>";
         }
@@ -3413,7 +3496,7 @@
         }
 
         var shortLabel = encodedUrl.replace(/^https?:\/\//i, "").replace(/\/$/, "");
-        if (shortLabel.length > 22) shortLabel = shortLabel.split("/")[0];
+        if (shortLabel.length > 22 && shortLabel.indexOf("/") > 0) shortLabel = shortLabel.split("/")[0] + (state.layoutStyle === "tidy" ? "" : "/");
         if (shortLabel.length > 24) shortLabel = shortLabel.slice(0, 22) + "…";
 
         if (byId("frontVisualCol")) {
@@ -3431,8 +3514,9 @@
           var tn = themeTone();
           var fg = state.qrStyle === "classic" ? "#18181B" : (state.qrStyle === "plate" ? tn.plateFg : tn.text);
           var bg = state.qrStyle === "classic" ? "#FFFFFF" : null;
-          if (qFront) QRGenerator.drawToCanvas(qFront, encodedUrl, 2, fg, bg);
-          if (qBack) QRGenerator.drawToCanvas(qBack, encodedUrl, 2, fg, bg);
+          var quiet = state.layoutStyle === "tidy" && state.qrStyle === "auto" ? 0 : 2;
+          if (qFront) QRGenerator.drawToCanvas(qFront, encodedUrl, quiet, fg, bg);
+          if (qBack) QRGenerator.drawToCanvas(qBack, encodedUrl, quiet, fg, bg);
         }
       }
 
@@ -3555,8 +3639,8 @@
         ["인공지능", "Artificial Intelligence", "人工知能"],
         ["데이터과학", "Data Science", "データサイエンス"]
       ];
-      var DEFAULT_RESEARCH_KO = "일본근현대문학·재일조선인문학·오키나와문학·기지문학 김사량-김시종-마타요시에이키-메도루마슌-아베 고보 etc.";
-      var DEFAULT_RESEARCH_EN = "Modern & Contemporary Japanese Literature; Zainichi Korean Literature; Okinawan Literature; Camptown Borderland Literature; Kim Sijong, Matayoshi Eiki, Medoruma Shun, Abe Kobo etc.";
+      var DEFAULT_RESEARCH_KO = LOOK_TEXT.tidy.researchKo;
+      var DEFAULT_RESEARCH_EN = LOOK_TEXT.tidy.researchEn;
       var RESEARCH_SORTED = RESEARCH_GLOSSARY.slice().sort(function (a, b) { return b[0].length - a[0].length; });
 
       function translateResearch(ko) {
@@ -3649,7 +3733,11 @@
         state.researchDisplay = "both";
         state.researchAuto = "auto";
         applyResearchTranslation();
-        if (ko === DEFAULT_RESEARCH_KO) state.researchEn = DEFAULT_RESEARCH_EN;
+        if (ko === DEFAULT_RESEARCH_KO) {
+          state.researchAuto = "manual";
+          state.researchEn = DEFAULT_RESEARCH_EN;
+          state.researchJa = LOOK_TEXT.tidy.researchJa;
+        }
       }
 
       var ITEM_COLOR_SELECTORS = {
@@ -3964,7 +4052,9 @@
         var roleKo = [state.positionKo, state.degreeKo].filter(Boolean).join(" · ") || "교수";
 
         byId("outRoleLineKo").textContent = roleKo;
-        byId("outNameKoSpaced").textContent = formatSpacedName(state.nameKo || "");
+        var nm = state.layoutStyle === "tidy" ? (state.nameKo || "").trim().match(/^([가-힣]{2,5})\s+([\u4E00-\u9FFF]{2,5})$/) : null;
+        if (nm) byId("outNameKoSpaced").innerHTML = nm[1] + '<span class="name-hanja">' + nm[2] + "</span>";
+        else byId("outNameKoSpaced").textContent = formatSpacedName(state.nameKo || "");
         byId("outNameEnSub").textContent = state.nameEn || "";
 
         var labElKo = byId("outLabLineKo");
@@ -4041,7 +4131,7 @@
       function renderView() {
         afterRender();
         var specClass = "spec-" + state.cardSpec;
-        var cls = "biz-card theme-" + state.theme + " font-" + state.font + " ink-" + state.ink + " " + specClass;
+        var cls = "biz-card theme-" + state.theme + " font-" + state.font + " ink-" + state.ink + " " + specClass + (state.layoutStyle === "tidy" ? " tidy" : "");
         byId("cardFront").className = cls;
         byId("cardBack").className = cls;
 
@@ -4066,6 +4156,7 @@
         byId("backSpecBadge").textContent = dim.label;
 
         syncChipActive(".chip-btn[data-backlang]", "data-backlang", state.backLang);
+        syncChipActive(".chip-btn[data-look]", "data-look", state.layoutStyle);
         syncChipActive(".chip-btn[data-theme]", "data-theme", state.theme);
         syncChipActive(".chip-btn[data-font]", "data-font", state.font);
         syncChipActive(".chip-btn[data-ink]", "data-ink", state.ink);
@@ -4177,7 +4268,7 @@
             return layer;
           });
 
-          card.querySelectorAll(".name-ko-spaced, .name-sub-en, .name-lab-line, .en-card-affil, .footer-line, .footer-addr").forEach(function (el) {
+          card.querySelectorAll(".name-ko-spaced, .name-sub-en, .name-lab-line, .en-card-affil, .footer-line, .footer-addr, .role-line, .qr-caption").forEach(function (el) {
             el.style.overflow = "visible";
             if (el.classList.contains("en-card-affil") && el.style.display !== "none") el.style.display = "block";
           });
@@ -4345,7 +4436,7 @@
         }, "image/png");
       }
 
-      function fileBase() { return (state.nameKo || "명함") + "_" + getSpec().short; }
+      function fileBase() { return (state.nameKo || "명함").trim().replace(/\s+/g, "_") + "_" + getSpec().short; }
 
       function exportWorkPng() {
         runExport(async function () {
@@ -4401,18 +4492,66 @@
         return c.toDataURL("image/jpeg", 0.96);
       }
 
+      /* ── 인쇄용 PDF 직접 생성 ──
+         · 서체(폰트)가 전혀 들어가지 않음: 글자까지 모두 그림으로 찍힌 상태라 "아웃라인 미처리 서체" 보류가 생기지 않음
+         · 투명 채널 없음: 페이지마다 불투명 이미지 1장 (600 DPI)
+         · 재단선 정보: TrimBox = 실제 재단 크기, BleedBox/MediaBox = 작업 파일 크기 */
+      function dataUrlToBytes(dataUrl) {
+        var b64 = dataUrl.split(",")[1];
+        var bin = atob(b64);
+        var out = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+        return out;
+      }
+
+      function buildPrintPdf(pages, wMm, hMm, bleedMm) {
+        var PT = 72 / 25.4;
+        var W = wMm * PT, H = hMm * PT, B = bleedMm * PT;
+        var f = function (n) { return (Math.round(n * 1000) / 1000).toString(); };
+        var enc = new TextEncoder();
+        var chunks = [], offsets = [], pos = 0;
+        function add(x) { var u = typeof x === "string" ? enc.encode(x) : x; chunks.push(u); pos += u.length; }
+        var n = 2 + pages.length * 3 + 1;          /* catalog, pages, (page, content, image)×N, info */
+        add("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n");
+        function obj(id, body) { offsets[id] = pos; add(id + " 0 obj\n"); body(); add("\nendobj\n"); }
+        var kids = pages.map(function (_, i) { return (3 + i * 3) + " 0 R"; }).join(" ");
+        obj(1, function () { add("<< /Type /Catalog /Pages 2 0 R >>"); });
+        obj(2, function () { add("<< /Type /Pages /Kids [" + kids + "] /Count " + pages.length + " >>"); });
+        pages.forEach(function (pg, i) {
+          var pid = 3 + i * 3, cid = pid + 1, iid = pid + 2;
+          var box = "[0 0 " + f(W) + " " + f(H) + "]";
+          var trim = "[" + f(B) + " " + f(B) + " " + f(W - B) + " " + f(H - B) + "]";
+          obj(pid, function () {
+            add("<< /Type /Page /Parent 2 0 R /MediaBox " + box + " /BleedBox " + box + " /TrimBox " + trim +
+                " /Resources << /XObject << /Im" + i + " " + iid + " 0 R >> /ProcSet [/PDF /ImageC] >> /Contents " + cid + " 0 R >>");
+          });
+          var content = "q " + f(W) + " 0 0 " + f(H) + " 0 0 cm /Im" + i + " Do Q";
+          obj(cid, function () { add("<< /Length " + enc.encode(content).length + " >>\nstream\n" + content + "\nendstream"); });
+          obj(iid, function () {
+            add("<< /Type /XObject /Subtype /Image /Width " + pg.w + " /Height " + pg.h +
+                " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + pg.jpeg.length + " >>\nstream\n");
+            add(pg.jpeg);
+            add("\nendstream");
+          });
+        });
+        obj(n, function () { add("<< /Producer (MJU Faculty Business Card Workshop) /Title (Business Card) >>"); });
+        var xref = pos;
+        var x = "xref\n0 " + (n + 1) + "\n0000000000 65535 f \n";
+        for (var k = 1; k <= n; k++) x += ("0000000000" + offsets[k]).slice(-10) + " 00000 n \n";
+        add(x + "trailer\n<< /Size " + (n + 1) + " /Root 1 0 R /Info " + n + " 0 R >>\nstartxref\n" + xref + "\n%%EOF\n");
+        return new Blob(chunks, { type: "application/pdf" });
+      }
+
       function exportPdf(bleed) {
         runExport(async function () {
-          if (!window.jspdf) throw new Error("PDF 도구를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.");
-          var mm = getSpecMm(), add = bleed ? getBleedMm() * 2 : 0;
-          var w = mm[0] + add, h = mm[1] + add;
-          var pdf = new window.jspdf.jsPDF({ orientation: "landscape", unit: "mm", format: [w, h] });
+          var mm = getSpecMm(), bl = bleed ? getBleedMm() : 0;
+          var w = mm[0] + bl * 2, h = mm[1] + bl * 2;
           var front = await renderCard("front", bleed), back = await renderCard("back", bleed);
-          /* 투명 채널(SMask) 없이 불투명 이미지로 넣기 — PDF 뷰어·인쇄소에서 흰 실선(타일 이음매)이 생기지 않게 */
-          pdf.addImage(flattenForPdf(front), "JPEG", 0, 0, w, h, undefined, "NONE");
-          pdf.addPage([w, h], "landscape");
-          pdf.addImage(flattenForPdf(back), "JPEG", 0, 0, w, h, undefined, "NONE");
-          saveBlob(pdf.output("blob"), fileBase() + (bleed ? "_인쇄소용_작업" + w + "x" + h + "mm" : "_재단" + mm[0] + "x" + mm[1] + "mm") + ".pdf");
+          var pages = [front, back].map(function (c) {
+            return { w: c.width, h: c.height, jpeg: dataUrlToBytes(flattenForPdf(c)) };
+          });
+          var pdf = buildPrintPdf(pages, w, h, bl);
+          saveBlob(pdf, fileBase() + (bleed ? "_인쇄소용_작업" + w + "x" + h + "mm" : "_재단" + mm[0] + "x" + mm[1] + "mm") + ".pdf");
         });
       }
 
@@ -4434,7 +4573,7 @@
 
 
       /* ── 자동 저장 · 설정 파일 ── */
-      var STORE_KEY = "mju-bizcard-workshop-v1";
+      var STORE_KEY = "mju-bizcard-workshop-v2";
       var saveTimer = null;
       var storageWarned = false;
       var booting = true;
@@ -4454,6 +4593,12 @@
           obj.customLogoUrl = DEFAULT_LOGO;
           if (!obj.logoScale || obj.logoScale === 105) obj.logoScale = 130;
         }
+        if (!obj.layoutStyle) obj.layoutStyle = "classic";
+        if (!obj.khdV || obj.khdV < 2) {
+          /* v2: 뒷면 소속은 우측 상단에만 (이름 아래 중복 제거) */
+          if (obj.backAffilPos === "both") obj.backAffilPos = "top";
+          obj.khdV = 2;
+        }
         if (!obj.migV || obj.migV < 3) {
           /* v3: 명지대 로고는 도트 없이 원래 모습 + 원래 색 살리기가 기본 */
           if (obj.dotTargets) obj.dotTargets.logoImg = false;
@@ -4463,7 +4608,6 @@
           obj.migV = 3;
         }
         if (obj.showQr === false && obj.qrFront === undefined) { obj.qrFront = false; obj.qrBack = false; }
-        if (obj.researchEn === "Modern & Contemporary Japanese Literature; Zainichi Korean Literature; Okinawan Literature; Camptown Borderland Literature; Kim Saryang, Kim Sijong, Matayoshi Eiki, Medoruma Shun, Abe Kōbō etc.") obj.researchEn = DEFAULT_RESEARCH_EN;
         if (obj.addressKo === "서울특별시 서대문구 거북골로 34 명지대학교 인문캠퍼스") obj.addressKo = "㉾ 03674 서울특별시 서대문구 거북골로 34 명지대학교 인문캠퍼스";
         Object.keys(obj).forEach(function (k) {
           if (k === "photos" || k === "itemColors" || k.charAt(0) === "_") return;
@@ -4514,7 +4658,10 @@
         try {
           var raw = localStorage.getItem(STORE_KEY);
           if (!raw) return false;
-          return applySnapshot(JSON.parse(raw));
+          var saved = JSON.parse(raw), isOld = !saved.layoutStyle;
+          var ok = applySnapshot(saved);
+          if (ok && isOld) applyLook("tidy");
+          return ok;
         } catch (e) { return false; }
       }
 
@@ -4701,7 +4848,7 @@
         });
 
         byId("btnQrProfPreset").addEventListener("click", function () {
-          state.qrUrl = "https://sites.google.com/mju.ac.kr/prof-kwak";
+          state.qrUrl = "https://sites.google.com/mju.ac.kr/professor-homepage";
           byId("qrUrlInput").value = state.qrUrl;
           renderVisuals();
           renderTexts();
@@ -4925,6 +5072,15 @@
           });
         }
 
+        document.querySelectorAll("[data-look]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            applyLook(this.getAttribute("data-look"));
+            syncInputs();
+            renderAll();
+            toast(state.layoutStyle === "tidy" ? "심플 정돈 배치로 바꿨습니다." : "기존 배치로 바꿨습니다.");
+          });
+        });
+
         byId("viewDualBtn").addEventListener("click", function () {
           state.viewMode = "dual";
           renderView();
@@ -4958,153 +5114,64 @@
           renderView();
         });
 
-        byId("btnSampleHum").addEventListener("click", function () {
-          state.nameKo = "곽명지";
-          state.degreeKo = "문학박사";
-          state.nameEn = "Kwak, Myongji";
-          state.degreeEn = "Ph.D.";
-          state.nameJa = "郭明智";
-          state.degreeJa = "文学博士 · 教授";
-          state.positionKo = "교수";
-          state.specialtyKo = "일본근현대문학 · 비교문학";
-          state.positionEn = "Professor, Japanese Literature";
-          state.specialtyJa = "日本近現代文学・比較文学";
+        function applySample(d, research) {
+          Object.keys(d).forEach(function (k) { state[k] = d[k]; });
           state.labName = "";
           state.labDisplayMode = "none";
-          state.collegeKo = "명지대학교";
-          state.deptKo = "인문대학 일어일문학전공";
-          state.affilEn = "Dept. of Japanese Language & Literature, Myongji University";
-          state.affilJa = "明知大学 人文大学 日本語日本文学科";
-          state.addressKo = "㉾ 03674 서울특별시 서대문구 거북골로 34 명지대학교 인문캠퍼스";
-          state.addressEn = "34 Geobukgol-ro, Seodaemun-gu, Seoul 03674, Republic of Korea";
-          state.addressJa = "大韓民国ソウル特別市西大門区巨亀谷路34 明知大学 人文キャンパス";
-          state.tel = "02-300-0564";
-          state.mobile = "010-3000-0564";
-          state.email = "kwakmyongji@mju.ac.kr";
-          state.qrUrl = "https://www.mju.ac.kr";
           state.topRightMode = "auto";
-          state.topRightKo = "";
-          state.topRightEn = "";
-          state.topRightJa = "";
-          setResearchSample(DEFAULT_RESEARCH_KO);
+          state.topRightKo = state.topRightEn = state.topRightJa = "";
+          var look = state.layoutStyle === "classic" ? "classic" : "tidy";
+          state.researchAuto = "manual";
+          state.researchDisplay = "both";
+          state.researchKo = research[look][0];
+          state.researchEn = research[look][1];
+          state.researchJa = research[look][2];
+          state._researchUnknown = [];
           syncInputs();
           renderAll();
+        }
+
+        byId("btnSampleHum").addEventListener("click", function () {
+          applySample({
+            nameKo: "곽명지 郭明智", degreeKo: "문학박사", nameEn: "Kwak, Myongji", degreeEn: "Ph.D.",
+            nameJa: "郭明智", degreeJa: "文学博士 · 教授", positionKo: "교수", specialtyKo: "일본근현대문학 · 비교문학",
+            positionEn: "Professor, Japanese Literature", specialtyJa: "日本近現代文学・比較文学",
+            collegeKo: "명지대학교", deptKo: "인문대학 일어일문학전공",
+            affilEn: "Dept. of Japanese Language & Literature, Myongji University", affilJa: "明知大学 人文大学 日本語日本文学科",
+            addressKo: "㉾ 03674 서울특별시 서대문구 거북골로 34 명지대학교 인문캠퍼스",
+            addressEn: "34 Geobukgol-ro, Seodaemun-gu, Seoul 03674, Republic of Korea",
+            addressJa: "大韓民国ソウル特別市西大門区巨亀谷路34 明知大学 人文キャンパス",
+            tel: "02-300-0000", mobile: "010-1234-5678", email: "myongji@mju.ac.kr", qrUrl: "https://www.mju.ac.kr"
+          }, {
+            tidy: [LOOK_TEXT.tidy.researchKo, LOOK_TEXT.tidy.researchEn, LOOK_TEXT.tidy.researchJa],
+            classic: [LOOK_TEXT.classic.researchKo, LOOK_TEXT.classic.researchEn, LOOK_TEXT.classic.researchJa]
+          });
           toast("인문대학 샘플을 적용했습니다.");
         });
 
         byId("btnSampleNat").addEventListener("click", function () {
-          state.nameKo = "한서진";
-          state.degreeKo = "이학박사";
-          state.nameEn = "Han, Seojin";
-          state.degreeEn = "Ph.D.";
-          state.nameJa = "韓瑞珍";
-          state.degreeJa = "理学博士 · 教授";
-          state.positionKo = "교수";
-          state.specialtyKo = "물리화학 · 나노소재";
-          state.positionEn = "Professor, Chemistry";
-          state.specialtyJa = "物理化学・ナノ材料";
-          state.labName = "";
-          state.labDisplayMode = "none";
-          state.collegeKo = "명지대학교";
-          state.deptKo = "자연과학대학 화학과";
-          state.affilEn = "Dept. of Chemistry, College of Natural Sciences, Myongji University";
-          state.affilJa = "明知大学 自然科学大学 化学科";
-          state.addressKo = "경기도 용인시 처인구 명지로 116 명지대학교 자연캠퍼스";
-          state.addressEn = "116 Myongji-ro, Cheoin-gu, Yongin-si, Gyeonggi-do 17058, Republic of Korea";
-          state.addressJa = "大韓民国京畿道龍仁市処仁区明知路116 明知大学 自然キャンパス";
-          state.tel = "031-330-6142";
-          state.mobile = "010-2026-6142";
-          state.email = "sjhan@mju.ac.kr";
-          state.qrUrl = "https://www.mju.ac.kr";
-          state.topRightMode = "auto";
-          state.topRightKo = "";
-          state.topRightEn = "";
-          state.topRightJa = "";
-          setResearchSample("물리화학·나노소재·표면분석·분광학 etc.");
-          syncInputs();
-          renderAll();
+          applySample({
+            nameKo: "한서진 韓瑞珍", degreeKo: "이학박사", nameEn: "Han, Seojin", degreeEn: "Ph.D.",
+            nameJa: "韓瑞珍", degreeJa: "理学博士 · 教授", positionKo: "교수", specialtyKo: "물리화학 · 나노소재",
+            positionEn: "Professor, Chemistry", specialtyJa: "物理化学・ナノ材料",
+            collegeKo: "명지대학교", deptKo: "자연과학대학 화학과",
+            affilEn: "Dept. of Chemistry, College of Natural Sciences, Myongji University", affilJa: "明知大学 自然科学大学 化学科",
+            addressKo: "㉾ 17058 경기도 용인시 처인구 명지로 116 명지대학교 자연캠퍼스",
+            addressEn: "116 Myongji-ro, Cheoin-gu, Yongin-si, Gyeonggi-do 17058, Republic of Korea",
+            addressJa: "大韓民国京畿道龍仁市処仁区明知路116 明知大学 自然キャンパス",
+            tel: "031-330-0000", mobile: "010-1234-5678", email: "seojin@mju.ac.kr", qrUrl: "https://www.mju.ac.kr"
+          }, {
+            tidy: ["물리화학 · 나노소재\n표면분석 · 분광학", "Physical Chemistry · Nanomaterials\nSurface Analysis · Spectroscopy", "物理化学・ナノ材料\n表面分析・分光学"],
+            classic: ["물리화학·나노소재·표면분석·분광학", "Physical Chemistry; Nanomaterials; Surface Analysis; Spectroscopy", "物理化学・ナノ材料・表面分析・分光学"]
+          });
           toast("자연과학대학 샘플을 적용했습니다.");
         });
 
         byId("btnResetAll").addEventListener("click", function () {
-          state.nameKo = "곽명지";
-          state.degreeKo = "문학박사";
-          state.nameEn = "Kwak, Myongji";
-          state.degreeEn = "Ph.D.";
-          state.nameJa = "郭明智";
-          state.degreeJa = "文学博士 · 教授";
-          state.positionKo = "교수";
-          state.specialtyKo = "일본근현대문학 · 비교문학";
-          state.positionEn = "Professor, Japanese Literature";
-          state.specialtyJa = "日本近現代文学・比較文学";
-          state.labName = "";
-          state.labDisplayMode = "none";
-          state.collegeKo = "명지대학교";
-          state.deptKo = "인문대학 일어일문학전공";
-          state.affilEn = "Dept. of Japanese Language & Literature, Myongji University";
-          state.affilJa = "明知大学 人文大学 日本語日本文学科";
-          state.addressKo = "㉾ 03674 서울특별시 서대문구 거북골로 34 명지대학교 인문캠퍼스";
-          state.addressEn = "34 Geobukgol-ro, Seodaemun-gu, Seoul 03674, Republic of Korea";
-          state.addressJa = "大韓民国ソウル特別市西大門区巨亀谷路34 明知大学 人文キャンパス";
-          state.tel = "02-300-0564";
-          state.mobile = "010-3000-0564";
-          state.email = "kwakmyongji@mju.ac.kr";
-          state.backLang = "en";
-          state.cardSpec = "86x54";
-          state.customLogoUrl = DEFAULT_LOGO;
-          state.logoUserCleared = false;
-          state.logoScale = 130;
-          state.logoStyle = "brand";
-          state.logoOpacity = 100;
-          state.itemColors = { name: "", role: "", top: "", logoEn: "", contact: "", addr: "" };
-          state.backAffilPos = "top";
-          state.logoEnShow = true;
-          state.logoEnUpper = true;
-          state.logoEnText = "";
-          state.logoEnFont = "inherit";
-          state.logoEnSize = 9;
-          state.logoEnColor = "auto";
-          state.logoEnCustomColor = "#5C6B82";
-          state.qrFront = true;
-          state.qrBack = true;
-          state.qrScale = 100;
-          state.photoScale = 100;
-          state.logoEnGap = 3;
-          state.logoEnLeft = 0;
-          state.logoEnAlign = "left";
-          state.logoBgMatch = false;
-          state.dotOn = false;
-          state.dotTargets = { nameKo: false, nameEn: false, nameBack: false, role: false, brand: false, logoEn: false, logoImg: false };
-          state.logoDotRes = 40;
-          state.dotRes = 14;
-          state.dotGap = 12;
-          state.dotShape = "square";
-          state.dotWeight = "normal";
-          state.qrUrl = "https://www.mju.ac.kr";
-          state.theme = "1";
-          state.font = "1";
-          state.ink = "1";
-          state.viewMode = "dual";
-          state.activeSide = "front";
-          state.topRightMode = "auto";
-          state.topRightKo = "";
-          state.topRightEn = "";
-          state.topRightJa = "";
-          state.topRightFrontLang = "ko";
-          state.topRightBackLang = "auto";
-          state.topRightFont = "inherit";
-          state.topRightSize = 10;
-          state.topRightWeight = "600";
-          state.qrStyle = "auto";
-          state.photoBlend = "natural";
-          state.blendStrength = 50;
-          state.photos = [
-            { id: 1, label: "사진1", showFront: false, showBack: false, url: "", name: "", ratio: "ratio-34", fit: "cover", zoom: 100, posY: 25 },
-            { id: 2, label: "사진2", showFront: false, showBack: false, url: "", name: "", ratio: "ratio-11", fit: "cover", zoom: 100, posY: 50 }
-          ];
+          var d = JSON.parse(MY_DEFAULTS);
+          Object.keys(d).forEach(function (k) { state[k] = d[k]; });
+          state._researchUnknown = [];
           byId("logoFileInput").value = "";
-          setResearchSample(DEFAULT_RESEARCH_KO);
-          resetResearchStyle();
           syncInputs();
           renderAll();
           toast("초기화했습니다.");
@@ -5120,7 +5187,7 @@
           /* 주소·메일을 지운 글에서 나머지를 찾음 (주소 조각이 이름·연구소에 섞이지 않게) */
           var rest = plain.replace(/https?:\/\/[^\s,;]+|www\.[^\s,;]+/gi, " ")
                           .replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, " ");
-          /* 전화: 02-300-0564, 02)300-0564, 010.1234.5678, 01012345678 등 */
+          /* 전화: 02-300-0000, 02)300-0000, 010.1234.5678, 01012345678 등 */
           var phones = [];
           rest.replace(/(?:\+82[-\s]?)?\(?(0\d{1,2})\)?[-.\s)]?(\d{3,4})[-.\s]?(\d{4})(?!\d)/g, function (m0, p1, p2, p3) {
             phones.push(p1 + "-" + p2 + "-" + p3); return m0;
@@ -5160,7 +5227,7 @@
 
         byId("btnVcard").addEventListener("click", function () {
           function esc(v) { return String(v || "").replace(/\\/g, "\\\\").replace(/\n/g, "\\n").replace(/([,;])/g, "\\$1"); }
-          var nameKo = (state.nameKo || "").replace(/\s+/g, "");
+          var nameKo = ((state.nameKo || "").match(/[가-힣]+/) || [(state.nameKo || "").replace(/\s+/g, "")])[0];
           var family = nameKo.length >= 2 && nameKo.length <= 4 ? nameKo.slice(0, 1) : nameKo;
           var given = nameKo.length >= 2 && nameKo.length <= 4 ? nameKo.slice(1) : "";
           var mobileTrim = (state.mobile || "").trim();
