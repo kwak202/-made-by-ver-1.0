@@ -1619,6 +1619,51 @@
       font-weight: 700;
     }
 
+    /* ── 방명록 (출력 구역과 같은 폭, 절반 높이) ── */
+    .guestbook-panel {
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid #E2E8F0;
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-md);
+      padding: 14px 20px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .gb-head { display: flex; align-items: baseline; gap: 10px; }
+    .gb-head h3 { margin: 0; font-size: 15px; color: var(--navy); }
+    .gb-head h3 span { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .gb-meta { font-size: 11.5px; color: var(--muted); margin-left: auto; }
+    .gb-gear { appearance: none; border: 0; background: none; color: #94A3B8; font-size: 14px; cursor: pointer; padding: 0 2px; }
+    .gb-gear:hover { color: var(--navy); }
+    .gb-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: stretch; }
+    .gb-form { display: flex; flex-direction: column; gap: 6px; margin: 0; }
+    .gb-form textarea {
+      width: 100%; resize: none; height: 64px; border: 1px solid #CBD5E1; border-radius: 10px;
+      padding: 8px 10px; font-family: inherit; font-size: 12.5px; line-height: 1.45; color: var(--ink);
+    }
+    .gb-row { display: flex; align-items: center; gap: 8px; }
+    .gb-row input { flex: 1; min-width: 0; border: 1px solid #CBD5E1; border-radius: 9px; padding: 7px 10px; font-family: inherit; font-size: 12.5px; }
+    .gb-left { font-size: 11px; color: #94A3B8; white-space: nowrap; }
+    .gb-note { font-size: 10.5px; color: #94A3B8; }
+    .gb-list {
+      border: 1px solid #E2E8F0; border-radius: 12px; background: #F8FAFC;
+      padding: 8px 10px; max-height: 128px; overflow-y: auto; display: flex; flex-direction: column; gap: 7px;
+    }
+    .gb-item { font-size: 12px; line-height: 1.45; color: #1E293B; border-bottom: 1px dashed #E2E8F0; padding-bottom: 6px; }
+    .gb-item:last-child { border-bottom: 0; padding-bottom: 0; }
+    .gb-item .gb-who { font-weight: 700; color: var(--navy); margin-right: 6px; }
+    .gb-item .gb-when { font-size: 10.5px; color: #94A3B8; }
+    .gb-item .gb-text { display: block; white-space: pre-line; word-break: keep-all; overflow-wrap: anywhere; }
+    .gb-item.pending { opacity: 0.65; }
+    .gb-empty { font-size: 12px; color: #94A3B8; margin: auto; text-align: center; line-height: 1.5; }
+    .gb-setup { border-top: 1px dashed #CBD5E1; padding-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+    .gb-setup[hidden] { display: none; }
+    .gb-setup-title { font-size: 12.5px; font-weight: 800; color: var(--navy); }
+    .gb-setup-title span { font-weight: 600; color: var(--muted); }
+    .gb-setup-msg { font-size: 11.5px; color: #0F766E; }
+    @media (max-width: 760px) { .gb-body { grid-template-columns: 1fr; } }
+
     .toast {
       position: fixed;
       bottom: 20px;
@@ -2516,6 +2561,42 @@
 
         <div class="sig-preview-box" id="emailSignaturePreview"></div>
       </div>
+
+      <div class="guestbook-panel" id="guestbook">
+        <div class="gb-head">
+          <h3>방명록 <span>· 2~3줄 피드백</span></h3>
+          <span class="gb-meta" id="gbMeta"></span>
+          <button type="button" class="gb-gear" id="gbGear" title="방명록 연결 설정 (관리자)" aria-label="방명록 연결 설정">⚙</button>
+        </div>
+        <div class="gb-body">
+          <form class="gb-form" id="gbForm" autocomplete="off">
+            <textarea id="gbMsg" rows="3" maxlength="200" placeholder="명함 공작소에 대한 의견이나 바라는 점을 2~3줄로 남겨 주세요. (최대 200자)" required></textarea>
+            <div class="gb-row">
+              <input id="gbName" type="text" maxlength="20" placeholder="이름 (선택)" />
+              <span class="gb-left" id="gbLeft">0/200</span>
+              <button type="submit" class="btn btn-primary" id="gbSend">남기기</button>
+            </div>
+            <div class="gb-note">남긴 글은 누구나 볼 수 있습니다. 전화번호 같은 개인정보는 적지 마세요.</div>
+          </form>
+          <div class="gb-list" id="gbList" aria-live="polite"></div>
+        </div>
+        <div class="gb-setup" id="gbSetup" hidden>
+          <div class="gb-setup-title">방명록 연결 설정 <span>(구글 설문지)</span></div>
+          <div class="field">
+            <label for="gbPrefill">① 설문지 "미리 채워진 링크" (이름 칸에 아무 글자, 내용 칸에 아무 글자를 넣고 만든 링크)</label>
+            <input id="gbPrefill" type="url" placeholder="https://docs.google.com/forms/d/e/.../viewform?usp=pp_url&amp;entry.111=...&amp;entry.222=..." />
+          </div>
+          <div class="field">
+            <label for="gbCsv">② 응답 시트 "웹에 게시" CSV 링크</label>
+            <input id="gbCsv" type="url" placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?output=csv" />
+          </div>
+          <div class="gb-row">
+            <button type="button" class="btn btn-primary" id="gbSaveCfg">이 컴퓨터에서 연결하기</button>
+            <button type="button" class="btn" id="gbCopyCfg">연결 정보 복사</button>
+            <span class="gb-setup-msg" id="gbSetupMsg"></span>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -2868,6 +2949,7 @@
         return "-webkit-mask-image:" + m + ";mask-image:" + m + ";-webkit-mask-composite:source-in;mask-composite:intersect;";
       }
 
+      window.__gbToast = function (m) { toast(m); };
       function toast(msg) {
         var el = byId("toast");
         el.textContent = msg;
@@ -5680,6 +5762,180 @@
       requestAnimationFrame(function(){show(v,true)})
     }).catch(function(){odo.classList.add("off");if(cached>0)show(cached,true)});
   })();
+</script>
+
+<script>
+/* ── 방명록: 구글 설문지로 쓰고, 웹에 게시한 응답 시트(CSV)로 읽기 ──
+   GUESTBOOK 에 값을 넣어 두면 누구나 같은 방명록을 씁니다.
+   비어 있으면 관리자가 ⚙ 설정에서 이 컴퓨터에만 연결해 시험할 수 있습니다. */
+(function () {
+  var GUESTBOOK = { formAction: "", nameEntry: "", msgEntry: "", csvUrl: "" };
+  var CFG_KEY = "gb_config_v1", LAST_KEY = "gb_last_post", MINE_KEY = "gb_mine";
+  function $(id) { return document.getElementById(id); }
+  var list = $("gbList"), meta = $("gbMeta");
+  if (!list) return;
+
+  function loadCfg() {
+    if (GUESTBOOK.formAction && GUESTBOOK.msgEntry && GUESTBOOK.csvUrl) return GUESTBOOK;
+    try { var c = JSON.parse(localStorage.getItem(CFG_KEY) || "null"); if (c && c.formAction) return c; } catch (e) {}
+    return null;
+  }
+  var cfg = loadCfg();
+
+  function parsePrefill(url) {
+    var m = String(url).match(/docs\.google\.com\/forms\/d\/e\/([A-Za-z0-9_-]+)\//);
+    if (!m) return null;
+    var entries = [], re = /[?&](entry\.\d+)=/g, x;
+    while ((x = re.exec(url))) if (entries.indexOf(x[1]) < 0) entries.push(x[1]);
+    if (!entries.length) return null;
+    return {
+      formAction: "https://docs.google.com/forms/d/e/" + m[1] + "/formResponse",
+      nameEntry: entries.length > 1 ? entries[0] : "",
+      msgEntry: entries.length > 1 ? entries[1] : entries[0]
+    };
+  }
+
+  function parseCsv(text) {
+    var rows = [], row = [], f = "", q = false;
+    for (var i = 0; i < text.length; i++) {
+      var ch = text[i];
+      if (q) {
+        if (ch === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; }
+        else f += ch;
+      } else if (ch === '"') q = true;
+      else if (ch === ",") { row.push(f); f = ""; }
+      else if (ch === "\n") { row.push(f); rows.push(row); row = []; f = ""; }
+      else if (ch !== "\r") f += ch;
+    }
+    if (f || row.length) { row.push(f); rows.push(row); }
+    return rows;
+  }
+
+  function shortDate(ts) {
+    var m = String(ts).match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/);
+    if (m) return m[1] + "." + ("0" + m[2]).slice(-2) + "." + ("0" + m[3]).slice(-2);
+    m = String(ts).match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+    return m ? m[3] + "." + ("0" + m[1]).slice(-2) + "." + ("0" + m[2]).slice(-2) : "";
+  }
+
+  function item(who, when, text, pending) {
+    var d = document.createElement("div");
+    d.className = "gb-item" + (pending ? " pending" : "");
+    var a = document.createElement("span"); a.className = "gb-who"; a.textContent = who || "익명";
+    var b = document.createElement("span"); b.className = "gb-when"; b.textContent = pending ? "보내는 중…" : when;
+    var c = document.createElement("span"); c.className = "gb-text"; c.textContent = text;
+    d.appendChild(a); d.appendChild(b); d.appendChild(c);
+    return d;
+  }
+
+  function empty(msg) {
+    list.innerHTML = "";
+    var p = document.createElement("div"); p.className = "gb-empty"; p.textContent = msg; list.appendChild(p);
+  }
+
+  var entries = [];
+  function render() {
+    var mine = [];
+    try { mine = JSON.parse(localStorage.getItem(MINE_KEY) || "[]"); } catch (e) {}
+    /* 방금 남긴 글이 아직 시트에 안 올라왔으면 '보내는 중'으로 위에 보여 줌 */
+    var pend = mine.filter(function (m) {
+      return Date.now() - m.t < 10 * 60 * 1000 && !entries.some(function (e) { return e.text === m.text; });
+    });
+    if (!pend.length && !entries.length) {
+      empty(cfg ? "아직 남긴 글이 없습니다. 첫 의견을 남겨 주세요." : "방명록을 준비하고 있습니다.");
+    } else {
+      list.innerHTML = "";
+      pend.forEach(function (m) { list.appendChild(item(m.who, "", m.text, true)); });
+      entries.slice(0, 50).forEach(function (e) { list.appendChild(item(e.who, e.when, e.text)); });
+    }
+    meta.textContent = cfg ? (entries.length ? "모두 " + entries.length + "개" : "") : "연결 전";
+  }
+
+  function refresh() {
+    if (!cfg) { render(); return; }
+    fetch(cfg.csvUrl + (cfg.csvUrl.indexOf("?") >= 0 ? "&" : "?") + "_=" + Date.now())
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then(function (t) {
+        var rows = parseCsv(t);
+        if (!rows.length) { entries = []; render(); return; }
+        var h = rows[0].map(function (x) { return x.trim(); });
+        var iMsg = h.findIndex(function (x) { return /내용|의견|피드백|message|comment/i.test(x); });
+        var iWho = h.findIndex(function (x) { return /이름|name/i.test(x); });
+        if (iMsg < 0) iMsg = h.length > 2 ? 2 : 1;
+        if (iWho < 0 && h.length > 2) iWho = 1;
+        entries = rows.slice(1).map(function (r) {
+          return { when: shortDate(r[0]), who: iWho >= 0 ? (r[iWho] || "").trim() : "", text: (r[iMsg] || "").trim() };
+        }).filter(function (e) { return e.text; }).reverse();
+        render();
+      })
+      .catch(function () { meta.textContent = "목록을 불러오지 못했습니다"; render(); });
+  }
+
+  var msg = $("gbMsg"), nameIn = $("gbName"), left = $("gbLeft");
+  function limitLines() {
+    var lines = msg.value.split("\n");
+    if (lines.length > 3) msg.value = lines.slice(0, 3).join("\n");
+    left.textContent = msg.value.length + "/200";
+  }
+  msg.addEventListener("input", limitLines);
+
+  $("gbForm").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var text = msg.value.trim(), who = nameIn.value.trim();
+    var toast = window.__gbToast || function (m) { alert(m); };
+    if (!text) { msg.focus(); return; }
+    if (!cfg) { toast("방명록이 아직 연결되지 않았습니다."); return; }
+    var last = 0; try { last = +localStorage.getItem(LAST_KEY) || 0; } catch (e) {}
+    if (Date.now() - last < 30000) { toast("조금 뒤에 다시 남겨 주세요. (30초 간격)"); return; }
+    var body = new URLSearchParams();
+    body.append(cfg.msgEntry, text);
+    if (cfg.nameEntry) body.append(cfg.nameEntry, who);
+    $("gbSend").disabled = true;
+    fetch(cfg.formAction, { method: "POST", mode: "no-cors", body: body })
+      .then(function () {
+        try {
+          localStorage.setItem(LAST_KEY, String(Date.now()));
+          var mine = JSON.parse(localStorage.getItem(MINE_KEY) || "[]");
+          mine.unshift({ t: Date.now(), who: who, text: text });
+          localStorage.setItem(MINE_KEY, JSON.stringify(mine.slice(0, 10)));
+        } catch (e) {}
+        msg.value = ""; limitLines(); render();
+        toast("고맙습니다! 남긴 글은 잠시 뒤 목록에 반영됩니다.");
+        setTimeout(refresh, 4000); setTimeout(refresh, 15000);
+      })
+      .catch(function () { toast("보내지 못했습니다. 인터넷 연결을 확인해 주세요."); })
+      .then(function () { $("gbSend").disabled = false; });
+  });
+
+  /* 관리자 연결 설정 */
+  var setup = $("gbSetup"), smsg = $("gbSetupMsg");
+  $("gbGear").addEventListener("click", function () { setup.hidden = !setup.hidden; });
+  function readSetup() {
+    var p = parsePrefill($("gbPrefill").value.trim());
+    var csv = $("gbCsv").value.trim();
+    if (!p) { smsg.style.color = "#B91C1C"; smsg.textContent = "① 설문지 미리 채워진 링크를 확인해 주세요."; return null; }
+    if (!/docs\.google\.com\/spreadsheets\/.+output=csv/.test(csv)) { smsg.style.color = "#B91C1C"; smsg.textContent = "② 웹에 게시한 CSV 링크(output=csv)를 확인해 주세요."; return null; }
+    p.csvUrl = csv; return p;
+  }
+  $("gbSaveCfg").addEventListener("click", function () {
+    var c = readSetup(); if (!c) return;
+    try { localStorage.setItem(CFG_KEY, JSON.stringify(c)); } catch (e) {}
+    cfg = c; smsg.style.color = "#0F766E"; smsg.textContent = "연결했습니다. 이 컴퓨터에서 바로 시험해 보세요.";
+    refresh();
+  });
+  $("gbCopyCfg").addEventListener("click", function () {
+    var c = readSetup(); if (!c) return;
+    var txt = JSON.stringify(c);
+    (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(function () {
+      smsg.style.color = "#0F766E"; smsg.textContent = "복사했습니다. 이 내용을 보내 주시면 파일에 넣어 누구나 쓰게 해 드립니다.";
+    }).catch(function () { smsg.textContent = txt; });
+  });
+  if (cfg && cfg !== GUESTBOOK) { $("gbCsv").value = cfg.csvUrl; }
+
+  render();
+  refresh();
+  setInterval(function () { if (!document.hidden) refresh(); }, 60000);
+})();
 </script>
 </body>
 </html>
