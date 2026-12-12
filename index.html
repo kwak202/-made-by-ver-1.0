@@ -789,6 +789,10 @@
     .biz-card.just-updated { outline: 2px solid rgba(26, 115, 232, 0.55); outline-offset: 3px; }
     .biz-card { transition: outline-color 0.4s ease; }
 
+    /* 사무실 전화를 빼면 휴대폰·메일을 왼쪽부터 차례로 */
+    .footer-line.no-tel { justify-content: flex-start; gap: 3px 22px; }
+    .field input:disabled { background: #F1F5F9; color: #94A3B8; }
+
     .layout-warn {
       display: none;
       margin-left: 6px;
@@ -1269,6 +1273,22 @@
     }
     .rs-color.is-auto input[type="color"] { opacity: 0.45; }
     .rs-hidden { display: none; }
+
+    .research-quick {
+      border: 1px solid #DCE5F2;
+      background: #F8FAFC;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin: 2px 0 10px;
+    }
+    .rsize-presets { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 9px; }
+    .rsize-presets > span { font-size: 11.5px; font-weight: 700; color: #334155; margin-right: 2px; }
+    .rsize-btn {
+      appearance: none; border: 1px solid #CBD5E1; background: #FFFFFF; color: #0F172A;
+      font-family: inherit; font-size: 11.5px; font-weight: 700; padding: 5px 10px; border-radius: 999px; cursor: pointer;
+    }
+    .rsize-btn.active { background: var(--navy); color: #FFFFFF; border-color: var(--navy); }
+    .rsize-btn.rsize-fit { border-color: #0F766E; color: #0F766E; }
 
     .item-color-row {
       display: flex;
@@ -1819,13 +1839,8 @@
             <label for="researchJa">研究領域 (日本語 · Back JA)</label>
             <textarea id="researchJa" style="min-height:56px;"></textarea>
           </div>
-          <div class="qr-url-caption" id="researchHint" style="margin:-2px 0 8px;"></div>
 
-          <div class="rs-panel">
-            <div class="rs-head">
-              <span>연구 영역 서체 · 크기 · 여백 · 위치 조정</span>
-              <button type="button" class="rs-btn" id="btnResearchStyleReset">스타일 초기화</button>
-            </div>
+          <div class="research-quick">
             <div class="rs-grid">
               <div class="rs-item">
                 <label for="researchFont"><span>연구 영역 폰트</span></label>
@@ -1846,16 +1861,34 @@
                 </select>
               </div>
               <div class="rs-item">
+                <label for="researchSize"><span>글자 크기</span><span id="researchSizeVal">9.5px</span></label>
+                <input type="range" id="researchSize" min="6" max="20" step="0.5" value="9.5" />
+              </div>
+            </div>
+            <div class="rsize-presets">
+              <span>빠른 크기</span>
+              <button type="button" class="rsize-btn" data-rsize="8">작게</button>
+              <button type="button" class="rsize-btn" data-rsize="9.5">보통</button>
+              <button type="button" class="rsize-btn" data-rsize="11.5">크게</button>
+              <button type="button" class="rsize-btn" data-rsize="14">아주 크게</button>
+              <button type="button" class="rsize-btn rsize-fit" id="btnResearchFit" title="명함 칸에 넘치지 않는 가장 큰 크기로 맞춥니다">칸에 맞춰 최대</button>
+            </div>
+          </div>
+          <div class="qr-url-caption" id="researchHint" style="margin:-2px 0 8px;"></div>
+
+          <div class="rs-panel">
+            <div class="rs-head">
+              <span>연구 영역 서체 · 크기 · 여백 · 위치 조정</span>
+              <button type="button" class="rs-btn" id="btnResearchStyleReset">스타일 초기화</button>
+            </div>
+            <div class="rs-grid">
+              <div class="rs-item">
                 <label for="researchAlign"><span>가로 정렬</span></label>
                 <select id="researchAlign">
                   <option value="left" selected>왼쪽 정렬</option>
                   <option value="center">가운데 정렬</option>
                   <option value="right">오른쪽 정렬</option>
                 </select>
-              </div>
-              <div class="rs-item">
-                <label for="researchSize"><span>글자 크기</span><span id="researchSizeVal">9.5px</span></label>
-                <input type="range" id="researchSize" min="6" max="14" step="0.5" value="9.5" />
               </div>
               <div class="rs-item">
                 <label for="researchMargin"><span>위쪽 여백 (Margin-top)</span><span id="researchMarginVal">4px</span></label>
@@ -1926,7 +1959,10 @@
           </div>
           <div class="grid-2">
             <div class="field">
-              <label for="tel">Tel (T.)</label>
+              <label for="tel" style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                <span>Tel (T.)</span>
+                <span class="photo-slot-toggle" style="font-size:11px;"><input type="checkbox" id="showTel" checked /> 명함에 넣기</span>
+              </label>
               <input id="tel" type="text" value="02-300-0000" />
             </div>
             <div class="field">
@@ -2561,6 +2597,7 @@
         dotShape: "square",
         dotWeight: "normal",
         backAffilPos: "top",
+        showTel: true,
         researchDisplay: "both",
         researchAuto: "auto",
         researchKo: "일본근현대문학·일본어학·한일비교문화·번역학",
@@ -3957,6 +3994,9 @@
         });
         var setv = function (id, v) { if (byId(id)) byId(id).textContent = v; };
         setv("researchSizeVal", state.researchSize + "px");
+        document.querySelectorAll("[data-rsize]").forEach(function (b) {
+          b.classList.toggle("active", Number(b.getAttribute("data-rsize")) === Number(state.researchSize));
+        });
         setv("researchMarginVal", state.researchMargin + "px");
         setv("researchLineVal", Number(state.researchLine).toFixed(2));
         setv("researchXVal", state.researchX + "px");
@@ -4056,6 +4096,12 @@
             bottomMost = Math.max(bottomMost, el.getBoundingClientRect().bottom);
           });
           if (bottomMost > foot.top + 2) issues.push("이름·연구 영역 칸이 아래 연락처와 겹칩니다 (글자 크기나 줄 간격을 줄여 주세요)");
+          var topMost = Infinity;
+          card.querySelectorAll(".card-person-col > *").forEach(function (el) {
+            if (el.offsetParent === null) return;
+            topMost = Math.min(topMost, el.getBoundingClientRect().top);
+          });
+          if (topMost < head.getBoundingClientRect().bottom - 1) issues.push("이름·연구 영역 칸이 위쪽 로고와 겹칩니다 (연구 영역 글자 크기를 줄여 주세요)");
           if (head.scrollWidth > head.clientWidth + 1) issues.push("상단 로고·소속 문구가 명함 폭을 넘습니다");
           var tr = card.querySelector(".top-right-sub").getBoundingClientRect();
           var lg = card.querySelector(".head-logo-wrap").getBoundingClientRect();
@@ -4288,7 +4334,7 @@
           [state.collegeKo, state.deptKo].filter(Boolean).join(" "),
           [state.affilEn, state.affilJa].filter(Boolean).join(" / "),
           state.addressKo,
-          "T. " + state.tel + (mobileTrim ? " | M. " + mobileTrim : "") + " | E. " + state.email + " | WEB. " + normalizeQrUrl(state.qrUrl)
+          [(state.showTel !== false && (state.tel || "").trim()) ? "T. " + state.tel : "", mobileTrim ? "M. " + mobileTrim : "", "E. " + state.email, "WEB. " + normalizeQrUrl(state.qrUrl)].filter(Boolean).join(" | ")
         ];
       }
 
@@ -4311,7 +4357,9 @@
         labElKo.style.display = showLabFront ? "block" : "none";
 
         byId("outTelKo").textContent = (state.tel || "").trim();
-        byId("outTelWrapKo").style.display = (state.tel || "").trim() ? "inline" : "none";
+        var telOnKo = state.showTel !== false && !!(state.tel || "").trim();
+        byId("outTelWrapKo").style.display = telOnKo ? "inline" : "none";
+        byId("outContactLineKo").classList.toggle("no-tel", !telOnKo);
 
         var mobileTrim = (state.mobile || "").trim();
         byId("outMobileKo").textContent = mobileTrim;
@@ -4352,7 +4400,9 @@
         renderItemColors();
 
         byId("outTelBack").textContent = (state.tel || "").trim();
-        byId("outTelWrapBack").style.display = (state.tel || "").trim() ? "inline" : "none";
+        var telOnBack = state.showTel !== false && !!(state.tel || "").trim();
+        byId("outTelWrapBack").style.display = telOnBack ? "inline" : "none";
+        byId("outContactLineBack").classList.toggle("no-tel", !telOnBack);
         byId("outMobileBack").textContent = mobileTrim;
         byId("outMobileWrapBack").style.display = mobileTrim ? "inline" : "none";
         byId("outEmailBack").textContent = (state.email || "").trim();
@@ -4811,6 +4861,8 @@
             byId(ids[i]).value = ids[i] === "qrUrlInput" ? state.qrUrl : state[ids[i]];
           }
         }
+        if (byId("showTel")) byId("showTel").checked = state.showTel !== false;
+        byId("tel").disabled = state.showTel === false;
         ["qrFront", "qrBack", "logoBgMatch", "dotOn"].forEach(function (k) { if (byId(k)) byId(k).checked = !!state[k]; });
         document.querySelectorAll("[data-dot]").forEach(function (cb) { cb.checked = !!state.dotTargets[cb.getAttribute("data-dot")]; });
         if (byId("logoEnShow")) byId("logoEnShow").checked = state.logoEnShow;
@@ -5020,6 +5072,52 @@
             renderTexts();
           });
         });
+        document.querySelectorAll("[data-rsize]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            state.researchSize = Number(this.getAttribute("data-rsize"));
+            syncInputs();
+            renderTexts();
+          });
+        });
+        byId("btnResearchFit").addEventListener("click", function () {
+          /* 앞·뒷면 모두 넘치지 않는 가장 큰 크기를 0.5px 단위로 찾기 */
+          function fits() {
+            return ["cardFront", "cardBack"].every(function (id) {
+              var card = byId(id), el = card.querySelector(".research-line");
+              if (!el || el.style.display === "none" || !el.textContent.trim()) return true;
+              var foot = card.querySelector(".card-foot-block").getBoundingClientRect();
+              var r = el.getBoundingClientRect(), colEl = card.querySelector(".card-person-col"), col = colEl.getBoundingClientRect();
+              var head = card.querySelector(".card-head-row").getBoundingClientRect();
+              var top = Infinity, bottom = 0;
+              Array.prototype.forEach.call(colEl.children, function (c) {
+                if (c.offsetParent === null) return;
+                var cr = c.getBoundingClientRect(); top = Math.min(top, cr.top); bottom = Math.max(bottom, cr.bottom);
+              });
+              return top >= head.bottom + 4 && bottom <= foot.top - 4 && el.scrollWidth <= Math.ceil(col.width) + 1;
+            });
+          }
+          var prevMode = state.viewMode;
+          if (prevMode !== "dual") { state.viewMode = "dual"; renderView(); }
+          var best = 6;
+          for (var sz = 16; sz >= 6; sz -= 0.5) {
+            state.researchSize = sz;
+            renderResearch();
+            if (fits()) { best = sz; break; }
+          }
+          state.researchSize = best;
+          if (prevMode !== "dual") { state.viewMode = prevMode; }
+          syncInputs();
+          renderTexts();
+          renderView();
+          toast("연구 영역 글자를 칸에 맞는 최대 크기 " + best + "px로 맞췄습니다.");
+        });
+
+        byId("showTel").addEventListener("change", function (e) {
+          state.showTel = e.target.checked;
+          byId("tel").disabled = !state.showTel;
+          renderTexts();
+        });
+
         byId("backAffilPos").addEventListener("change", function (e) {
           state.backAffilPos = e.target.value;
           renderTexts();
@@ -5495,7 +5593,7 @@
             "FN:" + esc(state.nameKo + (state.nameEn ? " (" + state.nameEn + ")" : "")),
             "ORG:" + esc([state.collegeKo, state.deptKo].filter(Boolean).join(" ")) + (state.labName ? ";" + esc(state.labName) : ""),
             "TITLE:" + esc([state.positionKo, state.positionEn].filter(Boolean).join(" / ")),
-            state.tel ? "TEL;TYPE=WORK,VOICE:" + state.tel : "",
+            (state.tel && state.showTel !== false) ? "TEL;TYPE=WORK,VOICE:" + state.tel : "",
             mobileTrim ? "TEL;TYPE=CELL,VOICE:" + mobileTrim : "",
             state.email ? "EMAIL;TYPE=PREF,INTERNET:" + state.email : "",
             "URL:" + normalizeQrUrl(state.qrUrl),
